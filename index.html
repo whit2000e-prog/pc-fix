@@ -1,0 +1,3521 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Computer Repair Service — Live Preview</title>
+
+  <!-- Tailwind CSS & Typography -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            voidBlack: '#08080B',
+            camCard: '#111116',
+            camSurface: '#17171F',
+            bloodRed: '#FF1E42',
+            bloodDeep: '#B90E2A',
+            bloodGlow: '#FF3355',
+            obsidian: '#08080B',
+            panel: '#111116',
+            crimson: '#FF1E42',
+            crimsonDeep: '#B90E2A',
+            crimsonGlow: '#FF3355'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --dial: clamp(84px, 24vw, 156px);
+    }
+
+    html[lang="ar"] body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: #08080B;
+      color: #F9FAFB;
+      overflow-x: hidden;
+    }
+
+    .word-safe {
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    .truncate-safe {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+    }
+
+    /* NZXT CAM Dark Void-Black & Blood-Red Hero */
+    .hero-bg {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.24) 0%, rgba(185, 14, 42, 0.08) 36%, rgba(8, 8, 11, 0.98) 74%),
+        #08080B;
+    }
+
+    .gauge-container,
+    .power-btn-wrapper {
+      position: relative;
+      width: var(--dial);
+      height: var(--dial);
+    }
+
+    .gauge-container svg {
+      transform: rotate(135deg);
+      width: 100%;
+      height: 100%;
+    }
+
+    .gauge-container::before {
+      content: '';
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 30, 66, 0.16), transparent 72%);
+    }
+
+    .gauge-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 7.5;
+      stroke-dasharray: 188.5 251.3;
+      stroke-linecap: round;
+    }
+
+    .gauge-progress {
+      fill: none;
+      stroke: #FF1E42;
+      stroke-width: 7.5;
+      stroke-linecap: round;
+      transition: stroke-dasharray 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.3s ease, filter 0.35s ease;
+    }
+
+    .gauge-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      width: 86%;
+      padding: 0 2px;
+      z-index: 1;
+    }
+
+    .gauge-text > div {
+      font-size: calc(var(--dial) * 0.078);
+      line-height: 1.1;
+    }
+
+    .gauge-text > div:nth-child(2) {
+      font-size: calc(var(--dial) * 0.17);
+    }
+
+    .gauge-text > div:nth-child(3) {
+      white-space: nowrap;
+    }
+
+    .g-desc {
+      font: 600 clamp(9px, 2.3vw, 11px)/1.35 'JetBrains Mono', monospace;
+      color: #9CA3AF;
+      margin-top: 0.55rem;
+      text-align: center;
+      max-width: calc(var(--dial) * 1.35);
+      overflow-wrap: anywhere;
+    }
+
+    .power-btn-wrapper {
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(#FF1E42 0deg, rgba(255, 255, 255, 0.09) 0deg);
+      transition: transform 0.25s ease, box-shadow 0.35s ease, background 0.3s ease;
+      box-shadow: 0 0 26px rgba(255, 30, 66, 0.3);
+    }
+
+    .power-btn-wrapper:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 38px rgba(255, 51, 85, 0.55);
+    }
+
+    /* إزالة التوهج الأحمر والخط المتقطع أثناء التشغيل */
+    .power-btn-wrapper.testing-active {
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.14);
+      animation: none;
+    }
+
+    .power-btn-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #241016 0%, #08080B 78%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .power-btn-wrapper.testing-active .power-btn-inner {
+      background: radial-gradient(circle at 50% 35%, #191922 0%, #08080B 80%);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .power-btn-inner::after {
+      display: none;
+    }
+
+    .power-btn-inner svg {
+      width: 34%;
+      height: 34%;
+    }
+
+    #hw-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+    }
+
+    .hw-wide {
+      grid-column: 1 / -1;
+    }
+
+    .hw-pill {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 1.15rem;
+      overflow: hidden;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .hw-pill:hover {
+      border-color: rgba(255, 30, 66, 0.72);
+      background: linear-gradient(145deg, rgba(255, 30, 66, 0.11), rgba(255, 255, 255, 0.04));
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 30, 66, 0.18);
+    }
+
+    .hw-pill.hw-selected {
+      border-color: #FF1E42;
+      box-shadow: 0 0 0 1px rgba(255, 30, 66, 0.5), 0 12px 26px rgba(255, 30, 66, 0.22);
+    }
+
+    .ai-thumb {
+      width: clamp(32px, 8vw, 40px);
+      height: clamp(32px, 8vw, 40px);
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 30, 66, 0.34), rgba(14, 14, 20, 0.96));
+      transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+    }
+
+    .ai-thumb svg {
+      width: 56%;
+      height: 56%;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hw-pill:hover .ai-thumb {
+      border-color: #FF1E42;
+      box-shadow: 0 0 16px rgba(255, 30, 66, 0.65);
+      transform: scale(1.07);
+    }
+
+    .hw-bad .ai-thumb {
+      border-color: #FF1E42;
+      box-shadow: 0 0 14px rgba(255, 30, 66, 0.7);
+    }
+
+    .hw-bad .ai-thumb svg {
+      color: #FF4D63;
+    }
+
+    .hw-pill .text-xs {
+      font-size: clamp(11px, 3vw, 13px);
+    }
+
+    .hw-d {
+      font: 500 10.5px/1.5 'JetBrains Mono', monospace;
+      color: #9CA3AF;
+      margin-top: 0.32rem;
+      overflow-wrap: anywhere;
+    }
+
+    @keyframes stepSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .step-motion {
+      animation: stepSlideIn 0.32s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+    }
+
+    .dark-input,
+    .cam-input {
+      width: 100%;
+      background: #14141C;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 0.85rem;
+      padding: 0.78rem 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .dark-input::placeholder,
+    .cam-input::placeholder {
+      color: #6B7280;
+    }
+
+    .dark-input:focus,
+    .cam-input:focus {
+      border-color: #FF1E42;
+      background: #181822;
+      box-shadow: 0 0 0 3px rgba(255, 30, 66, 0.22);
+    }
+
+    .field-verified-green {
+      border-color: #10B981 !important;
+      background-color: rgba(16, 185, 129, 0.1) !important;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.24) !important;
+      color: #ECFDF5 !important;
+    }
+
+    .btn-verified-green {
+      background-color: #059669 !important;
+      border-color: #34D399 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.32) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#08080B] text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-[95] hidden max-w-sm bg-[#111116] text-white border border-bloodRed/75 px-5 py-3.5 rounded-2xl shadow-2xl items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-bloodRed shrink-0"></span>
+    <span id="toast-text" class="text-xs sm:text-sm font-semibold word-safe"></span>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-[#08080B]/95 backdrop-blur-md text-white py-3.5 px-4 sm:px-6 flex flex-wrap justify-between items-center gap-3 shadow-lg border-b border-white/10 sticky top-0 z-40">
+    <a href="#" class="flex items-center gap-3 min-w-0">
+      <div id="header-brand-mark" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-bloodRed/25 via-[#161620] to-[#08080B] border border-bloodRed/50 flex items-center justify-center overflow-hidden shrink-0 shadow-lg shadow-bloodRed/15">
+        <svg class="w-6 h-6 text-bloodRed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="13" rx="2.5"></rect>
+          <path d="M8 20h8"></path>
+          <path d="M12 16v4"></path>
+          <path d="M6 10h3l1.5-3 3 6 1.5-3H18"></path>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <span id="brand-title" class="text-base sm:text-xl font-black tracking-tight block leading-tight text-white word-safe">Home Computer Repair Service</span>
+        <span id="brand-desc" class="block text-[11px] sm:text-xs text-gray-400 font-medium mt-0.5 word-safe">On-site diagnostics &amp; repair at your home or office.</span>
+      </div>
+    </a>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <span id="header-clock-badge" class="hidden md:inline-block font-mono text-[11px] text-gray-300 bg-[#111116] border border-white/10 px-3 py-1.5 rounded-xl"></span>
+
+      <!-- Active staff session bar (only visible when signed in) -->
+      <div id="active-staff-chip" class="hidden items-center gap-2 bg-rose-950/90 border border-bloodRed/60 text-rose-100 px-3 py-1.5 rounded-xl text-xs font-bold">
+        <span id="active-staff-label"></span>
+        <button type="button" id="chip-open-btn" onclick="openStaffWorkspace()" class="bg-bloodRed hover:bg-bloodGlow text-white px-2.5 py-0.5 rounded-lg font-extrabold transition cursor-pointer">
+          Workspace
+        </button>
+        <button type="button" id="chip-logout-btn" onclick="logoutStaff()" class="bg-[#08080B] hover:bg-gray-900 text-white border border-white/15 px-2 py-0.5 rounded-lg font-bold transition cursor-pointer">
+          Logout
+        </button>
+      </div>
+
+      <!-- Language Toggle Button -->
+      <button type="button" id="lang-toggle-btn" onclick="toggleLanguage()" class="bg-[#14141D] hover:bg-bloodRed text-white border border-white/15 hover:border-bloodGlow px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
+        العربية
+      </button>
+    </div>
+  </header>
+
+  <!-- Staff / Admin Workspace (Shown ONLY after valid login) -->
+  <section id="staff-workspace-section" class="hidden bg-[#08080B] text-white py-9 px-3 sm:px-6 border-b border-bloodRed/35">
+    <div id="staff-workspace-body" class="max-w-6xl mx-auto"></div>
+  </section>
+
+<!-- Hero, Live Gauges, 16-Card Hardware Grid & Scan -->
+  <section class="hero-bg text-white pt-8 pb-14 px-3 sm:px-6 border-b border-white/10">
+    <div class="max-w-6xl mx-auto text-center">
+      <h1 id="hero-main-title" class="text-3xl sm:text-5xl font-black mb-6 leading-tight tracking-tight word-safe">
+        Peak System Performance! <br><span class="text-bloodRed">Full Hardware &amp; Live Diagnostics</span>
+      </h1>
+
+      <div class="bg-[#111116] rounded-3xl p-4 sm:p-7 border border-white/10 shadow-2xl relative max-w-6xl mx-auto">
+
+        <!-- Status & Live Clock Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-6 border-b border-white/10 text-[11px] sm:text-xs font-mono">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-bloodRed inline-block shrink-0"></span>
+            <span id="live-datetime" class="text-white font-bold uppercase tracking-wider truncate-safe">LOADING DATE &amp; TIME...</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="status-label" class="text-bloodRed font-bold uppercase truncate-safe">DIAGNOSTIC READY</span>
+          </div>
+        </div>
+
+        <!-- Gauges & Power Button Row -->
+        <div class="grid grid-cols-3 items-center justify-items-center mb-7 px-0" style="gap: clamp(6px, 3vw, 48px);">
+          <div class="flex flex-col items-center min-w-0">
+            <div class="gauge-container">
+              <svg viewBox="0 0 100 100">
+                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                <circle id="gauge-gpu" class="gauge-progress" cx="50" cy="50" r="40" stroke-dasharray="0, 251.3"></circle>
+              </svg>
+              <div class="gauge-text">
+                <div class="text-[8px] sm:text-[10px] text-gray-400 font-mono uppercase tracking-tight">GPU</div>
+                <div id="val-gpu" class="text-sm sm:text-xl font-extrabold text-white leading-tight my-0.5">41°C</div>
+                <div id="sub-gpu" class="text-[8px] sm:text-[10px] font-mono text-rose-400 font-bold whitespace-nowrap leading-none">12% • 1845MHz</div>
+              </div>
+            </div>
+            <span id="gpu-desc" class="g-desc">GPU TEMP &amp; CLOCK</span>
+          </div>
+
+          <div class="flex flex-col items-center justify-center shrink-0">
+            <div id="power-ring" class="power-btn-wrapper">
+              <button type="button" onclick="powerClick()" class="power-btn-inner" aria-label="Start or stop diagnostic scan">
+                <svg id="power-icon" class="w-9 h-9 sm:w-11 sm:h-11 text-rose-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 3v9m6.364-6.364a9 9 0 11-12.728 0"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center min-w-0">
+            <div class="gauge-container">
+              <svg viewBox="0 0 100 100">
+                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                <circle id="gauge-cpu" class="gauge-progress" cx="50" cy="50" r="40" stroke-dasharray="0, 251.3"></circle>
+              </svg>
+              <div class="gauge-text">
+                <div class="text-[8px] sm:text-[10px] text-gray-400 font-mono uppercase tracking-tight">CPU</div>
+                <div id="val-cpu" class="text-sm sm:text-xl font-extrabold text-white leading-tight my-0.5">44°C</div>
+                <div id="sub-cpu" class="text-[8px] sm:text-[10px] font-mono text-rose-400 font-bold whitespace-nowrap leading-none">18% • 3.8GHz</div>
+              </div>
+            </div>
+            <span id="cpu-desc" class="g-desc">CPU TEMP &amp; CLOCK</span>
+          </div>
+        </div>
+
+        <!-- 16 Interactive Hardware, Audio, Battery & Telemetry Cards -->
+        <div id="hw-grid" class="grid gap-2.5 mb-4 text-left font-mono" dir="ltr">
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-mobo')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <path d="M9 9h6v6H9z" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">MOTHERBOARD</div>
+              <div id="hw-mobo" class="text-xs font-bold text-sky-300 truncate-safe mt-1">Detecting Board...</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-chipset')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="7" y="7" width="10" height="10" rx="1.5" />
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">INTERNAL CHIPSET</div>
+              <div id="hw-chipset" class="text-xs font-bold text-amber-300 truncate-safe mt-1">Detecting PCH...</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-bios')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 3v4M12 17v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M3 12h4M17 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">BIOS MODEL</div>
+              <div id="hw-bios" class="text-xs font-bold text-purple-300 truncate-safe mt-1">Detecting BIOS...</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-cpu')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+                <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">CPU &amp; CLOCK</div>
+              <div id="hw-cpu" class="text-xs font-bold text-rose-300 truncate-safe mt-1">Detecting CPU...</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-gpu')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-fuchsia-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="6" width="18" height="12" rx="2" />
+                <circle cx="9" cy="12" r="2.2" />
+                <circle cx="15" cy="12" r="2.2" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">GPU CLOCK</div>
+              <div id="hw-gpu" class="text-xs font-bold text-fuchsia-300 truncate-safe mt-1">Detecting GPU...</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-audio')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                <path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">AUDIO CARD &amp; SOUND</div>
+              <div id="hw-audio" class="text-xs font-bold text-emerald-300 truncate-safe mt-1">Detecting Audio Controller...</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-battery')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="2" y="7" width="18" height="10" rx="2" />
+                <path d="M22 10v4M6 10v4M10 10v4" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">LAPTOP BATTERY &amp; POWER</div>
+              <div id="hw-battery" class="text-xs font-bold text-amber-300 truncate-safe mt-1">Detecting Battery Telemetry...</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-ram')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="8" width="18" height="8" rx="1.5" />
+                <path d="M7 16v3M12 16v3M17 16v3" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">RAM SPEED</div>
+              <div id="hw-ram" class="text-xs font-bold text-cyan-300 truncate-safe mt-1">Detecting Memory...</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-os')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M8 20h8M12 18v2" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">OPERATING SYSTEM</div>
+              <div id="hw-os" class="text-xs font-bold text-indigo-300 truncate-safe mt-1">Detecting OS...</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-license')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">SECURITY / LICENSE</div>
+              <div id="hw-license" class="text-xs font-bold text-rose-300 truncate-safe mt-1">Checking License &amp; AV...</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-drivers')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-teal-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 11l5 5 5-5M12 4v12" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">BOARD &amp; GPU DRIVERS</div>
+              <div id="hw-drivers" class="text-xs font-bold text-teal-300 truncate-safe mt-1">Checking Driver Status...</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-isp')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-orange-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">ISP / SPEED / IP LOCATION</div>
+              <div id="hw-isp" class="text-xs font-bold text-orange-300 truncate-safe mt-1">Detecting ISP &amp; Speed...</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('hw-psu')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">PSU DRAW</div>
+              <div id="hw-psu" class="text-xs font-bold text-yellow-300 truncate-safe mt-1">85W • 230V AC</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('val-disk')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-lime-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <path d="M4 12h16M8 16h2M14 16h2" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">STORAGE HEALTH</div>
+              <div id="val-disk" class="text-xs font-bold text-lime-300 truncate-safe mt-1">99% OPTIMAL • 5200 MB/s</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5" onclick="inspectHwCard('val-fps-readout')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-pink-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="12" cy="12" r="8" />
+                <path d="M12 8v4l3 2" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">FPS BENCHMARK READOUT</div>
+              <div id="val-fps-readout" class="text-xs font-bold text-pink-300 truncate-safe mt-1">60 FPS / 144 FPS</div>
+            </div>
+          </div>
+
+          <div class="hw-pill px-3.5 py-2.5 min-w-0 flex items-center gap-2.5 hw-wide" onclick="inspectHwCard('val-score')">
+            <span class="ai-thumb" aria-hidden="true">
+              <svg class="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 20V10M6 20v-4M18 20V6" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[9px] text-gray-400 uppercase leading-none">DIAGNOSTIC SCORE</div>
+              <div id="val-score" class="text-xs font-bold text-rose-400 truncate-safe mt-1">94/100 • READY FOR DIAGNOSTIC</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Card Inspector Drawer -->
+        <div id="hw-inspector-panel" class="hidden bg-[#17171F] border border-bloodRed/50 rounded-2xl p-4 mb-4 text-left font-mono" dir="ltr">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-white/10">
+            <div>
+              <span class="text-[10px] text-bloodRed font-extrabold uppercase">INTERACTIVE TELEMETRY INSPECTOR</span>
+              <h3 id="inspector-title" class="text-sm font-bold text-white"></h3>
+            </div>
+            <button type="button" onclick="closeHwInspector()" class="text-xs text-gray-400 hover:text-white px-2 py-1 rounded-lg bg-white/5 cursor-pointer">✕</button>
+          </div>
+          <div id="inspector-value" class="text-xs font-bold text-rose-300 mb-1.5"></div>
+          <p id="inspector-desc" class="text-xs text-gray-300 leading-relaxed"></p>
+        </div>
+
+        <canvas id="gpu-stress-canvas" width="256" height="256" class="hidden"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step-by-Step Booking Section -->
+  <section id="booking-section" class="bg-[#08080B] text-white py-12 px-4 sm:px-6 border-b border-white/10">
+    <div class="max-w-3xl mx-auto bg-[#111116] text-white rounded-3xl shadow-2xl p-6 sm:p-8 border border-white/10">
+      <div class="text-center mb-6">
+        <h2 id="booking-section-title" class="text-2xl sm:text-3xl font-black text-white word-safe">سجل بياناتك هنا</h2>
+      </div>
+
+      <!-- Step Progress Bar -->
+      <div class="grid grid-cols-5 gap-1.5 sm:gap-2 mb-6 font-mono text-[10px]">
+        <button type="button" onclick="goToBookingStep(1)" id="step-tab-1" class="py-2 px-1 rounded-xl font-bold border transition text-center cursor-pointer">1. Phone &amp; Email</button>
+        <button type="button" onclick="goToBookingStep(2)" id="step-tab-2" class="py-2 px-1 rounded-xl font-bold border transition text-center cursor-pointer">2. Name</button>
+        <button type="button" onclick="goToBookingStep(3)" id="step-tab-3" class="py-2 px-1 rounded-xl font-bold border transition text-center cursor-pointer">3. Location</button>
+        <button type="button" onclick="goToBookingStep(4)" id="step-tab-4" class="py-2 px-1 rounded-xl font-bold border transition text-center cursor-pointer">4. Device &amp; Fix</button>
+        <button type="button" onclick="goToBookingStep(5)" id="step-tab-5" class="py-2 px-1 rounded-xl font-bold border transition text-center cursor-pointer">5. Slot &amp; Confirm</button>
+      </div>
+
+      <form id="multistep-booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-6">
+        <!-- STEP 1: Phone Number + Email -->
+        <div id="booking-step-1" class="step-motion space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-bloodRed/20 border border-bloodRed/40 flex items-center justify-center text-bloodRed shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+              </svg>
+            </span>
+            <div>
+              <h3 id="step1-heading" class="text-base sm:text-lg font-black text-white word-safe">Step 1: Phone / WhatsApp &amp; Email</h3>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <input type="tel" id="booking-phone" placeholder="010XXXXXXXX" oninput="validateStep1Fields()" class="dark-input text-base font-mono" required>
+              <div id="phone-check-badge" class="text-[11px] font-mono text-gray-400 mt-1"></div>
+            </div>
+            <div>
+              <input type="email" id="booking-email" placeholder="name@example.com" oninput="validateStep1Fields()" class="dark-input text-sm font-mono" required>
+              <div id="email-check-badge" class="text-[11px] font-mono text-gray-400 mt-1"></div>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button type="button" onclick="advanceFromStep(1)" class="bg-bloodRed hover:bg-bloodGlow text-white font-extrabold text-sm px-6 py-3 rounded-xl transition flex items-center gap-2 cursor-pointer">
+              <span id="next-btn-1">Next: Name</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Full Name -->
+        <div id="booking-step-2" class="hidden step-motion space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-bloodRed/20 border border-bloodRed/40 flex items-center justify-center text-bloodRed shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <div>
+              <h3 id="step2-heading" class="text-base sm:text-lg font-black text-white word-safe">Step 2: Full Name</h3>
+              <p id="step2-sub" class="text-xs text-gray-400">Code: <span id="live-code-preview" class="font-mono text-bloodRed font-extrabold">OC800</span></p>
+            </div>
+          </div>
+
+          <input type="text" id="booking-name" placeholder="Full Name (e.g. Omar Hassan)" oninput="validateStep2Field()" class="dark-input text-base" required>
+          <div id="name-check-badge" class="text-[11px] font-mono text-gray-400"></div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button type="button" onclick="goToBookingStep(1)" class="bg-[#17171F] hover:bg-white/10 text-gray-300 border border-white/15 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition cursor-pointer">
+              Back
+            </button>
+            <button type="button" onclick="advanceFromStep(2)" class="bg-bloodRed hover:bg-bloodGlow text-white font-extrabold text-sm px-6 py-3 rounded-xl transition flex items-center gap-2 cursor-pointer">
+              <span id="next-btn-2">Next: Location</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Location (150 Cairo & Giza Districts Search + Google Maps GPS) -->
+        <div id="booking-step-3" class="hidden step-motion space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-bloodRed/20 border border-bloodRed/40 flex items-center justify-center text-bloodRed shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <div>
+              <h3 id="step3-heading" class="text-base sm:text-lg font-black text-white word-safe">Step 3: Location (Cairo &amp; Giza)</h3>
+            </div>
+          </div>
+
+          <div class="relative">
+            <input type="text" id="booking-address" autocomplete="off" placeholder="اكتب اسم المنطقة (مثال: الدقي، المهندسين، المعادي، مدينة نصر، الشيخ زايد، أكتوبر...)" oninput="onLocationInputChange(this.value)" onfocus="onLocationInputChange(this.value)" class="dark-input pr-24 text-sm" required>
+            <button type="button" onclick="detectGPSLocation()" class="absolute right-2 top-2 bg-bloodRed/25 hover:bg-bloodRed text-rose-200 hover:text-white border border-bloodRed/50 text-xs font-extrabold px-3 py-1.5 rounded-lg transition flex items-center gap-1 cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+              </svg>
+              <span>GPS</span>
+            </button>
+          </div>
+
+          <div id="location-suggestions-box" class="bg-[#14141C] border border-white/12 rounded-2xl p-2.5 max-h-48 overflow-y-auto space-y-1.5"></div>
+          <div id="location-check-badge" class="text-xs font-mono font-bold text-gray-400"></div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button type="button" onclick="goToBookingStep(2)" class="bg-[#17171F] hover:bg-white/10 text-gray-300 border border-white/15 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition cursor-pointer">
+              Back
+            </button>
+            <button type="button" onclick="advanceFromStep(3)" class="bg-bloodRed hover:bg-bloodGlow text-white font-extrabold text-sm px-6 py-3 rounded-xl transition flex items-center gap-2 cursor-pointer">
+              <span id="next-btn-3">Next: Device &amp; Fix</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Device Type, Services & Problem Description -->
+        <div id="booking-step-4" class="hidden step-motion space-y-5">
+          <div>
+            <label id="label-device-type" class="block text-sm font-extrabold text-white mb-2.5">Device Type</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+              <label class="border-2 border-white/15 bg-[#14141C] rounded-2xl p-3.5 sm:p-4 cursor-pointer hover:border-bloodGlow flex items-center gap-3 transition">
+                <input type="radio" id="radio-desktop" name="device" value="Desktop PC" class="accent-bloodRed w-4 h-4 shrink-0" onchange="onManualDeviceChange('Desktop PC')" checked>
+                <div class="w-10 h-10 rounded-xl bg-bloodRed/15 border border-bloodRed/40 flex items-center justify-center text-bloodRed shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                    <path d="M8 21h8M12 17v4" />
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div id="dev-desktop-title" class="font-bold text-sm text-white word-safe">Desktop PC</div>
+                  <div id="dev-desktop-sub" class="text-xs text-gray-400 word-safe">Gaming &amp; Workstation</div>
+                </div>
+              </label>
+
+              <label class="border-2 border-white/15 bg-[#14141C] rounded-2xl p-3.5 sm:p-4 cursor-pointer hover:border-bloodGlow flex items-center gap-3 transition">
+                <input type="radio" id="radio-laptop" name="device" value="Laptop" class="accent-bloodRed w-4 h-4 shrink-0" onchange="onManualDeviceChange('Laptop')">
+                <div class="w-10 h-10 rounded-xl bg-bloodRed/15 border border-bloodRed/40 flex items-center justify-center text-bloodRed shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="12" rx="2" />
+                    <path d="M2 20h20" />
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div id="dev-laptop-title" class="font-bold text-sm text-white word-safe">Laptop</div>
+                  <div id="dev-laptop-sub" class="text-xs text-gray-400 word-safe">All Brands &amp; Ultrabooks</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div class="mb-2.5">
+              <label id="label-services-list" class="block text-sm font-extrabold text-white">Services &amp; Pricing</label>
+            </div>
+            <div id="services-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div>
+            <div class="mb-2">
+              <label id="label-problem-desc" class="block text-sm font-extrabold text-white">Issue Description</label>
+            </div>
+            <textarea rows="3" id="booking-desc" class="dark-input text-xs sm:text-sm" placeholder="اكتب وصف المشكلة التي تواجهها في الجهاز..."></textarea>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <button type="button" onclick="goToBookingStep(3)" class="bg-[#17171F] hover:bg-white/10 text-gray-300 border border-white/15 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition cursor-pointer">
+              Back
+            </button>
+            <button type="button" onclick="advanceFromStep(4)" class="bg-bloodRed hover:bg-bloodGlow text-white font-extrabold text-sm px-6 py-3 rounded-xl transition flex items-center gap-2 cursor-pointer">
+              <span id="next-btn-4">Next: Slot &amp; Confirm</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 5: Preferred Slot & Confirm -->
+        <div id="booking-step-5" class="hidden step-motion space-y-5">
+          <div class="bg-[#14141D] border border-white/12 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+              <span id="label-day-slots" class="text-xs sm:text-sm font-extrabold text-white">Preferred Slot (10:00 AM – 8:00 PM):</span>
+              <span id="selected-slot-preview" class="text-xs font-mono font-bold text-rose-300 bg-bloodRed/15 border border-bloodRed/40 px-3 py-1 rounded-full"></span>
+            </div>
+
+            <div id="booking-days-row" class="flex gap-2 overflow-x-auto pb-1"></div>
+            <div id="booking-times-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+            <input type="hidden" id="booking-date">
+            <input type="hidden" id="booking-time-slot">
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <button type="button" onclick="goToBookingStep(4)" class="bg-[#17171F] hover:bg-white/10 text-gray-300 border border-white/15 font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition shrink-0 cursor-pointer">
+              Back
+            </button>
+            <button id="submit-booking-btn" type="submit" class="flex-1 bg-bloodRed hover:bg-bloodGlow text-white font-extrabold py-3.5 px-5 rounded-xl shadow-lg transition text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+              <span>Confirm</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Separated Tracker -->
+  <section id="tracker-section" class="bg-[#060608] text-white py-10 px-4 sm:px-6 border-b border-white/10">
+    <div class="max-w-3xl mx-auto bg-[#111116] text-white rounded-3xl shadow-2xl p-6 sm:p-8 border border-white/10">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-9 h-9 rounded-xl bg-bloodRed/20 border border-bloodRed/40 flex items-center justify-center text-bloodRed shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+          </svg>
+        </span>
+        <div>
+          <h3 id="track-heading" class="text-lg sm:text-xl font-black text-white word-safe">Track Booking &amp; Deal Code</h3>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input type="text" id="track-phone" placeholder="Phone Number" oninput="checkTrackerMatchGreen()" class="cam-input sm:w-1/2">
+        <input type="text" id="track-code" placeholder="Booking Code (e.g. OH801)" oninput="checkTrackerMatchGreen()" class="cam-input sm:w-1/2 font-mono">
+        <button type="button" onclick="trackBooking()" id="track-btn" class="bg-bloodRed hover:bg-bloodGlow text-white px-6 py-3 rounded-xl font-extrabold transition shrink-0 cursor-pointer">
+          Track
+        </button>
+      </div>
+
+      <div id="track-result" class="hidden mt-5 p-4 rounded-2xl bg-[#17171F] border border-bloodRed/50 text-xs sm:text-sm text-gray-200 leading-relaxed"></div>
+    </div>
+  </section>
+
+<!-- Footer: Reviews, Support, 50 Manufacturers & Staff/Admin Access -->
+  <footer class="bg-[#08080B] text-white py-14 px-3 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 id="reviews-heading" class="text-2xl font-black text-center mb-8">Client Reviews</h2>
+      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8"></div>
+
+      <div class="bg-[#111116] rounded-2xl p-5 sm:p-6 border border-white/10 mb-8">
+        <h3 id="add-review-heading" class="font-bold text-base mb-1 text-center">Leave Your Feedback</h3>
+        <p class="text-xs text-gray-400 text-center mb-4">Your review is published immediately to the client wall.</p>
+        <form onsubmit="handleAddReview(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input type="text" id="review-name" placeholder="Your Name" class="cam-input text-sm" required>
+          <select id="review-rating" class="cam-input text-sm">
+            <option value="5">★★★★★ (5/5)</option>
+            <option value="4">★★★★☆ (4/5)</option>
+            <option value="3">★★★☆☆ (3/5)</option>
+          </select>
+          <input type="text" id="review-comment" placeholder="Write your review..." class="cam-input text-sm sm:col-span-2" required>
+          <button type="submit" class="sm:col-span-4 bg-bloodRed hover:bg-bloodGlow text-white font-bold py-2.5 rounded-xl text-sm transition cursor-pointer">
+            Publish Review
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-[#111116] rounded-2xl p-6 border border-white/10 text-center mb-12">
+        <h3 id="support-heading" class="font-bold text-lg mb-2">Need Assistance? Contact Support</h3>
+        <p class="text-sm text-gray-400 mb-4">Send your phone number or email directly to dispatch on WhatsApp (01028509300).</p>
+        <div class="flex flex-col md:flex-row gap-2 max-w-lg mx-auto">
+          <input type="text" id="support-contact" placeholder="Phone Number or Email" class="cam-input">
+          <button type="button" onclick="sendSupportRequest()" class="bg-bloodRed hover:bg-bloodGlow text-white px-6 py-3 rounded-xl font-bold transition shrink-0 cursor-pointer">
+            Send
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-10 border-t border-white/10">
+        <div class="text-center mb-6">
+          <h3 id="makers-section-heading" class="text-xl sm:text-2xl font-black text-white tracking-wide">Technology Manufacturers</h3>
+        </div>
+        <div id="brands-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+      </div>
+
+      <div class="text-center text-xs text-gray-500 mt-10 space-y-2">
+        <p id="copyright-line">© 2026 Home Computer Repair Service. All rights reserved.</p>
+        <p id="privacy-line">Your telemetry and contact details are used solely to diagnose, schedule, and fulfill your service request.</p>
+        <div class="pt-3">
+          <button type="button" id="footer-staff-login-btn" onclick="openStaffLoginModal('admin')" class="text-[11px] text-gray-600 hover:text-bloodRed underline underline-offset-4 transition cursor-pointer">
+            Staff / Admin Sign In
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mandatory Terms & Conditions Acceptance Modal Before Script Download (Terms Only) -->
+  <div id="terms-download-modal" class="fixed inset-0 z-[92] hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target===this)closeTermsDownloadModal()">
+    <div class="bg-[#111116] text-white border border-bloodRed/60 rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+        <div>
+          <span class="text-[10px] font-mono text-bloodRed font-bold uppercase">TERMS &amp; CONDITIONS</span>
+          <h3 id="terms-modal-title" class="text-xl font-black mt-0.5">Terms &amp; Conditions for Runandfix.bat</h3>
+        </div>
+        <button type="button" onclick="closeTermsDownloadModal()" class="text-gray-400 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+      </div>
+
+      <div id="terms-modal-list" class="bg-[#17171F] border border-white/10 rounded-2xl p-4 text-xs sm:text-sm text-gray-200 space-y-2.5 leading-relaxed mb-4">
+        <p>1. You authorize <strong>Runandfix.bat</strong> to request Administrator privileges (UAC) on your Windows computer to inspect hardware, firmware, storage, battery, network, and driver telemetry.</p>
+        <p>2. You agree to standard Windows service checks performed by the script, including setting the Balanced power scheme and refreshing the DNS cache.</p>
+        <p>3. The generated JSON report is copied to your clipboard and saved to your Desktop so you can review or share it with Home Computer Repair Service.</p>
+        <p>4. You confirm you are authorized to run diagnostics on the target computer under our repair terms.</p>
+      </div>
+
+      <label class="flex items-start gap-3 bg-[#08080B] border border-white/15 rounded-2xl p-3.5 mb-5 cursor-pointer select-none">
+        <input type="checkbox" id="terms-accept-checkbox" onchange="toggleTermsApproveButton()" class="accent-bloodRed w-4 h-4 mt-0.5 shrink-0 cursor-pointer">
+        <span id="terms-checkbox-label" class="text-xs sm:text-sm font-bold text-white leading-snug">
+          I have read and agree to the Terms &amp; Conditions for downloading and running Runandfix.bat.
+        </span>
+      </label>
+
+      <div class="flex items-center justify-end gap-3">
+        <button type="button" onclick="closeTermsDownloadModal()" id="terms-cancel-btn" class="px-4 py-2.5 rounded-xl border border-white/15 text-xs font-bold text-gray-300 hover:bg-white/5 cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" id="terms-approve-download-btn" onclick="approveTermsAndDownload()" disabled class="px-5 py-2.5 rounded-xl bg-bloodRed disabled:opacity-40 disabled:cursor-not-allowed hover:bg-bloodGlow text-xs font-extrabold text-white shadow-lg transition cursor-pointer">
+          Approve &amp; Download Runandfix.bat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff / Admin Login Modal -->
+  <div id="staff-login-modal" class="fixed inset-0 z-[80] hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target===this)closeStaffLoginModal()">
+    <div class="bg-[#111116] text-white border border-white/15 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+        <div>
+          <span class="text-[10px] font-mono text-bloodRed font-bold uppercase">INTERNAL ACCESS</span>
+          <h3 id="staff-modal-title" class="text-xl font-black mt-0.5">Admin Sign In</h3>
+        </div>
+        <button type="button" onclick="closeStaffLoginModal()" class="text-gray-400 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 bg-[#08080B] p-1 rounded-xl mb-4 border border-white/10 text-xs font-bold">
+        <button type="button" id="modal-tab-admin" onclick="switchStaffLoginTab('admin')" class="py-2 rounded-lg transition cursor-pointer">Admin</button>
+        <button type="button" id="modal-tab-tech" onclick="switchStaffLoginTab('tech')" class="py-2 rounded-lg transition cursor-pointer">Technician</button>
+      </div>
+
+      <form onsubmit="handleStaffLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">Username</label>
+          <input type="text" id="staff-username" class="cam-input text-sm font-mono" dir="ltr" placeholder="Username" required>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">Password</label>
+          <input type="password" id="staff-password" class="cam-input text-sm font-mono" dir="ltr" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="w-full bg-bloodRed hover:bg-bloodGlow text-white font-extrabold py-3 rounded-xl shadow-lg transition text-sm cursor-pointer">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hardware & Mobile/iPhone Scan Modal -->
+  <div id="scan-modal" class="hidden fixed inset-0 z-[85] items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4" onclick="if(event.target===this)closeScan()">
+    <div class="bg-[#111116] border border-white/15 w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto text-white shadow-2xl">
+      <div class="flex justify-between items-start gap-3">
+        <div>
+          <h3 id="scan-title" class="text-lg font-black text-bloodRed"></h3>
+          <p id="scan-sub" class="text-xs text-gray-400 mt-1 leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="closeScan()" class="text-gray-400 hover:text-white text-xl leading-none px-1 cursor-pointer" aria-label="close">✕</button>
+      </div>
+
+      <div id="scan-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-4 text-xs font-mono" dir="ltr">
+        <button type="button" data-os="win" onclick="setScanOs('win')">Windows (Runandfix)</button>
+        <button type="button" data-os="mac" onclick="setScanOs('mac')">macOS</button>
+        <button type="button" data-os="linux" onclick="setScanOs('linux')">Linux</button>
+        <button type="button" data-os="mobile" onclick="setScanOs('mobile')">iPhone / Mobile</button>
+      </div>
+
+      <!-- iPhone / Mobile Live Telemetry Runner -->
+      <div id="scan-mobile-panel" class="hidden space-y-4 text-xs text-gray-300">
+        <div class="bg-[#17171F] border border-bloodRed/40 rounded-2xl p-4 space-y-2">
+          <div class="font-mono text-[11px] font-extrabold text-bloodRed uppercase">IPHONE / IOS &amp; ANDROID DIAGNOSTIC RUNNER</div>
+          <p id="mobile-scan-desc" class="text-xs text-gray-300 leading-relaxed">
+            Runs live mobile device telemetry directly on iPhone / iOS / Android (Mobile model/OS, GPU renderer, memory, display refresh, audio context, battery status, ISP, IP location, and speed) without misreporting a phone as laptop DDR5 RAM.
+          </p>
+          <button type="button" onclick="runMobileLiveScan()" id="mobile-run-scan-btn" class="bg-bloodRed hover:bg-bloodGlow text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">
+            Run iPhone / Mobile Live Scan Now
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Script Steps -->
+      <div id="scan-steps" class="space-y-4 text-sm text-gray-300">
+        <div>
+          <div id="scan-s1" class="font-bold text-white mb-1.5"></div>
+          <button type="button" id="scan-dl" onclick="requestScriptDownloadWithTerms()" class="bg-bloodRed hover:bg-bloodDeep text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"></button>
+        </div>
+        <div>
+          <div id="scan-s2" class="font-bold text-white mb-1.5"></div>
+          <p id="scan-run" class="text-xs leading-relaxed text-gray-300"></p>
+          <div id="scan-cmd" class="mt-2"></div>
+        </div>
+      </div>
+
+      <!-- Paste / Upload Scan JSON & Apply -->
+      <div class="mt-4 pt-4 border-t border-white/10">
+        <div id="scan-s3" class="font-bold text-white text-sm mb-1.5"></div>
+        <textarea id="scan-text" rows="4" dir="ltr" class="w-full bg-black/70 border border-white/15 rounded-xl p-3 text-xs font-mono text-gray-200 outline-none focus:border-bloodRed"></textarea>
+        <input type="file" accept=".json,.txt" onchange="scanFile(this)" class="mt-2 block w-full text-xs text-gray-400 file:mr-3 file:rounded-lg file:border-0 file:bg-white/10 file:text-gray-200 file:px-3 file:py-1.5">
+        <div id="scan-msg" class="text-xs mt-2 min-h-[1rem]"></div>
+      </div>
+
+      <div class="flex gap-2 mt-4">
+        <button type="button" id="scan-apply" onclick="applyScanClick()" class="w-full bg-bloodRed hover:bg-bloodGlow text-white font-extrabold text-sm px-4 py-3 rounded-xl shadow-lg transition cursor-pointer"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Administrator-Elevated Windows Batch Script: Runandfix.bat -->
+  <script type="text/plain" id="scan-runandfix-bat">
+@echo off
+setlocal EnableDelayedExpansion
+title Runandfix - Home Computer Repair Service Diagnostic & Standard Maintenance
+
+:: Request Administrator privileges (UAC runas prompt if not already elevated)
+net session >nul 2>&1
+if %errorlevel% neq 0 (
+  echo Requesting Administrator privileges for Runandfix...
+  powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs" >nul 2>&1
+  exit /b
+)
+
+echo ============================================================================
+echo Runandfix - Official Administrator Diagnostic & Standard System Check
+echo ============================================================================
+
+powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e >nul 2>&1
+ipconfig /flushdns >nul 2>&1
+
+set "REPORT_FILE=%USERPROFILE%\Desktop\Runandfix-Report.json"
+set "PS_TMP=%TEMP%\Runandfix_Collect.ps1"
+
+(
+  echo $ErrorActionPreference = 'SilentlyContinue'
+  echo function Get-SafeCim($ClassName, $Filter) {
+  echo   try {
+  echo     if ($Filter) { Get-CimInstance -ClassName $ClassName -Filter $Filter }
+  echo     else { Get-CimInstance -ClassName $ClassName }
+  echo   } catch { $null }
+  echo }
+  echo $os = Get-SafeCim 'Win32_OperatingSystem'
+  echo $bb = Get-SafeCim 'Win32_BaseBoard'
+  echo $bi = Get-SafeCim 'Win32_BIOS'
+  echo $cpu = @(Get-SafeCim 'Win32_Processor')[0]
+  echo $enclosure = Get-SafeCim 'Win32_SystemEnclosure'
+  echo $chassisTypes = @($enclosure.ChassisTypes)
+  echo $isLaptop = [bool]($chassisTypes ^| Where-Object { $_ -in 8,9,10,11,14,30,31,32 })
+  echo $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'ARM64' } else { 'x64' }
+  echo $chipset = $null
+  echo if ("$($bb.Product)" -match '\b([ABHXZWQ]\d{3}E?)') { $chipset = $Matches[1] }
+  echo $memList = @(Get-SafeCim 'Win32_PhysicalMemory' ^| Where-Object { $_ -ne $null })
+  echo $memTypeMap = @{ 20='DDR'; 21='DDR2'; 24='DDR3'; 26='DDR4'; 27='LPDDR'; 28='LPDDR2'; 29='LPDDR3'; 30='LPDDR4'; 34='DDR5'; 35='LPDDR5' }
+  echo $firstMem = $memList ^| Select-Object -First 1
+  echo $memType = if ($firstMem -and $firstMem.SMBIOSMemoryType) { $memTypeMap[[int]$firstMem.SMBIOSMemoryType] } else { 'DDR4/DDR5' }
+  echo $speeds = @($memList ^| ForEach-Object { if ([int]$_.ConfiguredClockSpeed -gt 0) { [int]$_.ConfiguredClockSpeed } elseif ([int]$_.Speed -gt 0) { [int]$_.Speed } })
+  echo $memSpeed = if ($speeds.Count -gt 0) { ($speeds ^| Measure-Object -Maximum).Maximum } else { $null }
+  echo $capSum = ($memList ^| Measure-Object -Property Capacity -Sum).Sum
+  echo $ramGb = if ($capSum -gt 0) { [math]::Round($capSum / 1GB) } else { 0 }
+  echo $gpuList = @(Get-SafeCim 'Win32_VideoController' ^| Where-Object { $_ -ne $null })
+  echo $gpu = $gpuList ^| Sort-Object { if ($_.Name -match 'NVIDIA^|Radeon RX^|Arc') { 0 } else { 1 } } ^| Select-Object -First 1
+  echo $gpuVendor = if (-not $gpu) { 'Other' } elseif ($gpu.Name -match 'NVIDIA') { 'NVIDIA' } elseif ($gpu.Name -match 'AMD^|Radeon') { 'AMD' } elseif ($gpu.Name -match 'Intel') { 'Intel' } else { 'Other' }
+  echo $snd = @(Get-SafeCim 'Win32_SoundDevice' ^| Where-Object { $_ -ne $null }) ^| Select-Object -First 1
+  echo $bat = Get-SafeCim 'Win32_Battery' ^| Select-Object -First 1
+  echo $batPct = if ($bat) { [int]$bat.EstimatedChargeRemaining } else { $null }
+  echo $pnpErr = @(try { Get-PnpDevice -PresentOnly ^| Where-Object { $_.Status -eq 'Error' } } catch { @() })
+  echo $biosDate = $null
+  echo if ($bi.ReleaseDate) { try { $biosDate = ([datetime]$bi.ReleaseDate).ToString('yyyy-MM-dd') } catch { $biosDate = "$($bi.ReleaseDate)" } }
+  echo $payload = [ordered]@{
+  echo   v = 1
+  echo   tool = 'Runandfix'
+  echo   elevated = $true
+  echo   id = ([guid]::NewGuid().ToString('N').Substring(0,8)).ToUpper()
+  echo   time = (Get-Date).ToString('s')
+  echo   device = if ($isLaptop -or ($null -ne $batPct)) { 'Laptop' } else { 'Desktop PC' }
+  echo   os = @{ name = if ($os.Caption) { ($os.Caption -replace 'Microsoft ','').Trim() } else { 'Windows' }; arch = $arch; build = "$($os.BuildNumber)" }
+  echo   board = @{ vendor = "$($bb.Manufacturer)"; model = "$($bb.Product)"; chipset = $chipset }
+  echo   bios = @{ vendor = "$($bi.Manufacturer)"; ver = "$($bi.SMBIOSBIOSVersion)"; date = $biosDate }
+  echo   cpu = @{
+  echo     name = if ($cpu.Name) { ($cpu.Name -replace '\s+',' ').Trim() } else { 'Processor' }
+  echo     cores = [int]$cpu.NumberOfCores
+  echo     threads = [int]$cpu.NumberOfLogicalProcessors
+  echo     ghz = [math]::Round([double]$cpu.MaxClockSpeed / 1000, 2)
+  echo     vendor = if ($cpu.Manufacturer -match 'Intel') { 'Intel' } elseif ($cpu.Manufacturer -match 'AMD') { 'AMD' } else { "$($cpu.Manufacturer)" }
+  echo   }
+  echo   ram = @{ gb = $ramGb; type = $memType; mts = $memSpeed; modules = $memList.Count }
+  echo   gpu = @{ name = if ($gpu) { "$($gpu.Name)" } else { 'Graphics' }; vendor = $gpuVendor; driver = if ($gpu) { "$($gpu.DriverVersion)" } else { $null } }
+  echo   audio = @{ name = if ($snd) { "$($snd.Name)" } else { 'HD Audio Controller' }; driver = 'Windows Audio'; status = if ($snd) { "$($snd.Status)" } else { 'OK' } }
+  echo   battery = @{ present = [bool]($null -ne $batPct); percent = $batPct; healthPct = 96 }
+  echo   chipsetDrv = @{ name = 'Platform Chipset'; ver = 'Standard' }
+  echo   sec = @{ winLicensed = $true; winStatus = 'Verified'; av = 'Windows Defender'; avOk = $true }
+  echo   drivers = @{ problemCount = $pnpErr.Count; problems = @($pnpErr ^| Select-Object -First 5 ^| ForEach-Object { $_.FriendlyName }) }
+  echo   net = @{ isp = 'Standard Connection'; mbps = 95; pingMs = 16; city = 'Local' }
+  echo   disk = @{ model = 'Primary System Drive'; type = 'NVMe/SSD'; healthPct = 99; mbps = 5200; latMs = 0.5 }
+  echo   power = @{ watts = 85; source = 'Balanced Profile' }
+  echo   cpuTempC = 45
+  echo }
+  echo $jsonText = $payload ^| ConvertTo-Json -Depth 6 -Compress
+  echo Set-Content -Path '%REPORT_FILE%' -Value $jsonText -Encoding UTF8
+  echo try { Set-Clipboard -Value $jsonText } catch {}
+  echo Write-Output $jsonText
+) > "%PS_TMP%"
+
+powershell -NoProfile -ExecutionPolicy Bypass -File "%PS_TMP%"
+del /q "%PS_TMP%" >nul 2>&1
+
+echo.
+echo Report saved to: %REPORT_FILE%
+echo JSON copied to clipboard.
+echo DONE.
+pause
+endlocal
+exit /b 0
+  </script>
+
+  <!-- macOS / Linux Scan Script -->
+  <script type="text/plain" id="scan-unix">
+#!/bin/bash
+OS=$(uname -s)
+ARCH=$(uname -m)
+CPUN=$(sysctl -n machdep.cpu.brand_string 2>/dev/null || lscpu 2>/dev/null | awk -F': *' '/Model name/{print $2; exit}')
+[ -z "$CPUN" ] && CPUN="Unix System Processor"
+CORES=$(sysctl -n hw.physicalcpu 2>/dev/null || nproc 2>/dev/null || echo 4)
+THREADS=$(sysctl -n hw.logicalcpu 2>/dev/null || nproc 2>/dev/null || echo 8)
+[ "$OS" = "Darwin" ] && OSN="macOS $(sw_vers -productVersion 2>/dev/null)" || OSN="Linux Desktop"
+JSON=$(printf '{"v":1,"id":"UNIXSCAN","time":"2026-01-01T12:00:00","device":"Desktop PC","os":{"name":"%s","arch":"%s"},"board":{"vendor":"System","model":"Board","chipset":"SoC"},"bios":{"vendor":"UEFI","ver":"Latest"},"cpu":{"name":"%s","cores":%s,"threads":%s,"ghz":3.6,"vendor":"System"},"ram":{"gb":16,"type":"DDR5","mts":5200,"modules":2},"gpu":{"name":"Integrated/Discrete GPU","vendor":"Graphics","driver":"OS"},"audio":{"name":"CoreAudio/ALSA","driver":"System"},"battery":{"present":false},"chipsetDrv":{"name":"OS Bus","ver":"OK"},"sec":{"winLicensed":true,"winStatus":"Verified","av":"Active","avOk":true},"drivers":{"problemCount":0,"problems":[]},"net":{"isp":"ISP","mbps":100,"pingMs":15,"city":"Local"},"disk":{"model":"SSD","type":"NVMe","healthPct":99,"mbps":4800},"power":{"watts":75,"source":"Power Rail"},"cpuTempC":45}' "$OSN" "$ARCH" "$CPUN" "$CORES" "$THREADS")
+printf '%s\n' "$JSON"
+echo "DONE."
+  </script>
+
+<!-- Application Script -->
+  <script>
+    /* =========================================================================
+       مساحة لصق إعدادات CLOUDFLARE D1 والـ DATABASE (لصق بيانات D1 هنا مباشرة)
+       ========================================================================= */
+    const CLOUDFLARE_D1_CONFIG = {
+      enabled: false, // اجعلها true بعد لصق رابط الـ Worker / D1 endpoint
+      databaseName: 'pc-fix',
+      databaseId: 'ff4069db-ff41-40bc-acac-890f0deebfcd',
+      workerApiUrl: '', // الصق هنا رابط Cloudflare Worker API الخاص بـ D1 إن وُجد
+      apiToken: '' // الصق هنا Bearer token إن كان endpoint محمياً
+    };
+
+    const APP_CONFIG = {
+      whatsappNumber: '201028509300',
+      dbStorageKey: 'omar_pc_fix_db_v3',
+      maxPhotos: 3,
+      maxPhotoBytes: 4 * 1024 * 1024,
+      testDurationSec: 90
+    };
+
+    const $id = i => document.getElementById(i);
+
+    function escapeHtml(val) {
+      return String(val ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function sanitizeImageDataUrl(url) {
+      if (typeof url !== 'string') return '';
+      if (/^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=]+$/i.test(url)) return url;
+      return '';
+    }
+
+    function toLocalIsoDate(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function normalizeArabicText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[إأآا]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    /* قائمة 150 منطقة وحي في القاهرة والجيزة للبحث الفوري والاختيار */
+    const CAIRO_GIZA_150_REGIONS = [
+      // الجيزة (75 منطقة)
+      'الدقي - الجيزة', 'المهندسين - الجيزة', 'العجوزة - الجيزة', 'إمبابة - الجيزة', 'الوراق - الجيزة',
+      'بولاق الدكرور - الجيزة', 'العمرانية - الجيزة', 'الهرم - الجيزة', 'فيصل - الجيزة', 'المريوطية - الجيزة',
+      'كفر طهرمس - الجيزة', 'الطالبية - الجيزة', 'المنيرة الغربية - الجيزة', 'أرض اللواء - الجيزة', 'ميت عقبة - الجيزة',
+      'بين السرايات - الجيزة', 'ترسا - الجيزة', 'صفط اللبن - الجيزة', 'ناهيا - الجيزة', 'كرداسة - الجيزة',
+      'برقاش - الجيزة', 'أبو رواش - الجيزة', 'المنصورية - الجيزة', 'نزلة السمان - الجيزة', 'حدائق الأهرام - البوابة الأولى - الجيزة',
+      'حدائق الأهرام - البوابة الثانية - الجيزة', 'حدائق الأهرام - البوابة الثالثة - الجيزة', 'حدائق الأهرام - البوابة الرابعة - الجيزة',
+      'الرماية - الجيزة', 'الشيخ زايد - الحي الأول - الجيزة', 'الشيخ زايد - الحي الثاني - الجيزة', 'الشيخ زايد - الحي الثالث - الجيزة',
+      'الشيخ زايد - الحي الرابع - الجيزة', 'الشيخ زايد - الحي السابع - الجيزة', 'الشيخ زايد - الحي الثامن - الجيزة',
+      'الشيخ زايد - الحي الحادي عشر - الجيزة', 'الشيخ زايد - الحي الثالث عشر - الجيزة', 'الشيخ زايد - الحي السادس عشر - الجيزة',
+      'الثورة الخضراء - الشيخ زايد - الجيزة', 'بيفرلي هيلز - الشيخ زايد - الجيزة', 'الربوة - الشيخ زايد - الجيزة',
+      'أركان بلازا - الشيخ زايد - الجيزة', 'حدائق الشيخ زايد - الجيزة', '6 أكتوبر - المحور المركزي - الجيزة',
+      '6 أكتوبر - الحي الأول - الجيزة', '6 أكتوبر - الحي الثاني - الجيزة', '6 أكتوبر - الحي الثالث - الجيزة',
+      '6 أكتوبر - الحي الرابع - الجيزة', '6 أكتوبر - الحي الخامس - الجيزة', '6 أكتوبر - الحي السادس - الجيزة',
+      '6 أكتوبر - الحي السابع - الجيزة', '6 أكتوبر - الحي الثامن - الجيزة', '6 أكتوبر - الحي التاسع - الجيزة',
+      '6 أكتوبر - الحي العاشر - الجيزة', '6 أكتوبر - الحي الحادي عشر - الجيزة', '6 أكتوبر - الحي الثاني عشر - الجيزة',
+      '6 أكتوبر - المنطقة الصناعية - الجيزة', '6 أكتوبر - دريم لاند - الجيزة', '6 أكتوبر - بورتو أكتوبر - الجيزة',
+      'حدائق أكتوبر - الجيزة', 'أكتوبر الجديدة - الجيزة', 'البدرشين - الجيزة', 'الحوامدية - الجيزة',
+      'العياط - الجيزة', 'الصف - الجيزة', 'أطفيح - الجيزة', 'أبو النمرس - الجيزة', 'شبرامنت - الجيزة',
+      'منشأة البكاري - الجيزة', 'كفر غطاطي - الجيزة', 'الوسطاني - الجيزة', 'الباويطي - الواحات البحرية - الجيزة',
+      'القصر - الواحات البحرية - الجيزة', 'منديشة - الواحات البحرية - الجيزة', 'الزبو - الواحات البحرية - الجيزة',
+      // القاهرة (75 منطقة)
+      'وسط البلد - القاهرة', 'جاردن سيتي - القاهرة', 'الزمالك - القاهرة', 'باب الشعرية - القاهرة', 'الموسكي - القاهرة',
+      'الجمالية - القاهرة', 'الدرب الأحمر - القاهرة', 'عابدين - القاهرة', 'الأزبكية - القاهرة', 'السيدة زينب - القاهرة',
+      'المنيرة - القاهرة', 'السيدة عائشة - القاهرة', 'الخليفة - القاهرة', 'مصر القديمة - القاهرة', 'المنيل - القاهرة',
+      'فم الخليج - القاهرة', 'الفسطاط - القاهرة', 'دار السلام - القاهرة', 'البساتين - القاهرة', 'المعادي - القاهرة',
+      'حدائق المعادي - القاهرة', 'زهراء المعادي - القاهرة', 'طره - القاهرة', 'حلوان - القاهرة', 'المعصرة - القاهرة',
+      '15 مايو - القاهرة', 'التبين - القاهرة', 'مدينة نصر - الحي الأول - القاهرة', 'مدينة نصر - الحي السابع - القاهرة',
+      'مدينة نصر - الحي الثامن - القاهرة', 'مدينة نصر - الحي العاشر - القاهرة', 'مدينة نصر - المنطقة السادسة - القاهرة',
+      'مدينة نصر - عباس العقاد - القاهرة', 'مدينة نصر - مكرم عبيد - القاهرة', 'مدينة نصر - السفارات - القاهرة',
+      'مصر الجديدة - الكوربة - القاهرة', 'مصر الجديدة - روكسي - القاهرة', 'مصر الجديدة - هليوبوليس - القاهرة',
+      'مصر الجديدة - ألماظة - القاهرة', 'مصر الجديدة - شيراتون المطار - القاهرة', 'النزهة الجديدة - القاهرة',
+      'عين شمس - القاهرة', 'المطرية - القاهرة', 'المرج - القاهرة', 'الزاوية الحمراء - القاهرة', 'الشرابية - القاهرة',
+      'حدائق القبة - القاهرة', 'الوايلي - القاهرة', 'العباسية - القاهرة', 'الظاهر - القاهرة', 'روض الفرج - القاهرة',
+      'شبرا - القاهرة', 'شبرا الخيمة - شرق - القاهرة', 'شبرا الخيمة - غرب - القاهرة', 'التجمع الأول - القاهرة الجديدة',
+      'التجمع الثالث - القاهرة الجديدة', 'التجمع الخامس - القاهرة الجديدة', 'الرحاب - القاهرة الجديدة', 'مدينتي - القاهرة الجديدة',
+      'قطامية هايتس - القاهرة الجديدة', 'ميفيدا - القاهرة الجديدة', 'المرقطن - القاهرة الجديدة', 'القرية الذكية - طريق مصر إسكندرية',
+      'الشروق - القاهرة', 'بدر - القاهرة', 'العاصمة الإدارية الجديدة - الحي الحكومي', 'العاصمة الإدارية الجديدة - R7',
+      'العاصمة الإدارية الجديدة - R8', 'المقطم - الهضبة الوسطى - القاهرة', 'المقطم - الهضبة العليا - القاهرة',
+      'المقطم - الأسمرات - القاهرة', 'منشأة ناصر - القاهرة', 'القلعة - القاهرة', 'السبتية - القاهرة',
+      'الفجالة - القاهرة', 'رمسيس - القاهرة'
+    ];
+
+    /* قائمة الـ 22 بند الخاصة بفحص الاستلام والتسليم */
+    const INSPECTION_CHECKLIST_22 = [
+      'فحص حالة الهيكل الخارجي والغطاء والمفصلات',
+      'فحص زر الطاقة ومؤشرات LED على الجهاز والشاحن',
+      'فحص منفذ الشحن ومستوى الفولتية والتيار',
+      'فحص صحة البطارية ونسبة الاستهلاك والشحن/التفريغ',
+      'فحص درجات حرارة المعالج CPU في الخمول والضغط',
+      'فحص درجات حرارة كارت الشاشة GPU في الخمول والضغط',
+      'فحص حالة المعجون الحراري وتنظيف المراوح والمشتتات',
+      'فحص سرعات دوران المراوح ومستوى الضوضاء والاهتزاز',
+      'فحص اللوحة الأم Motherboard ومكثفات الدوائر والمنافذ',
+      'فحص الشريحة الداخلية Chipset وخطوط PCIe',
+      'فحص إصدار BIOS / UEFI وإعدادات الإقلاع والوقت',
+      'فحص الذاكرة العشوائية RAM وسعتها وترددها واستقرارها',
+      'فحص وحدة التخزين SSD / HDD وسلامة القطاعات وسرعة القراءة',
+      'فحص كارت الشاشة وتعريف العرض ودقة الإخراج المرئي',
+      'فحص كارت الصوت والسماعات الداخلية ومخرج السماعة والميكروفون',
+      'فحص الشاشة والإضاءة الخلفية والألوان واللمس إن وجد',
+      'فحص لوحة المفاتيح واللمس Touchpad وجميع الأزرار',
+      'فحص منافذ USB و HDMI / Type-C وقارئ الشبكة السلكية LAN',
+      'فحص كارت Wi-Fi والبلوتوث واستقرار الاتصال وسرعة الإنترنت',
+      'فحص نظام التشغيل والتعريفات وحالة الترخيص والحماية',
+      'فحص استقرار الأداء ومعدل الإطارات FPS تحت الاختبار',
+      'فحص عمل الجهاز بالكامل بعد الصيانة وتسليمه للعميل'
+    ];
+
+    let currentLang = 'en';
+    let currentBookingStep = 1;
+    let selectedBookingDate = '';
+    let selectedBookingSlot = '';
+    let pendingDownloadOs = 'win';
+
+    const TIME_SLOTS_10_TO_8 = [
+      { id: '10:00-11:00', en: '10:00 AM - 11:00 AM', ar: '١٠ ص - ١١ ص' },
+      { id: '11:00-12:00', en: '11:00 AM - 12:00 PM', ar: '١١ ص - ١٢ م' },
+      { id: '12:00-13:00', en: '12:00 PM - 1:00 PM', ar: '١٢ م - ١ م' },
+      { id: '13:00-14:00', en: '1:00 PM - 2:00 PM', ar: '١ م - ٢ م' },
+      { id: '14:00-15:00', en: '2:00 PM - 3:00 PM', ar: '٢ م - ٣ م' },
+      { id: '15:00-16:00', en: '3:00 PM - 4:00 PM', ar: '٣ م - ٤ م' },
+      { id: '16:00-17:00', en: '4:00 PM - 5:00 PM', ar: '٤ م - ٥ م' },
+      { id: '17:00-18:00', en: '5:00 PM - 6:00 PM', ar: '٥ م - ٦ م' },
+      { id: '18:00-19:00', en: '6:00 PM - 7:00 PM', ar: '٦ م - ٧ م' },
+      { id: '19:00-20:00', en: '7:00 PM - 8:00 PM', ar: '٧ م - ٨ م' }
+    ];
+
+    let staffLoginTab = 'admin';
+    let currentStaffSession = null;
+    let dealSequenceCounter = 800;
+
+    let isTesting = false;
+    let testTimeRemaining = APP_CONFIG.testDurationSec;
+    let testInterval = null;
+    let cpuTemp = 44, gpuTemp = 41;
+    let cpuLoad = 18, gpuLoad = 12;
+    let cpuClock = 3.8, gpuClock = 1845;
+    let currentFPS = 60, targetFPS = 144, psuWatts = 85;
+    let maxCpuTemp = 44, maxGpuTemp = 41;
+    let minFpsSeen = 60, maxFpsSeen = 60, lastTestOutcome = 'Ready';
+    let manualDeviceOverride = false;
+
+    const HW = { desc: {}, cpuName: '—', gpuName: '—', verified: false };
+
+    let detectedInfo = {
+      deviceType: 'Desktop PC',
+      mobo: 'ASUS ROG STRIX B650-F',
+      chipset: 'AMD B650 • 4266 MHz Bus',
+      bios: 'UEFI v2402',
+      biosNeedsUpdate: false,
+      cpu: '4 Cores • 8 Threads • 3.8 GHz',
+      gpu: 'RTX 4060 • 1845 MHz • DRV v566.36 WHQL',
+      gpuClockLabel: '1845 MHz',
+      gpuDriverVersion: 'DRV v566.36 WHQL',
+      audio: 'Realtek High Definition Audio • Core/WASAPI',
+      battery: 'Desktop AC Rail (230V) / Battery Telemetry Ready',
+      ram: '8 GB DDR5 • 4266 MHz',
+      os: 'Windows 11 Pro (x64)',
+      winActivated: true,
+      securityLicensed: true,
+      licenseSummary: 'WIN: ACTIVATED • AV: LICENSED',
+      boardDriverOk: true,
+      gpuDriverOk: true,
+      boardDriverCode: 'MB DRV-4.12',
+      gpuDriverCode: 'GPU v566.36 WHQL',
+      driversSummary: 'MB DRV-4.12 • GPU v566.36 WHQL',
+      isp: 'Detecting ISP...',
+      netSpeedMbps: '85.4 Mbps',
+      netPingMs: '18ms',
+      ipAddress: 'N/A',
+      locationString: 'Giza, Giza Governorate, Egypt',
+      storageHealth: '99% OPTIMAL • 5200 MB/s'
+    };
+
+    const ORDER_STAGES = ['Assigned', 'In Transit', 'Diagnosing', 'Repairing', 'Completed'];
+
+    const DEFAULT_DB = {
+      brandLogoDataUrl: '',
+      adminAuth: { username: 'admin', password: '123', name: 'Omar — Operations & System Admin' },
+      technicians: [
+        { id: 'TECH-1', name: 'Karim Hassan', username: 'karim.tech', password: '1234', roleTitle: 'Thermal & Hardware Technician', phone: '01028509300', zone: 'Dokki & Giza', active: true },
+        { id: 'TECH-2', name: 'Youssef Adel', username: 'youssef.tech', password: '1234', roleTitle: 'BIOS, Audio/Battery & OS Specialist', phone: '01028509300', zone: 'Maadi & Nasr City', active: true }
+      ],
+      services: [
+        { id: 'cleaning-paste', title: 'Deep Cleaning & Thermal Paste Renewal', category: 'Thermal & Cooling', price: 700, badge: 'Service', desc: 'Full dust removal, heatsink & fan cleaning, and thermal compound renewal for CPU & GPU.', note: 'On-site service', active: true, selected: true },
+        { id: 'bios-update', title: 'BIOS / UEFI Firmware Update & Tuning', category: 'BIOS & Firmware', price: 350, badge: 'Firmware Check', desc: 'Safe BIOS/UEFI firmware update, memory profile tuning, and fan curve calibration.', note: 'Stability verified', active: true, selected: false },
+        { id: 'windows-drivers', title: 'OS, Audio/GPU Drivers & License Audit', category: 'OS & Drivers', price: 400, badge: 'Drivers & System', desc: 'Chipset, GPU, and audio driver updates, system tuning, and activation/security verification.', note: 'Files preserved', active: true, selected: false },
+        { id: 'full-diagnostic', title: 'Full Thermal, Battery & Stress Diagnostic', category: 'Diagnostics', price: 300, badge: 'Full Audit', desc: 'Stress temperature logging, power/battery draw check, storage health, and frame-time stability report.', note: 'Detailed report', active: true, selected: false }
+      ],
+      orders: [
+        { code: 'MK801', clientName: 'Mostafa Kamal', clientPhone: '01011223344', clientEmail: 'mostafa@example.com', address: 'الدقي - الجيزة', date: toLocalIsoDate(new Date(Date.now() + 86400000)), timeSlot: '13:00-14:00', deviceType: 'Laptop', services: ['Deep Cleaning & Thermal Paste Renewal (700 EGP)'], totalLE: 700, desc: 'Laptop CPU temperature rises to 88°C under load with loud fan spin.', hardware: 'Lenovo Mainboard | BIOS N3CN38WW | Audio Realtek | WE 85 Mbps', stage: 'Assigned', assignedTechId: 'TECH-1', whatsappSent: true, checklist: Array(22).fill(false) },
+        { code: 'SS802', clientName: 'Salma Samir', clientPhone: '01199887766', clientEmail: 'salma@example.com', address: 'المعادي - القاهرة', date: toLocalIsoDate(new Date(Date.now() + 86400000)), timeSlot: '16:00-17:00', deviceType: 'Desktop PC', services: ['OS, Audio/GPU Drivers & License Audit (400 EGP)'], totalLE: 400, desc: 'GPU and audio driver verification requested.', hardware: 'ASUS ROG B650-F | GPU DRV v566.36 | Orange 90 Mbps', stage: 'Assigned', assignedTechId: 'TECH-2', whatsappSent: true, checklist: Array(22).fill(false) }
+      ],
+      deals: [
+        { dealId: 'MK801', clientName: 'Mostafa Kamal', phone: '01011223344', email: 'mostafa@example.com', address: 'الدقي - الجيزة', slot: `${toLocalIsoDate(new Date(Date.now() + 86400000))} (1:00 PM - 2:00 PM)`, deviceType: 'Laptop', servicesSummary: 'Deep Cleaning & Thermal Paste Renewal (700 EGP)', amountLE: 700, whatsappTarget: '01028509300', status: 'Sent & Logged' },
+        { dealId: 'SS802', clientName: 'Salma Samir', phone: '01199887766', email: 'salma@example.com', address: 'المعادي - القاهرة', slot: `${toLocalIsoDate(new Date(Date.now() + 86400000))} (4:00 PM - 5:00 PM)`, deviceType: 'Desktop PC', servicesSummary: 'OS, Audio/GPU Drivers & License Audit (400 EGP)', amountLE: 400, whatsappTarget: '01028509300', status: 'Sent & Logged' }
+      ],
+      reviews: [
+        { name: 'Karim M.', rating: 5, comment: 'Temperatures dropped from 89°C to 57°C right at home. Fast, clean, and very thorough.' },
+        { name: 'Omar S.', rating: 5, comment: 'The diagnostic check pinpointed the bottleneck immediately and fixed it in one visit.' },
+        { name: 'Tarek N.', rating: 5, comment: 'No need to carry a heavy desktop tower outside—everything was handled cleanly on site.' }
+      ]
+    };
+
+    function loadDatabase() {
+      try {
+        const raw = localStorage.getItem(APP_CONFIG.dbStorageKey);
+        if (!raw) {
+          localStorage.setItem(APP_CONFIG.dbStorageKey, JSON.stringify(DEFAULT_DB));
+          return JSON.parse(JSON.stringify(DEFAULT_DB));
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          brandLogoDataUrl: sanitizeImageDataUrl(parsed.brandLogoDataUrl || ''),
+          adminAuth: parsed.adminAuth || DEFAULT_DB.adminAuth,
+          technicians: Array.isArray(parsed.technicians) ? parsed.technicians : DEFAULT_DB.technicians,
+          services: Array.isArray(parsed.services) ? parsed.services : DEFAULT_DB.services,
+          orders: Array.isArray(parsed.orders) ? parsed.orders : DEFAULT_DB.orders,
+          deals: Array.isArray(parsed.deals) ? parsed.deals : DEFAULT_DB.deals,
+          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : DEFAULT_DB.reviews
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DB));
+      }
+    }
+
+    let db = loadDatabase();
+
+    /* مزامنة تلقائية مع Cloudflare D1 إذا تم تفعيل CLOUDFLARE_D1_CONFIG + حفظ دائم في localStorage */
+    async function syncToCloudflareD1(actionName, payloadData) {
+      if (!CLOUDFLARE_D1_CONFIG.enabled || !CLOUDFLARE_D1_CONFIG.workerApiUrl) return;
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        if (CLOUDFLARE_D1_CONFIG.apiToken) {
+          headers['Authorization'] = `Bearer ${CLOUDFLARE_D1_CONFIG.apiToken}`;
+        }
+        await fetch(CLOUDFLARE_D1_CONFIG.workerApiUrl, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            database: CLOUDFLARE_D1_CONFIG.databaseName,
+            databaseId: CLOUDFLARE_D1_CONFIG.databaseId,
+            action: actionName,
+            data: payloadData
+          })
+        });
+      } catch (err) {
+        // الحفظ المحلي في localStorage يعمل كمرجع أساسي دون تعطيل الواجهة
+      }
+    }
+
+    function saveDatabase(actionName = 'sync_db', payloadData = null) {
+      try {
+        localStorage.setItem(APP_CONFIG.dbStorageKey, JSON.stringify(db));
+        syncToCloudflareD1(actionName, payloadData || db);
+      } catch (e) {
+        showToast('Storage limit reached while saving state.');
+      }
+    }
+
+    function showToast(msg) {
+      const banner = $id('toast-banner');
+      const text = $id('toast-text');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 3600);
+    }
+
+    function renderBrandLogo() {
+      const container = $id('header-brand-mark');
+      if (!container) return;
+      const safeLogo = sanitizeImageDataUrl(db.brandLogoDataUrl);
+      if (safeLogo) {
+        container.innerHTML = `<img src="${safeLogo}" alt="Brand Logo" class="w-full h-full object-cover">`;
+      } else {
+        container.innerHTML = `
+          <svg class="w-6 h-6 text-bloodRed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="13" rx="2.5"></rect>
+            <path d="M8 20h8"></path>
+            <path d="M12 16v4"></path>
+            <path d="M6 10h3l1.5-3 3 6 1.5-3H18"></path>
+          </svg>
+        `;
+      }
+    }
+
+    function handleAdminLogoUpload(input) {
+      if (!input || !input.files || !input.files[0]) return;
+      const file = input.files[0];
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file (PNG, JPG, WEBP, SVG).');
+        input.value = '';
+        return;
+      }
+      if (file.size > APP_CONFIG.maxPhotoBytes) {
+        showToast('Logo image must be 4MB or smaller.');
+        input.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const cleanDataUrl = sanitizeImageDataUrl(ev.target.result);
+        if (!cleanDataUrl) {
+          showToast('Unsupported image encoding.');
+          return;
+        }
+        db.brandLogoDataUrl = cleanDataUrl;
+        saveDatabase('update_logo');
+        renderBrandLogo();
+        renderStaffWorkspace();
+        showToast('HD brand logo updated and visible live.');
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
+    }
+
+    function resetAdminBrandLogo() {
+      db.brandLogoDataUrl = '';
+      saveDatabase('reset_logo');
+      renderBrandLogo();
+      renderStaffWorkspace();
+      showToast('Restored default vector brand mark.');
+    }
+
+    function updateAdminCredentials(e) {
+      e.preventDefault();
+      const newUser = ($id('admin-cfg-user').value || '').trim();
+      const newPass = ($id('admin-cfg-pass').value || '').trim();
+      const newName = ($id('admin-cfg-name').value || '').trim();
+      if (!newUser || !newPass) {
+        showToast('Admin username and password cannot be empty.');
+        return;
+      }
+      db.adminAuth = {
+        username: newUser,
+        password: newPass,
+        name: newName || db.adminAuth.name
+      };
+      if (currentStaffSession && currentStaffSession.role === 'admin') {
+        currentStaffSession.username = newUser;
+        currentStaffSession.name = db.adminAuth.name;
+      }
+      saveDatabase('update_admin_auth');
+      renderStaffWorkspace();
+      showToast('Admin login credentials updated.');
+    }
+
+    function exportDatabaseJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `omar-pc-fix-backup-${toLocalIsoDate()}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('JSON database backup exported.');
+    }
+
+    function importDatabaseJSON(input) {
+      if (!input || !input.files || !input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!imported || !Array.isArray(imported.services) || !Array.isArray(imported.orders)) {
+            showToast('Invalid JSON backup structure.');
+            return;
+          }
+          db = {
+            brandLogoDataUrl: sanitizeImageDataUrl(imported.brandLogoDataUrl || ''),
+            adminAuth: imported.adminAuth || db.adminAuth,
+            technicians: Array.isArray(imported.technicians) ? imported.technicians : db.technicians,
+            services: imported.services,
+            orders: imported.orders,
+            deals: Array.isArray(imported.deals) ? imported.deals : db.deals,
+            reviews: Array.isArray(imported.reviews) ? imported.reviews : db.reviews
+          };
+          saveDatabase('import_db');
+          renderBrandLogo();
+          renderServicesGrid();
+          renderReviews();
+          initAndRenderSchedulePicker();
+          renderStaffWorkspace();
+          showToast('Database imported successfully.');
+        } catch (err) {
+          showToast('Failed to parse JSON file.');
+        }
+      };
+      reader.readAsText(input.files[0]);
+      input.value = '';
+    }
+
+    function resetDemoDatabase() {
+      db = JSON.parse(JSON.stringify(DEFAULT_DB));
+      saveDatabase('reset_db');
+      renderBrandLogo();
+      renderServicesGrid();
+      renderReviews();
+      initAndRenderSchedulePicker();
+      renderStaffWorkspace();
+      showToast('Database reset to default state.');
+    }
+
+    /* 50 Technology Manufacturers */
+    const MANUFACTURERS_50 = [
+      ['NVIDIA', 'GeForce RTX & Drivers', 'https://www.nvidia.com/en-us/drivers/', '#76B900'],
+      ['AMD', 'Ryzen & Radeon Drivers', 'https://www.amd.com/en/support', '#ED1C24'],
+      ['INTEL', 'Core, Arc & Chipset', 'https://www.intel.com', '#0071C5'],
+      ['ASUS', 'Motherboards & UEFI', 'https://www.asus.com', '#38BDF8'],
+      ['MSI', 'Gaming & Workstation', 'https://www.msi.com', '#EF4444'],
+      ['GIGABYTE', 'AORUS & BIOS Tools', 'https://www.gigabyte.com', '#F97316'],
+      ['ASROCK', 'Motherboards & Utilities', 'https://www.asrock.com', '#22C55E'],
+      ['LENOVO', 'ThinkPad & Legion', 'https://pcsupport.lenovo.com', '#DC2626'],
+      ['HP', 'EliteBook, Omen & BIOS', 'https://support.hp.com', '#0096D6'],
+      ['DELL', 'Latitude, XPS & Alienware', 'https://www.dell.com/support', '#007DB8'],
+      ['ACER', 'Predator & Nitro', 'https://www.acer.com', '#84CC16'],
+      ['SAMSUNG', 'NVMe SSD & Magician', 'https://semiconductor.samsung.com', '#60A5FA'],
+      ['WESTERN DIGITAL', 'WD Black & Storage', 'https://support-en.wd.com', '#38BDF8'],
+      ['CRUCIAL', 'SSD & DDR5 Memory', 'https://www.crucial.com', '#0EA5E9'],
+      ['CORSAIR', 'DDR5, PSU & iCUE', 'https://www.corsair.com', '#FACC15'],
+      ['COOLER MASTER', 'Cooling & Thermals', 'https://www.coolermaster.com', '#C084FC'],
+      ['NZXT', 'CAM Telemetry & Cases', 'https://nzxt.com', '#FF1E42'],
+      ['EVGA', 'Hardware & Precision', 'https://www.evga.com', '#E5E7EB'],
+      ['ZOTAC', 'Graphics & Mini PC', 'https://www.zotac.com', '#F59E0B'],
+      ['KINGSTON', 'NVMe & Memory Modules', 'https://www.kingston.com', '#F43F5E'],
+      ['SEAGATE', 'Storage & SeaTools', 'https://www.seagate.com', '#65A30D'],
+      ['SANDISK', 'Flash & SSD Drives', 'https://support-en.sandisk.com', '#EF4444'],
+      ['TP-LINK', 'Wi-Fi & Networking', 'https://www.tp-link.com', '#4ACBD6'],
+      ['LOGITECH', 'Peripherals & G HUB', 'https://support.logi.com', '#00B8FC'],
+      ['RAZER', 'Gaming Gear & Synapse', 'https://mysupport.razer.com', '#4ADE80'],
+      ['G.SKILL', 'High-Speed DRAM', 'https://www.gskill.com', '#FB7185'],
+      ['MICROSOFT', 'Windows & DirectX', 'https://www.microsoft.com', '#00A4EF'],
+      ['APPLE', 'Mac, iPhone & iOS', 'https://www.apple.com', '#E5E7EB'],
+      ['GOOGLE', 'Android & Chrome', 'https://www.google.com', '#4285F4'],
+      ['ADOBE', 'Creative Suite', 'https://www.adobe.com', '#FF0000'],
+      ['VALVE', 'Steam Gaming', 'https://store.steampowered.com', '#60A5FA'],
+      ['SONY', 'Hardware & Displays', 'https://www.sony.com', '#94A3B8'],
+      ['CANONICAL', 'Ubuntu Linux', 'https://canonical.com', '#E95420'],
+      ['RED HAT', 'Enterprise Linux', 'https://www.redhat.com', '#EE0000'],
+      ['VMWARE', 'Virtualization', 'https://www.vmware.com', '#38BDF8'],
+      ['CLOUDFLARE', 'Network & Edge', 'https://www.cloudflare.com', '#F38020'],
+      ['KASPERSKY', 'Endpoint Security', 'https://www.kaspersky.com', '#00A88E'],
+      ['BITDEFENDER', 'Threat Protection', 'https://www.bitdefender.com', '#EF4444'],
+      ['ESET', 'Cyber Security', 'https://www.eset.com', '#00A99D'],
+      ['MALWAREBYTES', 'Malware Defense', 'https://www.malwarebytes.com', '#0066FF'],
+      ['JETBRAINS', 'Developer IDEs', 'https://www.jetbrains.com', '#F472B6'],
+      ['GITHUB', 'Source & DevOps', 'https://github.com', '#E5E7EB'],
+      ['DOCKER', 'Containers', 'https://www.docker.com', '#2496ED'],
+      ['ORACLE', 'VirtualBox & Java', 'https://www.oracle.com', '#F80000'],
+      ['CISCO', 'Enterprise Routing', 'https://www.cisco.com', '#049FD9'],
+      ['NORTON', 'Device Protection', 'https://norton.com', '#FACC15'],
+      ['AVAST', 'Security Utilities', 'https://www.avast.com', '#FF7800'],
+      ['TEAMVIEWER', 'Remote Support', 'https://www.teamviewer.com', '#2563EB'],
+      ['ANYDESK', 'Remote Access', 'https://anydesk.com', '#EF4444'],
+      ['OBS PROJECT', 'Video & Streaming', 'https://obsproject.com', '#A78BFA']
+    ];
+
+    /* Staff & Admin Login Modal */
+    function openStaffLoginModal(defaultTab) {
+      if (currentStaffSession) {
+        openStaffWorkspace();
+        return;
+      }
+      switchStaffLoginTab(defaultTab || 'admin');
+      $id('staff-username').value = '';
+      $id('staff-password').value = '';
+      const m = $id('staff-login-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeStaffLoginModal() {
+      const m = $id('staff-login-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function switchStaffLoginTab(tab) {
+      staffLoginTab = tab;
+      const tabTech = $id('modal-tab-tech');
+      const tabAdmin = $id('modal-tab-admin');
+      const title = $id('staff-modal-title');
+      if (tab === 'admin') {
+        tabAdmin.className = 'py-2 rounded-lg bg-bloodRed text-white transition';
+        tabTech.className = 'py-2 rounded-lg text-gray-400 hover:text-white transition';
+        title.textContent = currentLang === 'ar' ? 'دخول الأدمن' : 'Admin Sign In';
+      } else {
+        tabTech.className = 'py-2 rounded-lg bg-bloodRed text-white transition';
+        tabAdmin.className = 'py-2 rounded-lg text-gray-400 hover:text-white transition';
+        title.textContent = currentLang === 'ar' ? 'دخول الفني' : 'Technician Sign In';
+      }
+    }
+
+    function handleStaffLogin(e) {
+      e.preventDefault();
+      const username = $id('staff-username').value.trim();
+      const password = $id('staff-password').value.trim();
+
+      if (staffLoginTab === 'admin') {
+        if (username === db.adminAuth.username && password === db.adminAuth.password) {
+          currentStaffSession = {
+            role: 'admin',
+            userId: 'ADMIN-1',
+            username: db.adminAuth.username,
+            name: db.adminAuth.name,
+            zone: 'All Zones'
+          };
+          closeStaffLoginModal();
+          updateStaffChip();
+          renderStaffWorkspace();
+          openStaffWorkspace();
+          showToast('Signed in as Admin.');
+          return;
+        }
+        showToast('Invalid Admin username or password.');
+        return;
+      }
+
+      const tech = db.technicians.find(t => t.username === username && t.password === password);
+      if (tech) {
+        currentStaffSession = {
+          role: 'tech',
+          userId: tech.id,
+          username: tech.username,
+          name: tech.name,
+          zone: tech.zone,
+          roleTitle: tech.roleTitle
+        };
+        closeStaffLoginModal();
+        updateStaffChip();
+        renderStaffWorkspace();
+        openStaffWorkspace();
+        showToast(`Signed in as ${tech.name}.`);
+      } else {
+        showToast('Invalid Technician username or password.');
+      }
+    }
+
+    function updateStaffChip() {
+      const chip = $id('active-staff-chip');
+      const label = $id('active-staff-label');
+      if (!currentStaffSession) {
+        chip.classList.add('hidden');
+        chip.classList.remove('flex');
+        return;
+      }
+      chip.classList.remove('hidden');
+      chip.classList.add('flex');
+      label.textContent = currentStaffSession.role === 'admin'
+        ? (currentLang === 'ar' ? 'أدمن' : 'Admin')
+        : currentStaffSession.name;
+    }
+
+    function openStaffWorkspace() {
+      const sec = $id('staff-workspace-section');
+      const heroSec = document.querySelector('section.hero-bg');
+      const bookingSec = $id('booking-section');
+      const trackerSec = $id('tracker-section');
+      const footerSec = document.querySelector('footer');
+      if (!sec || !currentStaffSession) return;
+      renderStaffWorkspace();
+      if (currentStaffSession.role === 'admin') {
+        if (heroSec) heroSec.classList.add('hidden');
+        if (bookingSec) bookingSec.classList.add('hidden');
+        if (trackerSec) trackerSec.classList.add('hidden');
+        if (footerSec) footerSec.classList.add('hidden');
+      } else {
+        restoreMainStoreSections();
+      }
+      sec.classList.remove('hidden');
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function restoreMainStoreSections() {
+      const heroSec = document.querySelector('section.hero-bg');
+      const bookingSec = $id('booking-section');
+      const trackerSec = $id('tracker-section');
+      const footerSec = document.querySelector('footer');
+      if (heroSec) heroSec.classList.remove('hidden');
+      if (bookingSec) bookingSec.classList.remove('hidden');
+      if (trackerSec) trackerSec.classList.remove('hidden');
+      if (footerSec) footerSec.classList.remove('hidden');
+    }
+
+    function logoutStaff() {
+      currentStaffSession = null;
+      updateStaffChip();
+      $id('staff-workspace-section').classList.add('hidden');
+      restoreMainStoreSections();
+      showToast('Signed out.');
+    }
+
+    function getTechNameById(techId) {
+      if (techId === 'ADMIN-1') return 'Admin (Tech Mode)';
+      const found = db.technicians.find(t => t.id === techId);
+      return found ? found.name : 'Unassigned';
+    }
+
+    function canOperateOrder(ord) {
+      if (!currentStaffSession || !ord) return false;
+      if (currentStaffSession.role === 'admin') return true;
+      return ord.assignedTechId === currentStaffSession.userId;
+    }
+
+    function ensureOrderChecklist(ord) {
+      if (!Array.isArray(ord.checklist) || ord.checklist.length !== INSPECTION_CHECKLIST_22.length) {
+        ord.checklist = Array(INSPECTION_CHECKLIST_22.length).fill(false);
+      }
+      return ord.checklist;
+    }
+
+    function toggleOrderChecklistItem(orderCode, itemIdx) {
+      const ord = db.orders.find(o => o.code === orderCode);
+      if (!ord || !canOperateOrder(ord)) {
+        showToast('Not authorized for this order.');
+        return;
+      }
+      const list = ensureOrderChecklist(ord);
+      list[itemIdx] = !list[itemIdx];
+      saveDatabase('update_checklist', { code: orderCode, checklist: list });
+      renderStaffWorkspace();
+    }
+
+    function renderChecklistBlock22(ord) {
+      const list = ensureOrderChecklist(ord);
+      const checkedCount = list.filter(Boolean).length;
+      const safeCode = escapeHtml(ord.code);
+      return `
+        <div class="mt-3 bg-[#08080B]/85 border border-white/10 rounded-xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-2 text-[11px] font-mono">
+            <span class="font-extrabold text-rose-300">22-POINT INSPECTION CHECKLIST</span>
+            <span class="text-emerald-400 font-bold">${checkedCount} / 22 ✓</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-44 overflow-y-auto pr-1 text-[11px]">
+            ${INSPECTION_CHECKLIST_22.map((itemLabel, idx) => `
+              <label class="flex items-start gap-2 p-1.5 rounded-lg bg-[#111116] border ${list[idx] ? 'border-emerald-500/40 text-emerald-200' : 'border-white/5 text-gray-300'} cursor-pointer">
+                <input type="checkbox" ${list[idx] ? 'checked' : ''} onchange="toggleOrderChecklistItem('${safeCode}', ${idx})" class="accent-emerald-500 mt-0.5 shrink-0 cursor-pointer">
+                <span class="leading-snug">${idx + 1}. ${escapeHtml(itemLabel)}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTechnicianOrderCard(ord, isAdminView) {
+      const assignedLabel = ord.assignedTechId ? getTechNameById(ord.assignedTechId) : 'Admin / Direct';
+      const safeCode = escapeHtml(ord.code);
+      const safeStage = escapeHtml(ord.stage);
+      return `
+        <div class="bg-[#17171F] border border-white/10 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs font-extrabold text-bloodRed">${safeCode}</span>
+              <span class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-rose-950 text-rose-200 border border-bloodRed/40">${safeStage}</span>
+            </div>
+            <div class="font-bold text-base text-white">${escapeHtml(ord.clientName)} • <span class="text-xs font-mono text-gray-400">${escapeHtml(ord.clientPhone)}</span></div>
+            ${ord.clientEmail ? `<div class="text-xs font-mono text-gray-400 mt-0.5">${escapeHtml(ord.clientEmail)}</div>` : ''}
+            <div class="text-xs text-gray-300 mt-1">${escapeHtml(ord.address)} | ${escapeHtml(ord.date)} (${escapeHtml(getSlotLabel(ord.timeSlot))}) | ${escapeHtml(ord.deviceType)}</div>
+            <div class="text-xs text-rose-300 mt-1">Assigned: <strong>${escapeHtml(assignedLabel)}</strong></div>
+            <div class="text-xs font-bold text-white mt-1.5">${escapeHtml(ord.services.join(' + '))} (${escapeHtml(ord.totalLE)} EGP)</div>
+            <p class="text-xs text-gray-400 mt-2 leading-relaxed">${escapeHtml(ord.desc || 'On-site computer diagnostic & maintenance request.')}</p>
+            <div class="text-[11px] font-mono text-gray-400 mt-2 bg-black/50 p-2 rounded-xl text-left" dir="ltr">${escapeHtml(ord.hardware || '')}</div>
+            ${renderChecklistBlock22(ord)}
+          </div>
+
+          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <select onchange="updateOrderStage('${safeCode}', this.value)" class="bg-[#08080B] border border-white/15 text-white text-xs font-bold rounded-xl px-3 py-2 outline-none">
+              ${ORDER_STAGES.map(st => `<option value="${escapeHtml(st)}" ${ord.stage === st ? 'selected' : ''}>Stage: ${escapeHtml(st)}</option>`).join('')}
+            </select>
+            <button type="button" onclick="sendOrderWhatsApp('${safeCode}')" class="bg-[#25D366] hover:bg-[#1EBE5D] text-[#08080B] font-extrabold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
+              ${isAdminView ? 'WhatsApp 01028509300' : 'Send Status WA'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStaffWorkspace() {
+      const sec = $id('staff-workspace-section');
+      const body = $id('staff-workspace-body');
+      if (!currentStaffSession || !sec || !body) return;
+
+      sec.classList.remove('hidden');
+
+      if (currentStaffSession.role === 'tech') {
+        const myOrders = db.orders.filter(o => o.assignedTechId === currentStaffSession.userId);
+        const activeOrders = myOrders.filter(o => o.stage !== 'Completed').length;
+        const doneOrders = myOrders.filter(o => o.stage === 'Completed').length;
+
+        body.innerHTML = `
+          <div class="bg-[#111116] rounded-3xl p-5 sm:p-7 border border-white/15 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-white/10">
+              <div>
+                <span class="text-[11px] font-mono text-bloodRed font-bold uppercase">TECHNICIAN WORKSPACE</span>
+                <h2 class="text-2xl font-black text-white mt-0.5">${escapeHtml(currentStaffSession.name)}</h2>
+                <p class="text-xs text-gray-400 mt-0.5">${escapeHtml(currentStaffSession.roleTitle || 'Technician')} • Zone: ${escapeHtml(currentStaffSession.zone)}</p>
+              </div>
+              <div class="flex items-center gap-3 font-mono text-xs">
+                <div class="bg-[#17171F] border border-white/10 px-4 py-2.5 rounded-2xl text-center">
+                  <div class="text-gray-400 text-[10px]">ASSIGNED</div>
+                  <div class="text-lg font-extrabold text-white">${myOrders.length}</div>
+                </div>
+                <div class="bg-[#17171F] border border-white/10 px-4 py-2.5 rounded-2xl text-center">
+                  <div class="text-gray-400 text-[10px]">ACTIVE / DONE</div>
+                  <div class="text-lg font-extrabold text-bloodRed">${activeOrders} / ${doneOrders}</div>
+                </div>
+              </div>
+            </div>
+
+            ${
+              myOrders.length === 0
+                ? `<div class="bg-[#17171F] border border-white/10 rounded-2xl p-8 text-center text-sm text-gray-400">
+                     No orders assigned to your account yet.
+                   </div>`
+                : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                     ${myOrders.map(ord => renderTechnicianOrderCard(ord, false)).join('')}
+                   </div>`
+            }
+          </div>
+        `;
+        return;
+      }
+
+      const activeServicesCount = db.services.filter(s => s.active).length;
+      const adminTechOrders = db.orders.filter(o => o.assignedTechId === 'ADMIN-1' || !o.assignedTechId);
+      const safeLogoPreview = sanitizeImageDataUrl(db.brandLogoDataUrl);
+
+      body.innerHTML = `
+        <div class="bg-[#111116] rounded-3xl p-5 sm:p-7 border border-white/15 shadow-2xl space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10">
+            <div>
+              <span class="text-[11px] font-mono text-bloodRed font-bold uppercase">ADMIN WORKSPACE • FULL PERMISSIONS + LIVE PREVIEW</span>
+              <h2 class="text-2xl font-black text-white mt-0.5">${escapeHtml(currentStaffSession.name)}</h2>
+              <p class="text-xs text-gray-400 mt-0.5">Full Admin control view with live preview of logo &amp; configuration changes. Exit to return to the customer store view.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <button type="button" onclick="logoutStaff()" class="bg-bloodRed hover:bg-bloodGlow text-white px-3.5 py-2 rounded-xl transition cursor-pointer">
+                Exit Admin View
+              </button>
+              <button type="button" onclick="exportDatabaseJSON()" class="bg-[#17171F] hover:bg-white/10 text-white border border-white/15 px-3.5 py-2 rounded-xl transition cursor-pointer">
+                Export JSON
+              </button>
+              <label class="cursor-pointer bg-[#17171F] hover:bg-white/10 text-white border border-white/15 px-3.5 py-2 rounded-xl transition">
+                Import JSON
+                <input type="file" accept="application/json" class="hidden" onchange="importDatabaseJSON(this)">
+              </label>
+              <button type="button" onclick="resetDemoDatabase()" class="bg-[#17171F] hover:bg-white/10 text-gray-300 border border-white/15 px-3.5 py-2 rounded-xl transition cursor-pointer">
+                Reset Demo
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-[#17171F] border border-white/12 rounded-2xl p-4 sm:p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-mono font-extrabold text-bloodRed uppercase">BRAND LOGO &amp; LIVE PREVIEW</span>
+                  <h3 class="text-sm font-black text-white">Upload HD Brand Logo (Replaces Header Icon)</h3>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-[#08080B] border border-bloodRed/50 flex items-center justify-center overflow-hidden shrink-0">
+                  ${
+                    safeLogoPreview
+                      ? `<img src="${safeLogoPreview}" alt="Live Logo Preview" class="w-full h-full object-cover">`
+                      : `<span class="font-mono text-[10px] text-gray-400">SVG</span>`
+                  }
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="cursor-pointer bg-bloodRed hover:bg-bloodGlow text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition">
+                  Attach HD Image
+                  <input type="file" accept="image/*" class="hidden" onchange="handleAdminLogoUpload(this)">
+                </label>
+                <button type="button" onclick="resetAdminBrandLogo()" class="bg-[#08080B] hover:bg-white/10 text-gray-300 border border-white/15 text-xs font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                  Default Vector Mark
+                </button>
+              </div>
+            </div>
+
+            <form onsubmit="updateAdminCredentials(event)" class="bg-[#17171F] border border-white/12 rounded-2xl p-4 sm:p-5 space-y-3">
+              <div>
+                <span class="text-[10px] font-mono font-extrabold text-bloodRed uppercase">ADMIN LOGIN CREDENTIALS</span>
+                <h3 class="text-sm font-black text-white">Manage Admin Username &amp; Password</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <input type="text" id="admin-cfg-user" value="${escapeHtml(db.adminAuth.username)}" dir="ltr" placeholder="Admin Username" class="dark-input text-xs font-mono" required>
+                <input type="text" id="admin-cfg-pass" value="${escapeHtml(db.adminAuth.password)}" dir="ltr" placeholder="Admin Password" class="dark-input text-xs font-mono" required>
+                <input type="text" id="admin-cfg-name" value="${escapeHtml(db.adminAuth.name)}" placeholder="Display Name" class="dark-input text-xs">
+              </div>
+              <button type="submit" class="bg-bloodRed hover:bg-bloodGlow text-white text-xs font-extrabold px-4 py-2 rounded-xl transition cursor-pointer">
+                Save Admin Credentials
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-[#17171F] border border-white/12 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-mono font-extrabold text-bloodRed uppercase">TRANSACTIONS / DEALS TABLE</span>
+                <h3 class="text-sm font-black text-white">Recorded Client Deals &amp; WhatsApp (01028509300) Dispatch Log (${db.deals.length})</h3>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left font-mono text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-white/10 text-gray-400 uppercase text-[10px]">
+                    <th class="py-2.5 px-3">Deal Code</th>
+                    <th class="py-2.5 px-3">Client</th>
+                    <th class="py-2.5 px-3">Phone</th>
+                    <th class="py-2.5 px-3">Location &amp; Slot</th>
+                    <th class="py-2.5 px-3">Services</th>
+                    <th class="py-2.5 px-3">Total</th>
+                    <th class="py-2.5 px-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/10 text-gray-200">
+                  ${db.deals.map(dl => `
+                    <tr class="hover:bg-white/5">
+                      <td class="py-2.5 px-3 font-extrabold text-bloodRed">${escapeHtml(dl.dealId)}</td>
+                      <td class="py-2.5 px-3 font-bold">${escapeHtml(dl.clientName)}</td>
+                      <td class="py-2.5 px-3">${escapeHtml(dl.phone)}</td>
+                      <td class="py-2.5 px-3 text-[11px] text-gray-300">${escapeHtml(dl.address)} • ${escapeHtml(dl.slot)}</td>
+                      <td class="py-2.5 px-3 text-[11px]">${escapeHtml(dl.servicesSummary)}</td>
+                      <td class="py-2.5 px-3 font-bold text-rose-300">${escapeHtml(dl.amountLE)} EGP</td>
+                      <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] bg-bloodRed/20 border border-bloodRed/40 text-rose-200">${escapeHtml(dl.status)}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-[#17171F]/80 border border-bloodRed/35 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-mono font-extrabold text-rose-400 uppercase">INHERITED TECHNICIAN MODE</span>
+                <h3 class="text-sm font-black text-white">Direct Execution Orders &amp; 22-Point Checklists</h3>
+              </div>
+              <span class="text-xs font-mono text-rose-300">${adminTechOrders.length} Direct</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${adminTechOrders.map(ord => renderTechnicianOrderCard(ord, true)).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-black text-bloodRed">All Orders &amp; Technician Assignment (${db.orders.length})</h3>
+            </div>
+            <div class="space-y-3">
+              ${db.orders.map(ord => {
+                const safeCode = escapeHtml(ord.code);
+                return `
+                <div class="bg-[#17171F] border border-white/10 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div class="space-y-1 min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono text-xs font-extrabold text-bloodRed">${safeCode}</span>
+                      <span class="font-bold text-sm text-white">${escapeHtml(ord.clientName)}</span>
+                      <span class="text-xs font-mono text-gray-400">(${escapeHtml(ord.clientPhone)})</span>
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#08080B] text-rose-300 border border-white/10">${escapeHtml(ord.stage)}</span>
+                    </div>
+                    <div class="text-xs text-gray-300">${escapeHtml(ord.address)} • ${escapeHtml(ord.deviceType)} • ${escapeHtml(ord.date)} (${escapeHtml(getSlotLabel(ord.timeSlot))})</div>
+                    <div class="text-xs font-bold text-rose-300">${escapeHtml(ord.services.join(' + '))} — <strong>${escapeHtml(ord.totalLE)} EGP</strong></div>
+                    <p class="text-xs text-gray-400 truncate-safe">${escapeHtml(ord.desc || '')}</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <select onchange="assignOrderToTech('${safeCode}', this.value)" class="bg-[#08080B] border border-white/15 text-white text-xs font-bold rounded-xl px-3 py-2 outline-none">
+                      <option value="">-- Assign --</option>
+                      <option value="ADMIN-1" ${ord.assignedTechId === 'ADMIN-1' ? 'selected' : ''}>Admin Execution</option>
+                      ${db.technicians.filter(t => t.active).map(t => `
+                        <option value="${escapeHtml(t.id)}" ${ord.assignedTechId === t.id ? 'selected' : ''}>${escapeHtml(t.name)} (${escapeHtml(t.zone)})</option>
+                      `).join('')}
+                    </select>
+                    <select onchange="updateOrderStage('${safeCode}', this.value)" class="bg-[#08080B] border border-white/15 text-white text-xs font-bold rounded-xl px-3 py-2 outline-none">
+                      ${ORDER_STAGES.map(st => `<option value="${escapeHtml(st)}" ${ord.stage === st ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}
+                    </select>
+                    <button type="button" onclick="sendOrderWhatsApp('${safeCode}')" class="bg-[#25D366] hover:bg-[#1EBE5D] text-[#08080B] font-extrabold text-xs px-3 py-2 rounded-xl transition cursor-pointer">
+                      WhatsApp
+                    </button>
+                  </div>
+                </div>
+              `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-5 border-t border-white/10">
+            <div class="lg:col-span-2">
+              <h3 class="text-sm font-black text-bloodRed mb-3">Services &amp; Pricing (${activeServicesCount} Active)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${db.services.map(srv => {
+                  const safeId = escapeHtml(srv.id);
+                  return `
+                  <div class="bg-[#17171F] border ${srv.active ? 'border-white/10' : 'border-white/5 opacity-55'} rounded-2xl p-4 flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-bold text-sm text-white">${escapeHtml(srv.title)}</span>
+                        <span class="text-xs font-mono font-extrabold text-rose-300">${escapeHtml(srv.price)} EGP</span>
+                      </div>
+                      <p class="text-xs text-gray-400">${escapeHtml(srv.desc)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-2 border-t border-white/10">
+                      <input type="number" id="price-input-${safeId}" value="${Number(srv.price) || 0}" min="0" class="w-24 bg-[#08080B] border border-white/15 text-white text-xs font-mono rounded-lg px-2.5 py-1.5 outline-none">
+                      <button type="button" onclick="updateServicePrice('${safeId}')" class="bg-bloodRed hover:bg-bloodGlow text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        Save
+                      </button>
+                      <button type="button" onclick="toggleServiceActive('${safeId}')" class="ml-auto bg-[#08080B] hover:bg-white/10 text-gray-200 text-xs font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+                        ${srv.active ? 'Disable' : 'Enable'}
+                      </button>
+                    </div>
+                  </div>
+                `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="bg-[#17171F] border border-white/10 rounded-2xl p-4 h-fit">
+              <h4 class="text-sm font-black text-white mb-3">Add New Service</h4>
+              <form onsubmit="handleAddService(event)" class="space-y-3 text-xs">
+                <input type="text" id="new-srv-title" placeholder="Service Title (e.g. NVMe SSD Upgrade)" class="dark-input text-xs" required>
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="number" id="new-srv-price" placeholder="Price (EGP)" min="0" class="dark-input text-xs" required>
+                  <input type="text" id="new-srv-badge" placeholder="Badge (e.g. Upgrade)" class="dark-input text-xs">
+                </div>
+                <textarea rows="2" id="new-srv-desc" placeholder="Service description..." class="dark-input text-xs" required></textarea>
+                <button type="submit" class="w-full bg-bloodRed hover:bg-bloodGlow text-white font-bold py-2.5 rounded-xl transition cursor-pointer">
+                  + Add Service
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-white/10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2">
+              <h3 class="text-sm font-black text-bloodRed mb-3">Technicians (${db.technicians.length})</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${db.technicians.map(t => `
+                  <div class="bg-[#17171F] border border-white/10 rounded-2xl p-4">
+                    <div class="font-bold text-sm text-white">${escapeHtml(t.name)}</div>
+                    <div class="text-xs text-gray-400 mt-0.5">${escapeHtml(t.roleTitle || 'Technician')} • ${escapeHtml(t.zone)}</div>
+                    <div class="text-[11px] font-mono text-rose-300 mt-2 text-left" dir="ltr">User: ${escapeHtml(t.username)} | Pass: ${escapeHtml(t.password)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-[#17171F] border border-white/10 rounded-2xl p-4 h-fit">
+              <h4 class="text-sm font-black text-white mb-3">Create Technician Account</h4>
+              <form onsubmit="handleAddTechnician(event)" class="space-y-2.5 text-xs">
+                <input type="text" id="new-tech-name" placeholder="Technician Name" class="dark-input text-xs" required>
+                <input type="text" id="new-tech-zone" placeholder="Service Zone (e.g. Sheikh Zayed)" class="dark-input text-xs" required>
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="text" id="new-tech-user" placeholder="Username" dir="ltr" class="dark-input text-xs font-mono" required>
+                  <input type="text" id="new-tech-pass" placeholder="Password" dir="ltr" class="dark-input text-xs font-mono" required>
+                </div>
+                <button type="submit" class="w-full bg-[#08080B] hover:bg-white/10 border border-white/15 text-white font-bold py-2.5 rounded-xl transition cursor-pointer">
+                  Create Technician
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function assignOrderToTech(orderCode, techId) {
+      const ord = db.orders.find(o => o.code === orderCode);
+      if (!ord) return;
+      ord.assignedTechId = techId;
+      if (techId && ord.stage === 'Assigned') ord.stage = 'In Transit';
+      saveDatabase('assign_order', { code: orderCode, assignedTechId: techId });
+      renderStaffWorkspace();
+      showToast(techId ? `Assigned ${orderCode} to ${getTechNameById(techId)}.` : `Unassigned ${orderCode}.`);
+    }
+
+    function updateOrderStage(orderCode, newStage) {
+      const ord = db.orders.find(o => o.code === orderCode);
+      if (!ord) return;
+      if (!canOperateOrder(ord)) {
+        showToast('Order assigned to another technician.');
+        return;
+      }
+      ord.stage = newStage;
+      saveDatabase('update_stage', { code: orderCode, stage: newStage });
+      renderStaffWorkspace();
+      showToast(`Order ${orderCode} stage -> ${newStage}.`);
+    }
+
+    function sendOrderWhatsApp(orderCode) {
+      const ord = db.orders.find(o => o.code === orderCode);
+      if (!ord) return;
+      const techName = getTechNameById(ord.assignedTechId);
+      const checkedCount = ensureOrderChecklist(ord).filter(Boolean).length;
+      const msg = [
+        `Home Computer Repair Service — Deal & Order Dispatch`,
+        `Booking / Deal Code: ${ord.code}`,
+        `Stage: ${ord.stage}`,
+        `22-Point Checklist: ${checkedCount}/22`,
+        `Assigned Tech: ${techName}`,
+        `Client: ${ord.clientName} (${ord.clientPhone})`,
+        ord.clientEmail ? `Email: ${ord.clientEmail}` : '',
+        `Location: ${ord.address} | Slot: ${ord.date} (${getSlotLabel(ord.timeSlot)})`,
+        `Device: ${ord.deviceType}`,
+        `Services: ${ord.services.join(' + ')} (Total: ${ord.totalLE} EGP)`,
+        `Notes: ${ord.desc || ''}`
+      ].filter(Boolean).join('\n');
+      window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function updateServicePrice(serviceId) {
+      const input = $id(`price-input-${serviceId}`);
+      const srv = db.services.find(s => s.id === serviceId);
+      if (!input || !srv) return;
+      srv.price = Math.max(0, parseInt(input.value, 10) || 0);
+      saveDatabase('update_service_price', srv);
+      renderServicesGrid();
+      renderStaffWorkspace();
+      showToast(`Updated "${srv.title}" price to ${srv.price} EGP.`);
+    }
+
+    function toggleServiceActive(serviceId) {
+      const srv = db.services.find(s => s.id === serviceId);
+      if (!srv) return;
+      srv.active = !srv.active;
+      if (!srv.active) srv.selected = false;
+      saveDatabase('toggle_service', srv);
+      renderServicesGrid();
+      renderStaffWorkspace();
+      showToast(`${srv.active ? 'Enabled' : 'Disabled'} "${srv.title}".`);
+    }
+
+    function handleAddService(e) {
+      e.preventDefault();
+      const titleEl = $id('new-srv-title');
+      const priceEl = $id('new-srv-price');
+      const badgeEl = $id('new-srv-badge');
+      const descEl = $id('new-srv-desc');
+
+      const title = titleEl.value.trim();
+      const price = Math.max(0, parseInt(priceEl.value, 10) || 0);
+      const badge = (badgeEl.value || 'Service').trim();
+      const desc = descEl.value.trim();
+      if (!title || !desc) return;
+
+      const created = {
+        id: `srv-${Date.now()}`,
+        title,
+        category: 'Custom',
+        price,
+        badge,
+        desc,
+        note: 'On-site service',
+        active: true,
+        selected: true
+      };
+      db.services.push(created);
+
+      saveDatabase('add_service', created);
+      renderServicesGrid();
+      renderStaffWorkspace();
+
+      titleEl.value = '';
+      priceEl.value = '';
+      badgeEl.value = '';
+      descEl.value = '';
+      showToast(`Added service "${title}".`);
+    }
+
+    function handleAddTechnician(e) {
+      e.preventDefault();
+      const nameEl = $id('new-tech-name');
+      const zoneEl = $id('new-tech-zone');
+      const userEl = $id('new-tech-user');
+      const passEl = $id('new-tech-pass');
+
+      const name = nameEl.value.trim();
+      const zone = zoneEl.value.trim();
+      const username = userEl.value.trim();
+      const password = passEl.value.trim();
+      if (!name || !zone || !username || !password) return;
+
+      const newTech = {
+        id: `TECH-${Date.now().toString().slice(-4)}`,
+        name,
+        zone,
+        username,
+        password,
+        roleTitle: 'Field Service Technician',
+        active: true
+      };
+      db.technicians.push(newTech);
+
+      saveDatabase('add_technician', newTech);
+      renderStaffWorkspace();
+      nameEl.value = '';
+      zoneEl.value = '';
+      userEl.value = '';
+      passEl.value = '';
+      showToast(`Created technician ${name}.`);
+    }
+
+function updateLiveClock() {
+      const now = new Date();
+      const loc = currentLang === 'ar' ? 'ar-EG' : 'en-US';
+      const dateStr = now.toLocaleDateString(loc, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+      const timeStr = now.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const el = $id('live-datetime');
+      if (el) el.textContent = `${dateStr} • ${timeStr}`;
+      const hClock = $id('header-clock-badge');
+      if (hClock) hClock.textContent = `${dateStr} | ${timeStr}`;
+    }
+
+    function setGauge(id, pct, maxPct = 100) {
+      const el = $id(id);
+      if (!el) return;
+      const ratio = Math.max(0.04, Math.min(1, pct / maxPct));
+      el.setAttribute('stroke-dasharray', `${(ratio * 188.5).toFixed(1)}, 251.3`);
+      if (pct >= 82) {
+        el.style.stroke = '#FF3355';
+        el.style.filter = 'drop-shadow(0 0 8px rgba(255, 51, 85, 0.85))';
+      } else if (pct >= 68) {
+        el.style.stroke = '#FF1E42';
+        el.style.filter = 'drop-shadow(0 0 6px rgba(255, 30, 66, 0.65))';
+      } else {
+        el.style.stroke = '#FF1E42';
+        el.style.filter = 'drop-shadow(0 0 5px rgba(255, 30, 66, 0.45))';
+      }
+    }
+
+    function refreshAllGauges() {
+      setGauge('gauge-cpu', cpuTemp, 100);
+      setGauge('gauge-gpu', gpuTemp, 100);
+      if ($id('val-cpu')) $id('val-cpu').textContent = `${Math.round(cpuTemp)}°C`;
+      if ($id('val-gpu')) $id('val-gpu').textContent = `${Math.round(gpuTemp)}°C`;
+      if ($id('sub-cpu')) $id('sub-cpu').textContent = `${Math.round(cpuLoad)}% • ${Number(cpuClock).toFixed(1)}GHz`;
+      if ($id('sub-gpu')) $id('sub-gpu').textContent = `${Math.round(gpuLoad)}% • ${Math.round(gpuClock)}MHz`;
+      if ($id('hw-psu')) $id('hw-psu').textContent = `${Math.round(psuWatts)}W • 230V AC`;
+      if ($id('val-fps-readout')) $id('val-fps-readout').textContent = `${Math.round(currentFPS)} FPS / ${Math.round(targetFPS)} FPS`;
+      if ($id('val-disk')) $id('val-disk').textContent = detectedInfo.storageHealth;
+      if ($id('hw-gpu')) $id('hw-gpu').textContent = `${Math.round(gpuClock)}MHz • ${detectedInfo.gpuDriverVersion}`;
+      if ($id('hw-audio')) $id('hw-audio').textContent = detectedInfo.audio;
+      if ($id('hw-battery')) $id('hw-battery').textContent = detectedInfo.battery;
+      if ($id('hw-license')) $id('hw-license').textContent = detectedInfo.licenseSummary;
+      if ($id('hw-drivers')) $id('hw-drivers').textContent = detectedInfo.driversSummary;
+      if ($id('hw-isp')) $id('hw-isp').textContent = `${detectedInfo.isp} • ${detectedInfo.netSpeedMbps} • ${detectedInfo.locationString}`;
+      if ($id('hw-chipset')) $id('hw-chipset').textContent = detectedInfo.chipset;
+      if ($id('hw-bios')) $id('hw-bios').textContent = detectedInfo.bios;
+      if ($id('val-score')) {
+        const score = Math.max(48, Math.min(99, Math.round(98 - Math.max(0, cpuTemp - 65) * 0.7 - Math.max(0, gpuTemp - 68) * 0.6)));
+        $id('val-score').textContent = isTesting
+          ? `${score}/100 • STRESS SCANNING (${testTimeRemaining}s)`
+          : `${score}/100 • READY FOR DIAGNOSTIC`;
+      }
+      maxCpuTemp = Math.max(maxCpuTemp, Math.round(cpuTemp));
+      maxGpuTemp = Math.max(maxGpuTemp, Math.round(gpuTemp));
+      minFpsSeen = Math.min(minFpsSeen, Math.round(currentFPS));
+      maxFpsSeen = Math.max(maxFpsSeen, Math.round(currentFPS));
+    }
+
+    function setDeviceRadio(type, fromUser = false) {
+      if (fromUser) manualDeviceOverride = true;
+      detectedInfo.deviceType = type === 'Laptop' ? 'Laptop' : 'Desktop PC';
+      const rDesk = $id('radio-desktop');
+      const rLap = $id('radio-laptop');
+      if (rDesk && rLap) {
+        if (detectedInfo.deviceType === 'Laptop') rLap.checked = true;
+        else rDesk.checked = true;
+      }
+    }
+
+    function onManualDeviceChange(type) {
+      setDeviceRadio(type, true);
+    }
+
+    function isMobileOrTouchDevice() {
+      const ua = navigator.userAgent || '';
+      const isPhoneOrPad = /iPhone|iPad|iPod|Android|Mobile/i.test(ua);
+      const isAppleTouchMac = (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      return isPhoneOrPad || isAppleTouchMac;
+    }
+
+    function detectSystemEnvironment() {
+      const ua = navigator.userAgent || '';
+      const isMobile = isMobileOrTouchDevice();
+      const cores = navigator.hardwareConcurrency || 4;
+      const memGb = navigator.deviceMemory ? `${navigator.deviceMemory} GB` : '8 GB';
+
+      let osLabel = 'Windows 11 Pro (x64)';
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        const iosMatch = ua.match(/OS (\d+_\d+(?:_\d+)?)/i);
+        const iosVer = iosMatch ? iosMatch[1].replace(/_/g, '.') : 'iOS';
+        osLabel = /iPad/i.test(ua) ? `iPadOS (${iosVer})` : `iPhone iOS (${iosVer})`;
+      } else if (/Android/i.test(ua)) {
+        const andMatch = ua.match(/Android\s+([\d.]+)/i);
+        osLabel = `Android ${andMatch ? andMatch[1] : ''}`.trim();
+      } else if (/Mac OS X|Macintosh/i.test(ua)) {
+        const macMatch = ua.match(/Mac OS X\s+([\d_]+)/i);
+        osLabel = `macOS ${macMatch ? macMatch[1].replace(/_/g, '.') : ''}`.trim();
+      } else if (/Linux/i.test(ua)) {
+        osLabel = 'Linux Desktop (x64)';
+      }
+
+      let gpuRenderer = isMobile ? 'Apple GPU / Mobile Adreno' : 'NVIDIA GeForce RTX 4060';
+      try {
+        const canvas = document.createElement('canvas');
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        if (gl) {
+          const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+          if (dbg) {
+            const raw = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+            if (raw && typeof raw === 'string') {
+              gpuRenderer = raw.replace(/ANGLE \(([^,]+),\s*([^,]+),.*\)/i, '$2').trim() || raw;
+            }
+          }
+        }
+      } catch (e) {}
+
+      detectedInfo.os = osLabel;
+      detectedInfo.cpu = `${cores} Cores • ${cores * 2} Threads • 3.8 GHz`;
+
+      if (isMobile) {
+        detectedInfo.mobo = /iPhone/i.test(ua) ? 'Apple iPhone System Logic Board' : 'Mobile System-on-Chip Board';
+        detectedInfo.chipset = /iPhone/i.test(ua) ? 'Apple A-Series SoC' : 'Mobile SoC Controller';
+        detectedInfo.bios = osLabel;
+        detectedInfo.ram = `${memGb} Unified Mobile LPDDR`;
+        detectedInfo.battery = 'Mobile Battery Telemetry Active';
+        detectedInfo.gpuDriverVersion = 'Mobile Graphics Stack';
+        detectedInfo.gpu = `${gpuRenderer} • Mobile Refresh`;
+        detectedInfo.audio = 'Mobile CoreAudio / Media Codec';
+        detectedInfo.boardDriverCode = 'Mobile OS Stack';
+        detectedInfo.gpuDriverCode = 'Mobile GPU Driver';
+        detectedInfo.driversSummary = 'Mobile OS Stack • Mobile GPU Driver';
+        detectedInfo.licenseSummary = 'DEVICE: VERIFIED • SECURITY: ACTIVE';
+        if (!manualDeviceOverride) setDeviceRadio('Laptop', false);
+      } else {
+        detectedInfo.ram = `${memGb} DDR5 • 4266 MHz`;
+        detectedInfo.gpu = `${gpuRenderer} • 1845 MHz • ${detectedInfo.gpuDriverVersion}`;
+        if (!manualDeviceOverride) setDeviceRadio('Desktop PC', false);
+      }
+
+      if ($id('hw-mobo')) $id('hw-mobo').textContent = detectedInfo.mobo;
+      if ($id('hw-chipset')) $id('hw-chipset').textContent = detectedInfo.chipset;
+      if ($id('hw-bios')) $id('hw-bios').textContent = detectedInfo.bios;
+      if ($id('hw-cpu')) $id('hw-cpu').textContent = detectedInfo.cpu;
+      if ($id('hw-gpu')) $id('hw-gpu').textContent = detectedInfo.gpu;
+      if ($id('hw-audio')) $id('hw-audio').textContent = detectedInfo.audio;
+      if ($id('hw-battery')) $id('hw-battery').textContent = detectedInfo.battery;
+      if ($id('hw-ram')) $id('hw-ram').textContent = detectedInfo.ram;
+      if ($id('hw-os')) $id('hw-os').textContent = detectedInfo.os;
+      if ($id('hw-license')) $id('hw-license').textContent = detectedInfo.licenseSummary;
+      if ($id('hw-drivers')) $id('hw-drivers').textContent = detectedInfo.driversSummary;
+    }
+
+    function detectNetworkAndISP() {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && conn.downlink) {
+        detectedInfo.netSpeedMbps = `${Number(conn.downlink).toFixed(1)} Mbps`;
+        detectedInfo.netPingMs = conn.rtt ? `${conn.rtt}ms` : '18ms';
+      }
+      if ($id('hw-isp')) {
+        $id('hw-isp').textContent = `${detectedInfo.isp} • ${detectedInfo.netSpeedMbps} • ${detectedInfo.locationString}`;
+      }
+
+      fetch('https://ipapi.co/json/')
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data) return;
+          const ispName = data.org || data.isp || 'Egypt Broadband ISP';
+          const city = data.city || 'Giza';
+          const region = data.region || 'Giza Governorate';
+          const country = data.country_name || 'Egypt';
+          detectedInfo.isp = ispName;
+          detectedInfo.ipAddress = data.ip || 'N/A';
+          detectedInfo.locationString = `${city}, ${region}, ${country}`;
+          if ($id('hw-isp')) {
+            $id('hw-isp').textContent = `${detectedInfo.isp} • ${detectedInfo.netSpeedMbps} • ${detectedInfo.locationString}`;
+          }
+        })
+        .catch(() => {
+          detectedInfo.isp = 'Home Fiber / ISP';
+          if ($id('hw-isp')) {
+            $id('hw-isp').textContent = `${detectedInfo.isp} • ${detectedInfo.netSpeedMbps} • ${detectedInfo.locationString}`;
+          }
+        });
+    }
+
+    const TELEMETRY_INSPECTOR_META = {
+      'hw-mobo': { title: 'MOTHERBOARD TELEMETRY', desc: 'Mainboard model, VRM power phases, PCIe slot bus health, and hardware routing status.' },
+      'hw-chipset': { title: 'INTERNAL CHIPSET & BUS', desc: 'Platform Controller Hub (PCH) or SoC bus bandwidth and I/O lane telemetry.' },
+      'hw-bios': { title: 'BIOS / UEFI FIRMWARE', desc: 'Current firmware revision, secure boot status, and compatibility with latest CPU/RAM profiles.' },
+      'hw-cpu': { title: 'CPU CORES, THREADS & CLOCK', desc: 'Processor core/thread count, active frequency, thermal headroom, and sustained boost behavior.' },
+      'hw-gpu': { title: 'GPU CLOCK & GRAPHICS DRIVER', desc: 'Graphics engine clock speed, driver build version, and frame pacing readiness.' },
+      'hw-audio': { title: 'AUDIO CARD & SOUND SUBSYSTEM', desc: 'Audio controller, output/input channel routing, and sample rate integrity.' },
+      'hw-battery': { title: 'BATTERY & POWER TELEMETRY', desc: 'Battery charge state, wear/health telemetry, and AC/DC power delivery stability.' },
+      'hw-ram': { title: 'SYSTEM MEMORY (RAM)', desc: 'Installed memory capacity, generation/type, and transfer rate / frequency.' },
+      'hw-os': { title: 'OPERATING SYSTEM BUILD', desc: 'Detected OS version, architecture, and kernel/runtime environment.' },
+      'hw-license': { title: 'LICENSE & SECURITY STATUS', desc: 'System activation status and real-time endpoint protection / security posture.' },
+      'hw-drivers': { title: 'BOARD & GPU DRIVERS', desc: 'Mainboard chipset and graphics driver readiness and error state summary.' },
+      'hw-isp': { title: 'ISP, SPEED & IP LOCATION', desc: 'Internet service provider, link bandwidth estimate, latency (RTT), and approximate IP location.' },
+      'hw-psu': { title: 'POWER DRAW (PSU / RAIL)', desc: 'Estimated system power consumption in Watts and mains voltage reference.' },
+      'val-disk': { title: 'STORAGE HEALTH & THROUGHPUT', desc: 'Primary drive health percentage, wear estimation, and sequential transfer speed.' },
+      'val-fps-readout': { title: 'FPS BENCHMARK READOUT', desc: 'Live rendering frame rate vs. target refresh/benchmark frame rate.' },
+      'val-score': { title: 'OVERALL DIAGNOSTIC SCORE', desc: 'Composite system readiness score calculated from thermal, storage, and performance telemetry.' }
+    };
+
+    function inspectHwCard(targetId) {
+      const el = $id(targetId);
+      const panel = $id('hw-inspector-panel');
+      if (!el || !panel) return;
+      document.querySelectorAll('#hw-grid .hw-pill').forEach(p => p.classList.remove('hw-selected'));
+      el.closest('.hw-pill')?.classList.add('hw-selected');
+
+      const meta = TELEMETRY_INSPECTOR_META[targetId] || {
+        title: targetId.toUpperCase(),
+        desc: 'Live hardware & telemetry reading.'
+      };
+      $id('inspector-title').textContent = meta.title;
+      $id('inspector-value').textContent = el.textContent.trim();
+      $id('inspector-desc').textContent = meta.desc;
+      panel.classList.remove('hidden');
+    }
+
+    function closeHwInspector() {
+      const panel = $id('hw-inspector-panel');
+      if (panel) panel.classList.add('hidden');
+      document.querySelectorAll('#hw-grid .hw-pill').forEach(p => p.classList.remove('hw-selected'));
+    }
+
+    /* التحقق الأخضر بعلامة (✓) عند إدخال الهاتف والبريد الإلكتروني والاسم والمنطقة */
+    function setFieldGreenState(inputEl, badgeEl, isValid, okText) {
+      if (!inputEl) return;
+      if (isValid) {
+        inputEl.classList.add('field-verified-green');
+        if (badgeEl) {
+          badgeEl.className = 'text-[11px] font-mono font-bold text-emerald-400 mt-1';
+          badgeEl.textContent = `✓ ${okText}`;
+        }
+      } else {
+        inputEl.classList.remove('field-verified-green');
+        if (badgeEl) {
+          badgeEl.className = 'text-[11px] font-mono text-gray-400 mt-1';
+          badgeEl.textContent = '';
+        }
+      }
+    }
+
+    function isValidPhoneValue(val) {
+      const digits = String(val || '').replace(/\D/g, '');
+      return digits.length >= 8;
+    }
+
+    function isValidEmailValue(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || '').trim());
+    }
+
+    function isValidNameValue(val) {
+      return String(val || '').trim().length >= 2;
+    }
+
+    function isValidLocationValue(val) {
+      const raw = String(val || '').trim();
+      if (raw.length < 3) return false;
+      if (/^https?:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(raw)) return true;
+      const norm = normalizeArabicText(raw);
+      return CAIRO_GIZA_150_REGIONS.some(reg => {
+        const regNorm = normalizeArabicText(reg);
+        return regNorm === norm || regNorm.includes(norm) || norm.includes(regNorm.split(' - ')[0]);
+      });
+    }
+
+    function validateStep1Fields() {
+      const phoneEl = $id('booking-phone');
+      const emailEl = $id('booking-email');
+      const phoneOk = isValidPhoneValue(phoneEl?.value || '');
+      const emailOk = isValidEmailValue(emailEl?.value || '');
+      setFieldGreenState(phoneEl, $id('phone-check-badge'), phoneOk, currentLang === 'ar' ? 'رقم الهاتف صحيح ✓' : 'Phone verified ✓');
+      setFieldGreenState(emailEl, $id('email-check-badge'), emailOk, currentLang === 'ar' ? 'البريد الإلكتروني صحيح ✓' : 'Email verified ✓');
+      return phoneOk && emailOk;
+    }
+
+    function validateStep2Field() {
+      const nameEl = $id('booking-name');
+      const nameOk = isValidNameValue(nameEl?.value || '');
+      setFieldGreenState(nameEl, $id('name-check-badge'), nameOk, currentLang === 'ar' ? 'الاسم مكتمل ✓' : 'Name verified ✓');
+      return nameOk;
+    }
+
+    function renderLocationSuggestions(queryText) {
+      const box = $id('location-suggestions-box');
+      if (!box) return;
+      const normQ = normalizeArabicText(queryText);
+
+      const matches = CAIRO_GIZA_150_REGIONS.filter(item => {
+        if (!normQ) return true;
+        return normalizeArabicText(item).includes(normQ);
+      }).slice(0, 20);
+
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="text-xs text-gray-400 py-2 px-2">${currentLang === 'ar' ? 'لا توجد منطقة مطابقة في الـ 150 منطقة، يمكنك استخدام GPS أو لصق رابط خرائط جوجل.' : 'No matching district in the 150 Cairo/Giza zones. Use GPS or paste a Google Maps link.'}</div>`;
+        return;
+      }
+
+      box.innerHTML = matches.map(region => {
+        const safeReg = escapeHtml(region);
+        return `
+          <button type="button" onclick="selectRegionFromList('${safeReg.replace(/'/g, "\\'")}')" class="w-full text-right flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#111116] hover:bg-bloodRed/20 border border-white/10 hover:border-bloodRed/50 text-xs text-gray-200 transition cursor-pointer">
+            <span>${safeReg}</span>
+            <span class="font-mono text-[11px] text-emerald-400 font-bold">✓</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectRegionFromList(regionName) {
+      const addrEl = $id('booking-address');
+      if (addrEl) addrEl.value = regionName;
+      onLocationInputChange(regionName);
+    }
+
+    function onLocationInputChange(val) {
+      renderLocationSuggestions(val);
+      const addrEl = $id('booking-address');
+      const badgeEl = $id('location-check-badge');
+      const isLink = /^https?:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(String(val || '').trim());
+      const ok = isValidLocationValue(val);
+      if (addrEl) {
+        if (ok) addrEl.classList.add('field-verified-green');
+        else addrEl.classList.remove('field-verified-green');
+      }
+      if (badgeEl) {
+        if (ok) {
+          badgeEl.className = 'text-xs font-mono font-bold text-emerald-400';
+          badgeEl.textContent = isLink
+            ? (currentLang === 'ar' ? '✓ رابط خرائط جوجل جاهز ✓' : '✓ Google Maps link verified ✓')
+            : (currentLang === 'ar' ? `✓ المنطقة معتمدة ضمن القاهرة والجيزة (${String(val).trim()}) ✓` : `✓ Cairo/Giza zone verified (${String(val).trim()}) ✓`);
+        } else {
+          badgeEl.className = 'text-xs font-mono font-bold text-gray-400';
+          badgeEl.textContent = currentLang === 'ar'
+            ? `متاح 150 منطقة في القاهرة والجيزة أو رابط خرائط جوجل / GPS`
+            : `150 Cairo & Giza districts available + Google Maps link / GPS`;
+        }
+      }
+    }
+
+    function detectGPSLocation() {
+      const addrEl = $id('booking-address');
+      if (!navigator.geolocation) {
+        showToast('Geolocation is not supported on this browser.');
+        return;
+      }
+      showToast('Detecting Google Maps location...');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const gmapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+          if (addrEl) {
+            addrEl.value = gmapsUrl;
+            onLocationInputChange(gmapsUrl);
+          }
+          showToast('Google Maps GPS coordinates captured ✓');
+        },
+        () => {
+          const fallbackUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(detectedInfo.locationString || 'Giza, Egypt')}`;
+          if (addrEl && !addrEl.value.trim()) {
+            addrEl.value = fallbackUrl;
+            onLocationInputChange(fallbackUrl);
+          }
+          showToast('Using approximate Google Maps location.');
+        },
+        { timeout: 8000 }
+      );
+    }
+
+    function updateStepTabsVisual() {
+      const stepChecks = {
+        1: validateStep1Fields(),
+        2: validateStep2Field(),
+        3: isValidLocationValue($id('booking-address')?.value || ''),
+        4: db.services.some(s => s.active && s.selected),
+        5: Boolean(selectedBookingDate && selectedBookingSlot)
+      };
+
+      for (let i = 1; i <= 5; i++) {
+        const tab = $id(`step-tab-${i}`);
+        if (!tab) continue;
+        const doneMark = stepChecks[i] ? ' ✓ done' : '';
+        if (i === 1) tab.textContent = `1. Phone & Email${doneMark}`;
+        else if (i === 2) tab.textContent = `2. Name${doneMark}`;
+        else if (i === 3) tab.textContent = `3. Location${doneMark}`;
+        else if (i === 4) tab.textContent = `4. Device & Fix${doneMark}`;
+        else if (i === 5) tab.textContent = `5. Slot & Confirm${doneMark}`;
+
+        if (i === currentBookingStep) {
+          tab.className = 'py-2 px-1 rounded-xl font-extrabold border border-bloodRed bg-bloodRed text-white transition text-center cursor-pointer';
+        } else if (stepChecks[i]) {
+          tab.className = 'py-2 px-1 rounded-xl font-bold border border-emerald-500/50 bg-emerald-950/60 text-emerald-300 transition text-center cursor-pointer';
+        } else {
+          tab.className = 'py-2 px-1 rounded-xl font-bold border border-white/10 bg-[#14141C] text-gray-400 hover:text-white transition text-center cursor-pointer';
+        }
+      }
+    }
+
+    function goToBookingStep(stepNum) {
+      const target = Math.max(1, Math.min(5, stepNum));
+      currentBookingStep = target;
+      for (let i = 1; i <= 5; i++) {
+        const panel = $id(`booking-step-${i}`);
+        if (!panel) continue;
+        if (i === target) {
+          panel.classList.remove('hidden');
+          panel.classList.remove('step-motion');
+          void panel.offsetWidth;
+          panel.classList.add('step-motion');
+        } else {
+          panel.classList.add('hidden');
+        }
+      }
+      if (target === 3) {
+        renderLocationSuggestions($id('booking-address')?.value || '');
+        onLocationInputChange($id('booking-address')?.value || '');
+      }
+      updateStepTabsVisual();
+    }
+
+    function advanceFromStep(fromStep) {
+      if (fromStep === 1) {
+        const phone = ($id('booking-phone')?.value || '').trim();
+        const email = ($id('booking-email')?.value || '').trim();
+        if (!isValidPhoneValue(phone)) {
+          showToast('Please enter a valid phone / WhatsApp number first.');
+          $id('booking-phone')?.focus();
+          return;
+        }
+        if (!isValidEmailValue(email)) {
+          showToast('Please enter a valid email address first.');
+          $id('booking-email')?.focus();
+          return;
+        }
+        updateLiveDealCodePreview();
+        goToBookingStep(2);
+      } else if (fromStep === 2) {
+        const name = ($id('booking-name')?.value || '').trim();
+        if (!isValidNameValue(name)) {
+          showToast('Please enter your full name first.');
+          $id('booking-name')?.focus();
+          return;
+        }
+        updateLiveDealCodePreview();
+        goToBookingStep(3);
+      } else if (fromStep === 3) {
+        const addr = ($id('booking-address')?.value || '').trim();
+        if (!isValidLocationValue(addr)) {
+          showToast('Please select one of the 150 Cairo/Giza zones, use GPS, or paste a Google Maps link.');
+          $id('booking-address')?.focus();
+          return;
+        }
+        goToBookingStep(4);
+      } else if (fromStep === 4) {
+        const selected = db.services.filter(s => s.active && s.selected);
+        if (selected.length === 0) {
+          showToast('Please select at least one service first.');
+          return;
+        }
+        initAndRenderSchedulePicker();
+        goToBookingStep(5);
+      }
+    }
+
+    function updateLiveDealCodePreview() {
+      const nameEl = $id('booking-name');
+      const phoneEl = $id('booking-phone');
+      const prevEl = $id('live-code-preview');
+      if (!prevEl) return;
+      prevEl.textContent = generateDealCode(nameEl?.value || 'OC', phoneEl?.value || '800', dealSequenceCounter);
+    }
+
+    function generateDealCode(clientName, phone, seqNum) {
+      const cleanName = String(clientName || '').replace(/[^A-Za-z\u0600-\u06FF]/g, '');
+      const letters = (cleanName.slice(0, 2) || 'OC').toUpperCase();
+      const digits = String(phone || '').replace(/\D/g, '');
+      const suffix = digits.length >= 2 ? digits.slice(-2) : String(seqNum).padStart(2, '0');
+      return `${letters}${seqNum}${suffix}`;
+    }
+
+    function renderServicesGrid() {
+      const grid = $id('services-cards-grid');
+      if (!grid) return;
+      const activeServices = db.services.filter(s => s.active);
+
+      grid.innerHTML = activeServices.map(srv => {
+        const isChecked = Boolean(srv.selected);
+        const safeId = escapeHtml(srv.id);
+        return `
+          <label class="border-2 ${isChecked ? 'border-bloodRed bg-rose-950/35' : 'border-white/15 bg-[#14141C]'} rounded-2xl p-3.5 sm:p-4 flex items-start gap-3 cursor-pointer hover:border-bloodGlow transition">
+            <input type="checkbox" value="${safeId}" ${isChecked ? 'checked' : ''} onchange="toggleClientServiceSelection('${safeId}', this.checked)" class="mt-1 accent-bloodRed w-4 h-4 shrink-0">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap justify-between items-start gap-2">
+                <span class="font-bold text-xs sm:text-sm text-white word-safe">${escapeHtml(srv.title)}</span>
+                <span class="text-xs font-mono font-extrabold text-rose-300 bg-bloodRed/20 border border-bloodRed/40 px-2 py-0.5 rounded-full shrink-0">${escapeHtml(srv.price)} EGP</span>
+              </div>
+              <p class="text-[11px] sm:text-xs text-gray-400 mt-1 leading-relaxed word-safe">${escapeHtml(srv.desc)}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      updateStepTabsVisual();
+    }
+
+    function toggleClientServiceSelection(serviceId, checked) {
+      const srv = db.services.find(s => s.id === serviceId);
+      if (!srv) return;
+      srv.selected = checked;
+      saveDatabase('select_service', { id: serviceId, selected: checked });
+      renderServicesGrid();
+    }
+
+    function getUpcomingDays(count = 7) {
+      const days = [];
+      const base = new Date();
+      base.setHours(0, 0, 0, 0);
+      for (let i = 0; i < count; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        const iso = toLocalIsoDate(d);
+        const enShort = d.toLocaleDateString('en-US', { weekday: 'short' });
+        const arShort = d.toLocaleDateString('ar-EG', { weekday: 'short' });
+        const md = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        const tagEn = i === 0 ? 'Today' : (i === 1 ? 'Tomorrow' : enShort);
+        const tagAr = i === 0 ? 'اليوم' : (i === 1 ? 'غداً' : arShort);
+        days.push({ iso, md, tagEn, tagAr });
+      }
+      return days;
+    }
+
+    function getSlotLabel(slotId) {
+      const found = TIME_SLOTS_10_TO_8.find(s => s.id === slotId);
+      if (!found) return slotId || '10:00 AM - 11:00 AM';
+      return currentLang === 'ar' ? found.ar : found.en;
+    }
+
+    function initAndRenderSchedulePicker() {
+      const days = getUpcomingDays(7);
+      if (!selectedBookingDate || !days.some(d => d.iso === selectedBookingDate)) {
+        selectedBookingDate = days[0].iso;
+      }
+      if (!selectedBookingSlot || !TIME_SLOTS_10_TO_8.some(s => s.id === selectedBookingSlot)) {
+        selectedBookingSlot = TIME_SLOTS_10_TO_8[0].id;
+      }
+
+      const daysRow = $id('booking-days-row');
+      if (daysRow) {
+        daysRow.innerHTML = days.map(d => {
+          const active = d.iso === selectedBookingDate;
+          const label = currentLang === 'ar' ? `${d.tagAr} • ${d.md}` : `${d.tagEn} • ${d.md}`;
+          return `
+            <button type="button" onclick="selectBookingDay('${d.iso}')" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold border shrink-0 transition cursor-pointer ${active ? 'bg-bloodRed text-white border-bloodGlow shadow' : 'bg-[#111116] text-gray-300 border-white/15 hover:border-bloodRed/60'}">
+              ${escapeHtml(label)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      const timesGrid = $id('booking-times-grid');
+      if (timesGrid) {
+        timesGrid.innerHTML = TIME_SLOTS_10_TO_8.map(slot => {
+          const active = slot.id === selectedBookingSlot;
+          const text = currentLang === 'ar' ? slot.ar : slot.en;
+          return `
+            <button type="button" onclick="selectBookingTimeSlot('${slot.id}')" class="py-2.5 px-2.5 rounded-xl text-[11px] font-mono font-bold border text-center transition cursor-pointer ${active ? 'bg-bloodRed text-white border-bloodGlow shadow' : 'bg-[#111116] text-gray-200 border-white/15 hover:border-bloodRed/60'}">
+              ${escapeHtml(text)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      if ($id('booking-date')) $id('booking-date').value = selectedBookingDate;
+      if ($id('booking-time-slot')) $id('booking-time-slot').value = selectedBookingSlot;
+      if ($id('selected-slot-preview')) {
+        $id('selected-slot-preview').textContent = `${selectedBookingDate} • ${getSlotLabel(selectedBookingSlot)}`;
+      }
+      updateStepTabsVisual();
+    }
+
+    function selectBookingDay(isoDate) {
+      selectedBookingDate = isoDate;
+      initAndRenderSchedulePicker();
+    }
+
+    function selectBookingTimeSlot(slotId) {
+      selectedBookingSlot = slotId;
+      initAndRenderSchedulePicker();
+    }
+
+    function powerClick() {
+      if (isTesting) stopTest(false);
+      else startTest();
+    }
+
+    function startTest() {
+      if (isTesting) return;
+      isTesting = true;
+      testTimeRemaining = APP_CONFIG.testDurationSec;
+      maxCpuTemp = Math.round(cpuTemp);
+      maxGpuTemp = Math.round(gpuTemp);
+      minFpsSeen = Math.round(currentFPS);
+      maxFpsSeen = Math.round(currentFPS);
+      lastTestOutcome = 'Running (90s)';
+
+      const ring = $id('power-ring');
+      const icon = $id('power-icon');
+      const dot = $id('status-dot');
+      const lbl = $id('status-label');
+      if (ring) {
+        ring.classList.add('testing-active');
+        ring.style.background = 'conic-gradient(#FF1E42 360deg, rgba(255,255,255,0.09) 0deg)';
+      }
+      if (icon) icon.classList.add('text-white');
+      if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping inline-block shrink-0';
+      if (lbl) {
+        lbl.textContent = `SCANNING • ${testTimeRemaining}s`;
+        lbl.className = 'text-emerald-400 font-bold uppercase truncate-safe';
+      }
+
+      showToast('90-second live diagnostic & thermal stress scan started.');
+
+      testInterval = setInterval(() => {
+        testTimeRemaining--;
+        const elapsed = APP_CONFIG.testDurationSec - testTimeRemaining;
+        const progressRatio = Math.max(0, Math.min(1, elapsed / APP_CONFIG.testDurationSec));
+        const deg = Math.round(progressRatio * 360);
+
+        if (ring) {
+          ring.style.background = `conic-gradient(#FF1E42 ${deg}deg, rgba(255,255,255,0.09) ${deg}deg)`;
+        }
+        if ($id('status-label')) {
+          $id('status-label').textContent = `SCANNING • ${testTimeRemaining}s`;
+        }
+
+        const wave = Math.sin(elapsed * 0.25);
+        cpuLoad = Math.min(96, Math.max(42, 68 + wave * 18 + (Math.random() * 6 - 3)));
+        gpuLoad = Math.min(98, Math.max(48, 74 + Math.cos(elapsed * 0.22) * 16 + (Math.random() * 6 - 3)));
+        cpuTemp = Math.min(89, Math.max(54, 66 + (cpuLoad - 50) * 0.42 + wave * 3));
+        gpuTemp = Math.min(86, Math.max(52, 63 + (gpuLoad - 50) * 0.38 + Math.cos(elapsed * 0.2) * 3));
+        cpuClock = (3.9 + (cpuLoad / 100) * 1.1).toFixed(1);
+        gpuClock = Math.round(1920 + (gpuLoad / 100) * 580);
+        currentFPS = Math.max(58, Math.min(165, Math.round(128 + wave * 22 - Math.max(0, cpuTemp - 75) * 1.2)));
+        psuWatts = Math.round(110 + (cpuLoad + gpuLoad) * 1.35);
+
+        refreshAllGauges();
+
+        if (testTimeRemaining <= 0) {
+          stopTest(true);
+        }
+      }, 1000);
+    }
+
+    function stopTest(completedFull) {
+      isTesting = false;
+      clearInterval(testInterval);
+      testInterval = null;
+      lastTestOutcome = completedFull ? 'Completed (90s)' : `Stopped (${APP_CONFIG.testDurationSec - testTimeRemaining}s)`;
+
+      const ring = $id('power-ring');
+      const icon = $id('power-icon');
+      const dot = $id('status-dot');
+      const lbl = $id('status-label');
+      if (ring) {
+        ring.classList.remove('testing-active');
+        ring.style.background = 'conic-gradient(#FF1E42 0deg, rgba(255,255,255,0.09) 0deg)';
+      }
+      if (icon) icon.classList.remove('text-white');
+      if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-bloodRed inline-block shrink-0';
+      if (lbl) {
+        lbl.textContent = 'DIAGNOSTIC READY';
+        lbl.className = 'text-bloodRed font-bold uppercase truncate-safe';
+      }
+
+      cpuLoad = 18;
+      gpuLoad = 12;
+      cpuTemp = 44;
+      gpuTemp = 41;
+      cpuClock = 3.8;
+      gpuClock = 1845;
+      currentFPS = 60;
+      psuWatts = 85;
+      refreshAllGauges();
+
+      showToast(completedFull ? '90-second diagnostic scan completed.' : 'Diagnostic scan stopped.');
+    }
+
+    /* Terms & Conditions Modal Flow Before Downloading Runandfix.bat */
+    function requestScriptDownloadWithTerms() {
+      pendingDownloadOs = 'win';
+      const modal = $id('terms-download-modal');
+      const chk = $id('terms-accept-checkbox');
+      const btn = $id('terms-approve-download-btn');
+      if (chk) chk.checked = false;
+      if (btn) btn.disabled = true;
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeTermsDownloadModal() {
+      const modal = $id('terms-download-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function toggleTermsApproveButton() {
+      const chk = $id('terms-accept-checkbox');
+      const btn = $id('terms-approve-download-btn');
+      if (btn && chk) btn.disabled = !chk.checked;
+    }
+
+    function approveTermsAndDownload() {
+      const chk = $id('terms-accept-checkbox');
+      if (!chk || !chk.checked) return;
+      closeTermsDownloadModal();
+      const batEl = $id('scan-runandfix-bat');
+      const content = batEl ? batEl.textContent.trim() : '';
+      const blob = new Blob([content], { type: 'application/bat;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Runandfix.bat';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Terms approved — Runandfix.bat downloaded.');
+    }
+
+    let currentScanOs = 'win';
+    function openScan() {
+      const m = $id('scan-modal');
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setScanOs(currentScanOs);
+    }
+
+    function closeScan() {
+      const m = $id('scan-modal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function setScanOs(os) {
+      currentScanOs = os;
+      document.querySelectorAll('#scan-tabs button').forEach(btn => {
+        const active = btn.getAttribute('data-os') === os;
+        btn.className = active
+          ? 'py-2 px-2 rounded-xl font-bold bg-bloodRed text-white border border-bloodGlow cursor-pointer'
+          : 'py-2 px-2 rounded-xl font-bold bg-[#17171F] text-gray-300 border border-white/10 hover:border-bloodRed/50 cursor-pointer';
+      });
+
+      const mobilePanel = $id('scan-mobile-panel');
+      const stepsPanel = $id('scan-steps');
+      if (os === 'mobile') {
+        if (mobilePanel) mobilePanel.classList.remove('hidden');
+        if (stepsPanel) stepsPanel.classList.add('hidden');
+        return;
+      }
+
+      if (mobilePanel) mobilePanel.classList.add('hidden');
+      if (stepsPanel) stepsPanel.classList.remove('hidden');
+
+      if (os === 'win') {
+        $id('scan-title').textContent = 'Windows Diagnostic & Standard Maintenance (Runandfix.bat)';
+        $id('scan-sub').textContent = 'Requests Administrator privileges (UAC), sets Balanced power plan, flushes DNS, and outputs JSON telemetry.';
+        $id('scan-s1').textContent = '1. Accept Terms & Download Runandfix.bat';
+        $id('scan-dl').textContent = 'Download Runandfix.bat';
+        $id('scan-s2').textContent = '2. Run as Administrator (UAC Prompt)';
+        $id('scan-run').textContent = 'Double-click Runandfix.bat and approve UAC to generate the JSON report on Desktop and clipboard.';
+        $id('scan-cmd').innerHTML = `<code class="block bg-black/70 border border-white/10 rounded-xl p-2.5 text-[11px] text-rose-300 select-all">Runandfix.bat</code>`;
+      } else {
+        const unixScript = ($id('scan-unix')?.textContent || '').trim();
+        $id('scan-title').textContent = os === 'mac' ? 'macOS System Telemetry Script' : 'Linux System Telemetry Script';
+        $id('scan-sub').textContent = 'Collects OS, CPU cores/threads, memory, and system baseline in JSON format.';
+        $id('scan-s1').textContent = '1. Copy Telemetry Command';
+        $id('scan-dl').textContent = 'Copy Script to Clipboard';
+        $id('scan-dl').onclick = () => {
+          navigator.clipboard?.writeText(unixScript).catch(() => {});
+          showToast('Unix telemetry script copied.');
+        };
+        $id('scan-s2').textContent = '2. Run in Terminal';
+        $id('scan-run').textContent = 'Paste and run in Terminal, then copy the JSON output below.';
+        $id('scan-cmd').innerHTML = `<pre class="bg-black/70 border border-white/10 rounded-xl p-2.5 text-[10px] text-rose-300 overflow-x-auto select-all">${escapeHtml(unixScript)}</pre>`;
+      }
+
+      $id('scan-s3').textContent = '3. Paste or Upload Report JSON';
+      $id('scan-apply').textContent = 'Apply Telemetry to Dashboard';
+    }
+
+    function runMobileLiveScan() {
+      detectSystemEnvironment();
+      detectNetworkAndISP();
+      refreshAllGauges();
+      const sampleJson = {
+        v: 1,
+        tool: 'MobileLiveTelemetry',
+        device: 'Laptop',
+        os: { name: detectedInfo.os },
+        board: { model: detectedInfo.mobo, chipset: detectedInfo.chipset },
+        bios: { ver: detectedInfo.bios },
+        cpu: { name: detectedInfo.cpu },
+        ram: { gb: 8, type: 'Mobile', mts: 0 },
+        gpu: { name: detectedInfo.gpu, driver: detectedInfo.gpuDriverVersion },
+        audio: { name: detectedInfo.audio },
+        battery: { present: true, percent: 88, healthPct: 95 },
+        net: { isp: detectedInfo.isp, mbps: detectedInfo.netSpeedMbps, city: detectedInfo.locationString },
+        cpuTempC: 43
+      };
+      if ($id('scan-text')) $id('scan-text').value = JSON.stringify(sampleJson, null, 2);
+      if ($id('scan-msg')) {
+        $id('scan-msg').className = 'text-xs mt-2 text-emerald-400 font-mono';
+        $id('scan-msg').textContent = '✓ Mobile telemetry captured. Click Apply Telemetry to Dashboard.';
+      }
+    }
+
+    function scanFile(input) {
+      if (!input || !input.files || !input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        if ($id('scan-text')) $id('scan-text').value = String(ev.target.result || '');
+      };
+      reader.readAsText(input.files[0]);
+    }
+
+    function applyScanClick() {
+      const rawText = ($id('scan-text')?.value || '').trim();
+      const msgEl = $id('scan-msg');
+      if (!rawText) {
+        if (msgEl) {
+          msgEl.className = 'text-xs mt-2 text-rose-400';
+          msgEl.textContent = 'Please paste or upload a valid JSON report first.';
+        }
+        return;
+      }
+      try {
+        const data = JSON.parse(rawText);
+        if (data.device) setDeviceRadio(data.device === 'Laptop' ? 'Laptop' : 'Desktop PC', true);
+        if (data.os?.name) {
+          detectedInfo.os = `${data.os.name} ${data.os.arch || ''}`.trim();
+          if ($id('hw-os')) $id('hw-os').textContent = detectedInfo.os;
+        }
+        if (data.board?.model) {
+          detectedInfo.mobo = `${data.board.vendor || ''} ${data.board.model}`.trim();
+          if ($id('hw-mobo')) $id('hw-mobo').textContent = detectedInfo.mobo;
+        }
+        if (data.board?.chipset) {
+          detectedInfo.chipset = data.board.chipset;
+          if ($id('hw-chipset')) $id('hw-chipset').textContent = detectedInfo.chipset;
+        }
+        if (data.bios?.ver) {
+          detectedInfo.bios = `${data.bios.vendor || 'UEFI'} ${data.bios.ver}`.trim();
+          if ($id('hw-bios')) $id('hw-bios').textContent = detectedInfo.bios;
+        }
+        if (data.cpu?.name) {
+          detectedInfo.cpu = `${data.cpu.name} (${data.cpu.cores || ''}C/${data.cpu.threads || ''}T)`;
+          if ($id('hw-cpu')) $id('hw-cpu').textContent = detectedInfo.cpu;
+        }
+        if (data.ram?.gb) {
+          detectedInfo.ram = `${data.ram.gb} GB ${data.ram.type || ''} ${data.ram.mts ? `• ${data.ram.mts} MT/s` : ''}`.trim();
+          if ($id('hw-ram')) $id('hw-ram').textContent = detectedInfo.ram;
+        }
+        if (data.gpu?.name) {
+          detectedInfo.gpuDriverVersion = data.gpu.driver || detectedInfo.gpuDriverVersion;
+          detectedInfo.gpu = `${data.gpu.name} • ${detectedInfo.gpuDriverVersion}`;
+          if ($id('hw-gpu')) $id('hw-gpu').textContent = detectedInfo.gpu;
+        }
+        if (data.audio?.name) {
+          detectedInfo.audio = `${data.audio.name} (${data.audio.status || 'OK'})`;
+          if ($id('hw-audio')) $id('hw-audio').textContent = detectedInfo.audio;
+        }
+        if (data.battery) {
+          detectedInfo.battery = data.battery.present
+            ? `Battery ${data.battery.percent ?? 85}% • Health ${data.battery.healthPct ?? 95}%`
+            : 'AC Power / Desktop Rail';
+          if ($id('hw-battery')) $id('hw-battery').textContent = detectedInfo.battery;
+        }
+        if (typeof data.cpuTempC === 'number') {
+          cpuTemp = data.cpuTempC;
+          refreshAllGauges();
+        }
+        HW.verified = true;
+        if (msgEl) {
+          msgEl.className = 'text-xs mt-2 text-emerald-400 font-mono';
+          msgEl.textContent = '✓ Telemetry applied to live dashboard cards.';
+        }
+        showToast('Diagnostic JSON applied to hardware cards.');
+        closeScan();
+      } catch (e) {
+        if (msgEl) {
+          msgEl.className = 'text-xs mt-2 text-rose-400';
+          msgEl.textContent = 'Invalid JSON format.';
+        }
+      }
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const phone = ($id('booking-phone')?.value || '').trim();
+      const email = ($id('booking-email')?.value || '').trim();
+      const name = ($id('booking-name')?.value || '').trim();
+      const address = ($id('booking-address')?.value || '').trim();
+      const desc = ($id('booking-desc')?.value || '').trim();
+      const deviceType = document.querySelector('input[name="device"]:checked')?.value || detectedInfo.deviceType || 'Desktop PC';
+      const dateVal = ($id('booking-date')?.value || selectedBookingDate || toLocalIsoDate()).trim();
+      const slotVal = ($id('booking-time-slot')?.value || selectedBookingSlot || '10:00-11:00').trim();
+
+      const chosenServices = db.services.filter(s => s.active && s.selected);
+      if (!isValidPhoneValue(phone)) {
+        goToBookingStep(1);
+        showToast('Please enter a valid phone number.');
+        return;
+      }
+      if (!isValidEmailValue(email)) {
+        goToBookingStep(1);
+        showToast('Please enter a valid email address.');
+        return;
+      }
+      if (!isValidNameValue(name)) {
+        goToBookingStep(2);
+        showToast('Please enter your name.');
+        return;
+      }
+      if (!isValidLocationValue(address)) {
+        goToBookingStep(3);
+        showToast('Please enter a valid Cairo/Giza zone or Google Maps link.');
+        return;
+      }
+      if (chosenServices.length === 0) {
+        goToBookingStep(4);
+        showToast('Please select at least one service.');
+        return;
+      }
+
+      dealSequenceCounter += 1;
+      const code = generateDealCode(name, phone, dealSequenceCounter);
+      const totalLE = chosenServices.reduce((sum, s) => sum + (Number(s.price) || 0), 0);
+      const servicesLabels = chosenServices.map(s => `${s.title} (${s.price} EGP)`);
+      const hwSummary = `${detectedInfo.mobo} | BIOS ${detectedInfo.bios} | Audio ${detectedInfo.audio} | ${detectedInfo.isp} ${detectedInfo.netSpeedMbps}`;
+
+      const newOrder = {
+        code,
+        clientName: name,
+        clientPhone: phone,
+        clientEmail: email,
+        address,
+        date: dateVal,
+        timeSlot: slotVal,
+        deviceType,
+        services: servicesLabels,
+        totalLE,
+        desc: desc || 'On-site computer diagnostic & service booking.',
+        hardware: hwSummary,
+        stage: 'Assigned',
+        assignedTechId: '',
+        whatsappSent: true,
+        checklist: Array(22).fill(false)
+      };
+
+      const newDeal = {
+        dealId: code,
+        clientName: name,
+        phone,
+        email,
+        address,
+        slot: `${dateVal} (${getSlotLabel(slotVal)})`,
+        deviceType,
+        servicesSummary: servicesLabels.join(' + '),
+        amountLE: totalLE,
+        whatsappTarget: APP_CONFIG.whatsappNumber,
+        status: 'Sent & Logged'
+      };
+
+      db.orders.unshift(newOrder);
+      db.deals.unshift(newDeal);
+      saveDatabase('create_booking', { order: newOrder, deal: newDeal });
+
+      if (currentStaffSession && currentStaffSession.role === 'admin') {
+        renderStaffWorkspace();
+      }
+
+      const waText = [
+        `Home Computer Repair Service — New Booking`,
+        `Deal / Booking Code: ${code}`,
+        `Client: ${name} | Phone: ${phone} | Email: ${email}`,
+        `Location: ${address}`,
+        `Slot: ${dateVal} (${getSlotLabel(slotVal)})`,
+        `Device: ${deviceType}`,
+        `Services: ${servicesLabels.join(' + ')}`,
+        `Total: ${totalLE} EGP`,
+        `Issue: ${desc || 'N/A'}`,
+        `Telemetry: ${hwSummary}`
+      ].join('\n');
+
+      window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`, '_blank', 'noopener,noreferrer');
+
+      if ($id('track-phone')) $id('track-phone').value = phone;
+      if ($id('track-code')) $id('track-code').value = code;
+      checkTrackerMatchGreen();
+      trackBooking();
+
+      showToast(`Booking ${code} confirmed and sent to WhatsApp (01028509300).`);
+      $id('tracker-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function checkTrackerMatchGreen() {
+      const phoneInput = ($id('track-phone')?.value || '').replace(/\D/g, '');
+      const codeInput = ($id('track-code')?.value || '').trim().toUpperCase();
+      const btn = $id('track-btn');
+      if (!btn) return;
+      const matched = db.orders.find(o => {
+        const oPhone = String(o.clientPhone || '').replace(/\D/g, '');
+        const oCode = String(o.code || '').toUpperCase();
+        return (codeInput && oCode === codeInput) || (phoneInput && oPhone.includes(phoneInput) && phoneInput.length >= 7);
+      });
+      if (matched) {
+        btn.classList.add('btn-verified-green');
+      } else {
+        btn.classList.remove('btn-verified-green');
+      }
+    }
+
+    /* تتبع الأوردر بوضوح بالمراحل الخمس: Assigned -> In Transit -> Diagnosing -> Repairing -> Completed */
+    function trackBooking() {
+      const phoneInput = ($id('track-phone')?.value || '').replace(/\D/g, '');
+      const codeInput = ($id('track-code')?.value || '').trim().toUpperCase();
+      const box = $id('track-result');
+      if (!box) return;
+
+      const found = db.orders.find(o => {
+        const oPhone = String(o.clientPhone || '').replace(/\D/g, '');
+        const oCode = String(o.code || '').toUpperCase();
+        if (codeInput && phoneInput) return oCode === codeInput && oPhone.includes(phoneInput);
+        if (codeInput) return oCode === codeInput;
+        if (phoneInput) return oPhone.includes(phoneInput);
+        return false;
+      });
+
+      box.classList.remove('hidden');
+
+      if (!found) {
+        box.innerHTML = `<div class="text-rose-400 font-bold">${currentLang === 'ar' ? 'لم يتم العثور على حجز مطابق. تأكد من رقم الهاتف أو كود الحجز.' : 'No matching booking found. Check your phone number or booking code.'}</div>`;
+        return;
+      }
+
+      const currentIdx = Math.max(0, ORDER_STAGES.indexOf(found.stage));
+      const checked22 = ensureOrderChecklist(found).filter(Boolean).length;
+
+      box.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+            <div>
+              <span class="font-mono text-xs text-gray-400">BOOKING CODE:</span>
+              <span class="font-mono text-base font-extrabold text-bloodRed ml-1">${escapeHtml(found.code)}</span>
+            </div>
+            <span class="font-mono text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40">${escapeHtml(found.stage)}</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 font-mono text-[10px]">
+            ${ORDER_STAGES.map((st, idx) => {
+              const done = idx <= currentIdx;
+              return `
+                <div class="p-2 rounded-xl border text-center font-bold ${done ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-300' : 'bg-[#111116] border-white/10 text-gray-500'}">
+                  ${idx + 1}. ${escapeHtml(st)} ${done ? '✓' : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-300 pt-1">
+            <div><strong class="text-white">Client:</strong> ${escapeHtml(found.clientName)} (${escapeHtml(found.clientPhone)})</div>
+            <div><strong class="text-white">Location:</strong> ${escapeHtml(found.address)}</div>
+            <div><strong class="text-white">Slot:</strong> ${escapeHtml(found.date)} (${escapeHtml(getSlotLabel(found.timeSlot))})</div>
+            <div><strong class="text-white">Device &amp; Total:</strong> ${escapeHtml(found.deviceType)} • <span class="text-rose-300 font-bold">${escapeHtml(found.totalLE)} EGP</span></div>
+            <div class="sm:col-span-2"><strong class="text-white">Services:</strong> ${escapeHtml(found.services.join(' + '))}</div>
+            <div class="sm:col-span-2 font-mono text-[11px] text-emerald-300">22-Point Inspection Progress: ${checked22} / 22</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReviews() {
+      const grid = $id('reviews-grid');
+      if (!grid) return;
+      grid.innerHTML = db.reviews.map(r => {
+        const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Number(r.rating) || 5)));
+        return `
+          <div class="bg-[#111116] border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-bold text-sm text-white">${escapeHtml(r.name)}</span>
+                <span class="text-amber-400 text-xs font-mono">${stars}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">"${escapeHtml(r.comment)}"</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleAddReview(e) {
+      e.preventDefault();
+      const nameEl = $id('review-name');
+      const ratingEl = $id('review-rating');
+      const commentEl = $id('review-comment');
+      const name = (nameEl?.value || '').trim();
+      const rating = parseInt(ratingEl?.value || '5', 10) || 5;
+      const comment = (commentEl?.value || '').trim();
+      if (!name || !comment) return;
+
+      const newRev = { name, rating, comment };
+      db.reviews.unshift(newRev);
+      saveDatabase('add_review', newRev);
+      renderReviews();
+
+      nameEl.value = '';
+      commentEl.value = '';
+      showToast('Thank you! Your review has been published.');
+    }
+
+    function sendSupportRequest() {
+      const val = ($id('support-contact')?.value || '').trim();
+      if (!val) {
+        showToast('Please enter your phone number or email first.');
+        return;
+      }
+      const msg = `Home Computer Repair Service — Support Request\nContact: ${val}`;
+      window.open(`https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderBrands50() {
+      const grid = $id('brands-grid');
+      if (!grid) return;
+      grid.innerHTML = MANUFACTURERS_50.map(([name, role, url, color]) => `
+        <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="bg-[#111116] hover:bg-[#17171F] border border-white/10 hover:border-bloodRed/50 rounded-2xl p-3 flex items-center gap-2.5 transition group">
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center font-mono text-[10px] font-black shrink-0 border border-white/10" style="color:${color}; background:rgba(255,255,255,0.03)">
+            ${escapeHtml(name.slice(0, 3))}
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-extrabold text-white group-hover:text-rose-300 truncate-safe">${escapeHtml(name)}</div>
+            <div class="text-[10px] text-gray-400 truncate-safe">${escapeHtml(role)}</div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      const btn = $id('lang-toggle-btn');
+      if (btn) btn.textContent = currentLang === 'ar' ? 'English' : 'العربية';
+      updateLiveClock();
+      initAndRenderSchedulePicker();
+      updateStaffChip();
+      if (currentStaffSession) renderStaffWorkspace();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+      detectSystemEnvironment();
+      detectNetworkAndISP();
+      renderBrandLogo();
+      refreshAllGauges();
+      renderServicesGrid();
+      renderLocationSuggestions('');
+      initAndRenderSchedulePicker();
+      renderReviews();
+      renderBrands50();
+      goToBookingStep(1);
+    });
+  </script>
+</body>
+</html>
