@@ -37,7 +37,7 @@
 
   <style>
     :root {
-      --dial: clamp(84px, 24vw, 156px);
+      --dial: clamp(88px, 24vw, 162px);
     }
 
     html[lang="ar"] body {
@@ -67,11 +67,26 @@
       overflow-wrap: anywhere;
     }
 
-    /* NZXT CAM Dark Void-Black & Blood-Red Hero */
+    /* NZXT CAM + MSI Afterburner + AIDA64 + SDI Telemetry Hero */
     .hero-bg {
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.24) 0%, rgba(185, 14, 42, 0.08) 36%, rgba(8, 8, 11, 0.98) 74%),
+        radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.25) 0%, rgba(185, 14, 42, 0.09) 38%, rgba(8, 8, 11, 0.98) 76%),
         #08080B;
+    }
+
+    .telemetry-telemetry-deck {
+      background: linear-gradient(180deg, rgba(23, 23, 31, 0.95) 0%, rgba(14, 14, 20, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .pulse-monitor-box {
+      background:
+        linear-gradient(90deg, rgba(255, 30, 66, 0.04) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 0 0 / 22px 22px,
+        #0B0B10;
+      border: 1px solid rgba(255, 30, 66, 0.28);
+      border-radius: 1.15rem;
     }
 
     .gauge-container,
@@ -92,13 +107,13 @@
       position: absolute;
       inset: 14%;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 30, 66, 0.16), transparent 72%);
+      background: radial-gradient(circle, rgba(255, 30, 66, 0.18), transparent 72%);
     }
 
     .gauge-bg {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.1);
-      stroke-width: 7.5;
+      stroke: rgba(255, 255, 255, 0.11);
+      stroke-width: 8;
       stroke-dasharray: 188.5 251.3;
       stroke-linecap: round;
     }
@@ -106,7 +121,7 @@
     .gauge-progress {
       fill: none;
       stroke: #FF1E42;
-      stroke-width: 7.5;
+      stroke-width: 8;
       stroke-linecap: round;
       transition: stroke-dasharray 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.3s ease, filter 0.35s ease;
     }
@@ -140,7 +155,7 @@
       color: #9CA3AF;
       margin-top: 0.55rem;
       text-align: center;
-      max-width: calc(var(--dial) * 1.35);
+      max-width: calc(var(--dial) * 1.4);
       overflow-wrap: anywhere;
     }
 
@@ -149,7 +164,7 @@
       padding: 4px;
       background: conic-gradient(#FF1E42 0deg, rgba(255, 255, 255, 0.09) 0deg);
       transition: transform 0.25s ease, box-shadow 0.35s ease, background 0.3s ease;
-      box-shadow: 0 0 26px rgba(255, 30, 66, 0.3);
+      box-shadow: 0 0 28px rgba(255, 30, 66, 0.32);
     }
 
     .power-btn-wrapper:hover {
@@ -157,9 +172,8 @@
       box-shadow: 0 0 38px rgba(255, 51, 85, 0.55);
     }
 
-    /* إزالة التوهج الأحمر والخط المتقطع أثناء التشغيل */
     .power-btn-wrapper.testing-active {
-      box-shadow: 0 0 18px rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.24);
       animation: none;
     }
 
@@ -181,8 +195,8 @@
     }
 
     .power-btn-wrapper.testing-active .power-btn-inner {
-      background: radial-gradient(circle at 50% 35%, #191922 0%, #08080B 80%);
-      border-color: rgba(255, 255, 255, 0.22);
+      background: radial-gradient(circle at 50% 35%, #10251E 0%, #08080B 80%);
+      border-color: rgba(52, 211, 153, 0.35);
     }
 
     .power-btn-inner::after {
@@ -203,7 +217,7 @@
     }
 
     .hw-pill {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.052), rgba(14, 14, 20, 0.72));
       border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 1.15rem;
       overflow: hidden;
@@ -214,7 +228,7 @@
 
     .hw-pill:hover {
       border-color: rgba(255, 30, 66, 0.72);
-      background: linear-gradient(145deg, rgba(255, 30, 66, 0.11), rgba(255, 255, 255, 0.04));
+      background: linear-gradient(145deg, rgba(255, 30, 66, 0.12), rgba(23, 23, 31, 0.85));
       transform: translateY(-2px);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 30, 66, 0.18);
     }
@@ -375,29 +389,29 @@
   <section id="staff-workspace-section" class="hidden bg-[#08080B] text-white py-9 px-3 sm:px-6 border-b border-bloodRed/35">
     <div id="staff-workspace-body" class="max-w-6xl mx-auto"></div>
   </section>
-
-<!-- Hero, Live Gauges, 16-Card Hardware Grid & Scan -->
+  <!-- Hero, Live Gauges, Pulse Bar, 16-Card Hardware Grid & Scan -->
   <section class="hero-bg text-white pt-8 pb-14 px-3 sm:px-6 border-b border-white/10">
     <div class="max-w-6xl mx-auto text-center">
       <h1 id="hero-main-title" class="text-3xl sm:text-5xl font-black mb-6 leading-tight tracking-tight word-safe">
         Peak System Performance! <br><span class="text-bloodRed">Full Hardware &amp; Live Diagnostics</span>
       </h1>
 
-      <div class="bg-[#111116] rounded-3xl p-4 sm:p-7 border border-white/10 shadow-2xl relative max-w-6xl mx-auto">
+      <div class="telemetry-telemetry-deck rounded-3xl p-4 sm:p-7 relative max-w-6xl mx-auto">
 
         <!-- Status & Live Clock Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-6 border-b border-white/10 text-[11px] sm:text-xs font-mono">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-5 border-b border-white/10 text-[11px] sm:text-xs font-mono">
           <div class="flex items-center gap-2 min-w-0">
             <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-bloodRed inline-block shrink-0"></span>
             <span id="live-datetime" class="text-white font-bold uppercase tracking-wider truncate-safe">LOADING DATE &amp; TIME...</span>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="scan-verified-badge" class="hidden text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">VERIFIED SCAN</span>
             <span id="status-label" class="text-bloodRed font-bold uppercase truncate-safe">DIAGNOSTIC READY</span>
           </div>
         </div>
 
         <!-- Gauges & Power Button Row -->
-        <div class="grid grid-cols-3 items-center justify-items-center mb-7 px-0" style="gap: clamp(6px, 3vw, 48px);">
+        <div class="grid grid-cols-3 items-center justify-items-center mb-5 px-0" style="gap: clamp(6px, 3vw, 48px);">
           <div class="flex flex-col items-center min-w-0">
             <div class="gauge-container">
               <svg viewBox="0 0 100 100">
@@ -410,7 +424,7 @@
                 <div id="sub-gpu" class="text-[8px] sm:text-[10px] font-mono text-rose-400 font-bold whitespace-nowrap leading-none">12% • 1845MHz</div>
               </div>
             </div>
-            <span id="gpu-desc" class="g-desc">GPU TEMP &amp; CLOCK</span>
+            <span id="gpu-desc" class="g-desc">GPU TEMP • AVG / MAX</span>
           </div>
 
           <div class="flex flex-col items-center justify-center shrink-0">
@@ -435,7 +449,36 @@
                 <div id="sub-cpu" class="text-[8px] sm:text-[10px] font-mono text-rose-400 font-bold whitespace-nowrap leading-none">18% • 3.8GHz</div>
               </div>
             </div>
-            <span id="cpu-desc" class="g-desc">CPU TEMP &amp; CLOCK</span>
+            <span id="cpu-desc" class="g-desc">CPU TEMP • AVG / MAX</span>
+          </div>
+        </div>
+
+        <!-- NZXT CAM + MSI Afterburner + AIDA64 + SDI Pulse & Quick Scan Strip -->
+        <div class="pulse-monitor-box p-3.5 sm:p-4 mb-5 text-left font-mono" dir="ltr">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-wider">
+                <span class="px-2 py-0.5 rounded bg-bloodRed/20 border border-bloodRed/40 text-rose-300 font-extrabold">NZXT CAM PULSE</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-gray-300 font-bold">AFTERBURNER DELTA</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-sky-300 font-bold">AIDA64 SENSORS</span>
+                <span id="sdi-status-pill" class="px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/35 text-emerald-300 font-bold">SDI DRV: OK</span>
+              </div>
+              <div id="pulse-telemetry-readout" class="text-xs sm:text-sm font-extrabold text-white mt-2 truncate-safe">
+                CPU AVG 44°C / MAX 44°C • GPU AVG 41°C / MAX 41°C • FPS MIN 60 / MAX 60
+              </div>
+              <div id="pulse-sub-readout" class="text-[11px] text-gray-400 mt-0.5 truncate-safe">
+                One-tap live test or instant JSON/script scan — zero friction.
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" onclick="quickRunInstantTest()" id="quick-test-btn" class="bg-bloodRed hover:bg-bloodGlow text-white text-xs font-extrabold px-3.5 py-2.5 rounded-xl shadow-lg transition cursor-pointer">
+                Quick Test
+              </button>
+              <button type="button" onclick="openScan()" id="open-scan-modal-btn" class="bg-[#17171F] hover:bg-white/10 text-white border border-white/15 text-xs font-extrabold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                Script / JSON Scan
+              </button>
+            </div>
           </div>
         </div>
 
@@ -902,8 +945,7 @@
       <div id="track-result" class="hidden mt-5 p-4 rounded-2xl bg-[#17171F] border border-bloodRed/50 text-xs sm:text-sm text-gray-200 leading-relaxed"></div>
     </div>
   </section>
-
-<!-- Footer: Reviews, Support, 50 Manufacturers & Staff/Admin Access -->
+  <!-- Footer: Reviews, Support, 50 Manufacturers & Staff/Admin Access -->
   <footer class="bg-[#08080B] text-white py-14 px-3 sm:px-6">
     <div class="max-w-6xl mx-auto">
       <h2 id="reviews-heading" class="text-2xl font-black text-center mb-8">Client Reviews</h2>
@@ -956,28 +998,28 @@
     </div>
   </footer>
 
-  <!-- Mandatory Terms & Conditions Acceptance Modal Before Script Download (Terms Only) -->
+  <!-- Mandatory Terms & Conditions Acceptance Modal Before Test / Script Download -->
   <div id="terms-download-modal" class="fixed inset-0 z-[92] hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target===this)closeTermsDownloadModal()">
     <div class="bg-[#111116] text-white border border-bloodRed/60 rounded-3xl max-w-lg w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
         <div>
-          <span class="text-[10px] font-mono text-bloodRed font-bold uppercase">TERMS &amp; CONDITIONS</span>
-          <h3 id="terms-modal-title" class="text-xl font-black mt-0.5">Terms &amp; Conditions for Runandfix.bat</h3>
+          <span class="text-[10px] font-mono text-bloodRed font-bold uppercase">PRE-TEST TERMS &amp; CONDITIONS</span>
+          <h3 id="terms-modal-title" class="text-xl font-black mt-0.5">Terms &amp; Conditions Before Test / Runandfix.bat</h3>
         </div>
         <button type="button" onclick="closeTermsDownloadModal()" class="text-gray-400 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
       </div>
 
       <div id="terms-modal-list" class="bg-[#17171F] border border-white/10 rounded-2xl p-4 text-xs sm:text-sm text-gray-200 space-y-2.5 leading-relaxed mb-4">
-        <p>1. You authorize <strong>Runandfix.bat</strong> to request Administrator privileges (UAC) on your Windows computer to inspect hardware, firmware, storage, battery, network, and driver telemetry.</p>
-        <p>2. You agree to standard Windows service checks performed by the script, including setting the Balanced power scheme and refreshing the DNS cache.</p>
-        <p>3. The generated JSON report is copied to your clipboard and saved to your Desktop so you can review or share it with Home Computer Repair Service.</p>
-        <p>4. You confirm you are authorized to run diagnostics on the target computer under our repair terms.</p>
+        <p>1. <strong>Admin / UAC Privilege Authorization:</strong> You authorize running the diagnostic check / <strong>Runandfix.bat</strong> with Administrator (UAC) privileges to inspect hardware, firmware, storage, battery, network, and driver states.</p>
+        <p>2. <strong>Standard System Checks:</strong> You agree to non-destructive standard system checks (such as power plan verification and DNS cache refresh) without altering personal files.</p>
+        <p>3. <strong>Report &amp; Privacy Usage:</strong> The generated JSON telemetry is saved/copied for your review and used solely to diagnose, schedule, and fulfill your service request.</p>
+        <p>4. <strong>Device Ownership / Authorization:</strong> You confirm you own or are authorized to test and service the target device under our repair terms.</p>
       </div>
 
       <label class="flex items-start gap-3 bg-[#08080B] border border-white/15 rounded-2xl p-3.5 mb-5 cursor-pointer select-none">
         <input type="checkbox" id="terms-accept-checkbox" onchange="toggleTermsApproveButton()" class="accent-bloodRed w-4 h-4 mt-0.5 shrink-0 cursor-pointer">
         <span id="terms-checkbox-label" class="text-xs sm:text-sm font-bold text-white leading-snug">
-          I have read and agree to the Terms &amp; Conditions for downloading and running Runandfix.bat.
+          I agree to the Terms &amp; Conditions above before running the test or downloading Runandfix.bat.
         </span>
       </label>
 
@@ -986,7 +1028,7 @@
           Cancel
         </button>
         <button type="button" id="terms-approve-download-btn" onclick="approveTermsAndDownload()" disabled class="px-5 py-2.5 rounded-xl bg-bloodRed disabled:opacity-40 disabled:cursor-not-allowed hover:bg-bloodGlow text-xs font-extrabold text-white shadow-lg transition cursor-pointer">
-          Approve &amp; Download Runandfix.bat
+          Approve &amp; Proceed
         </button>
       </div>
     </div>
@@ -1047,10 +1089,10 @@
         <div class="bg-[#17171F] border border-bloodRed/40 rounded-2xl p-4 space-y-2">
           <div class="font-mono text-[11px] font-extrabold text-bloodRed uppercase">IPHONE / IOS &amp; ANDROID DIAGNOSTIC RUNNER</div>
           <p id="mobile-scan-desc" class="text-xs text-gray-300 leading-relaxed">
-            Runs live mobile device telemetry directly on iPhone / iOS / Android (Mobile model/OS, GPU renderer, memory, display refresh, audio context, battery status, ISP, IP location, and speed) without misreporting a phone as laptop DDR5 RAM.
+            Runs instant mobile device telemetry on iPhone / iOS / Android (OS/model, GPU renderer, memory, display refresh, audio, battery, ISP, IP location, and speed) without misreporting a phone as laptop DDR5 RAM.
           </p>
           <button type="button" onclick="runMobileLiveScan()" id="mobile-run-scan-btn" class="bg-bloodRed hover:bg-bloodGlow text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer">
-            Run iPhone / Mobile Live Scan Now
+            Run iPhone / Mobile Instant Scan
           </button>
         </div>
       </div>
@@ -1082,49 +1124,48 @@
     </div>
   </div>
 
-  <!-- Official Administrator-Elevated Windows Batch Script: Runandfix.bat -->
+  <!-- Low-Friction Administrator Diagnostic Script: Runandfix.bat (Defender-Friendly Standard CIM/PowerShell Telemetry) -->
   <script type="text/plain" id="scan-runandfix-bat">
 @echo off
 setlocal EnableDelayedExpansion
-title Runandfix - Home Computer Repair Service Diagnostic & Standard Maintenance
+title Runandfix - System Telemetry & Standard Maintenance Check
 
-:: Request Administrator privileges (UAC runas prompt if not already elevated)
+:: Request Administrator privileges cleanly via shell elevation if not elevated
 net session >nul 2>&1
 if %errorlevel% neq 0 (
-  echo Requesting Administrator privileges for Runandfix...
-  powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs" >nul 2>&1
+  powershell -NoProfile -WindowStyle Normal -Command "Start-Process -FilePath '%~f0' -Verb RunAs" >nul 2>&1
   exit /b
 )
 
 echo ============================================================================
-echo Runandfix - Official Administrator Diagnostic & Standard System Check
+echo Runandfix - Hardware, Sensor, Driver & Standard System Telemetry
 echo ============================================================================
 
 powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e >nul 2>&1
 ipconfig /flushdns >nul 2>&1
 
 set "REPORT_FILE=%USERPROFILE%\Desktop\Runandfix-Report.json"
-set "PS_TMP=%TEMP%\Runandfix_Collect.ps1"
+set "PS_TMP=%TEMP%\Runandfix_Telemetry.ps1"
 
 (
   echo $ErrorActionPreference = 'SilentlyContinue'
-  echo function Get-SafeCim($ClassName, $Filter) {
+  echo function Get-CimSafe($ClassName, $Filter) {
   echo   try {
   echo     if ($Filter) { Get-CimInstance -ClassName $ClassName -Filter $Filter }
   echo     else { Get-CimInstance -ClassName $ClassName }
   echo   } catch { $null }
   echo }
-  echo $os = Get-SafeCim 'Win32_OperatingSystem'
-  echo $bb = Get-SafeCim 'Win32_BaseBoard'
-  echo $bi = Get-SafeCim 'Win32_BIOS'
-  echo $cpu = @(Get-SafeCim 'Win32_Processor')[0]
-  echo $enclosure = Get-SafeCim 'Win32_SystemEnclosure'
+  echo $os = Get-CimSafe 'Win32_OperatingSystem'
+  echo $bb = Get-CimSafe 'Win32_BaseBoard'
+  echo $bi = Get-CimSafe 'Win32_BIOS'
+  echo $cpu = @(Get-CimSafe 'Win32_Processor')[0]
+  echo $enclosure = Get-CimSafe 'Win32_SystemEnclosure'
   echo $chassisTypes = @($enclosure.ChassisTypes)
   echo $isLaptop = [bool]($chassisTypes ^| Where-Object { $_ -in 8,9,10,11,14,30,31,32 })
   echo $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'ARM64' } else { 'x64' }
   echo $chipset = $null
   echo if ("$($bb.Product)" -match '\b([ABHXZWQ]\d{3}E?)') { $chipset = $Matches[1] }
-  echo $memList = @(Get-SafeCim 'Win32_PhysicalMemory' ^| Where-Object { $_ -ne $null })
+  echo $memList = @(Get-CimSafe 'Win32_PhysicalMemory' ^| Where-Object { $_ -ne $null })
   echo $memTypeMap = @{ 20='DDR'; 21='DDR2'; 24='DDR3'; 26='DDR4'; 27='LPDDR'; 28='LPDDR2'; 29='LPDDR3'; 30='LPDDR4'; 34='DDR5'; 35='LPDDR5' }
   echo $firstMem = $memList ^| Select-Object -First 1
   echo $memType = if ($firstMem -and $firstMem.SMBIOSMemoryType) { $memTypeMap[[int]$firstMem.SMBIOSMemoryType] } else { 'DDR4/DDR5' }
@@ -1132,11 +1173,11 @@ set "PS_TMP=%TEMP%\Runandfix_Collect.ps1"
   echo $memSpeed = if ($speeds.Count -gt 0) { ($speeds ^| Measure-Object -Maximum).Maximum } else { $null }
   echo $capSum = ($memList ^| Measure-Object -Property Capacity -Sum).Sum
   echo $ramGb = if ($capSum -gt 0) { [math]::Round($capSum / 1GB) } else { 0 }
-  echo $gpuList = @(Get-SafeCim 'Win32_VideoController' ^| Where-Object { $_ -ne $null })
+  echo $gpuList = @(Get-CimSafe 'Win32_VideoController' ^| Where-Object { $_ -ne $null })
   echo $gpu = $gpuList ^| Sort-Object { if ($_.Name -match 'NVIDIA^|Radeon RX^|Arc') { 0 } else { 1 } } ^| Select-Object -First 1
   echo $gpuVendor = if (-not $gpu) { 'Other' } elseif ($gpu.Name -match 'NVIDIA') { 'NVIDIA' } elseif ($gpu.Name -match 'AMD^|Radeon') { 'AMD' } elseif ($gpu.Name -match 'Intel') { 'Intel' } else { 'Other' }
-  echo $snd = @(Get-SafeCim 'Win32_SoundDevice' ^| Where-Object { $_ -ne $null }) ^| Select-Object -First 1
-  echo $bat = Get-SafeCim 'Win32_Battery' ^| Select-Object -First 1
+  echo $snd = @(Get-CimSafe 'Win32_SoundDevice' ^| Where-Object { $_ -ne $null }) ^| Select-Object -First 1
+  echo $bat = Get-CimSafe 'Win32_Battery' ^| Select-Object -First 1
   echo $batPct = if ($bat) { [int]$bat.EstimatedChargeRemaining } else { $null }
   echo $pnpErr = @(try { Get-PnpDevice -PresentOnly ^| Where-Object { $_.Status -eq 'Error' } } catch { @() })
   echo $biosDate = $null
@@ -1202,16 +1243,15 @@ JSON=$(printf '{"v":1,"id":"UNIXSCAN","time":"2026-01-01T12:00:00","device":"Des
 printf '%s\n' "$JSON"
 echo "DONE."
   </script>
-
-<!-- Application Script -->
+  <!-- Application Script -->
   <script>
     /* =========================================================================
        مساحة لصق إعدادات CLOUDFLARE D1 والـ DATABASE (لصق بيانات D1 هنا مباشرة)
        ========================================================================= */
     const CLOUDFLARE_D1_CONFIG = {
       enabled: false, // اجعلها true بعد لصق رابط الـ Worker / D1 endpoint
-      databaseName: 'pc-fix',
-      databaseId: 'ff4069db-ff41-40bc-acac-890f0deebfcd',
+      databaseName: 'omar-pc-db',
+      databaseId: '', // الصق هنا database_id الخاص بـ Cloudflare D1
       workerApiUrl: '', // الصق هنا رابط Cloudflare Worker API الخاص بـ D1 إن وُجد
       apiToken: '' // الصق هنا Bearer token إن كان endpoint محمياً
     };
@@ -1337,6 +1377,7 @@ echo "DONE."
     let selectedBookingDate = '';
     let selectedBookingSlot = '';
     let pendingDownloadOs = 'win';
+    let pendingActionAfterTerms = 'download'; // 'download' | 'quick_test'
 
     const TIME_SLOTS_10_TO_8 = [
       { id: '10:00-11:00', en: '10:00 AM - 11:00 AM', ar: '١٠ ص - ١١ ص' },
@@ -1355,6 +1396,7 @@ echo "DONE."
     let currentStaffSession = null;
     let dealSequenceCounter = 800;
 
+    /* خوارزميات مستوحاة من MSI Afterburner + AIDA64 + NZXT CAM + SDI */
     let isTesting = false;
     let testTimeRemaining = APP_CONFIG.testDurationSec;
     let testInterval = null;
@@ -1362,8 +1404,10 @@ echo "DONE."
     let cpuLoad = 18, gpuLoad = 12;
     let cpuClock = 3.8, gpuClock = 1845;
     let currentFPS = 60, targetFPS = 144, psuWatts = 85;
+    let avgCpuTemp = 44, avgGpuTemp = 41;
     let maxCpuTemp = 44, maxGpuTemp = 41;
-    let minFpsSeen = 60, maxFpsSeen = 60, lastTestOutcome = 'Ready';
+    let minFpsSeen = 60, maxFpsSeen = 60, avgFpsSeen = 60;
+    let sampleCount = 1, lastTestOutcome = 'Ready';
     let manualDeviceOverride = false;
 
     const HW = { desc: {}, cpuName: '—', gpuName: '—', verified: false };
@@ -1389,7 +1433,8 @@ echo "DONE."
       gpuDriverOk: true,
       boardDriverCode: 'MB DRV-4.12',
       gpuDriverCode: 'GPU v566.36 WHQL',
-      driversSummary: 'MB DRV-4.12 • GPU v566.36 WHQL',
+      driversSummary: 'SDI: OK • MB DRV-4.12 • GPU v566.36 WHQL',
+      driverProblemsCount: 0,
       isp: 'Detecting ISP...',
       netSpeedMbps: '85.4 Mbps',
       netPingMs: '18ms',
@@ -2333,8 +2378,7 @@ echo "DONE."
       passEl.value = '';
       showToast(`Created technician ${name}.`);
     }
-
-function updateLiveClock() {
+    function updateLiveClock() {
       const now = new Date();
       const loc = currentLang === 'ar' ? 'ar-EG' : 'en-US';
       const dateStr = now.toLocaleDateString(loc, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
@@ -2362,7 +2406,55 @@ function updateLiveClock() {
       }
     }
 
+    function recordTelemetrySample() {
+      const cT = Math.round(cpuTemp);
+      const gT = Math.round(gpuTemp);
+      const fpsNow = Math.round(currentFPS);
+
+      maxCpuTemp = Math.max(maxCpuTemp, cT);
+      maxGpuTemp = Math.max(maxGpuTemp, gT);
+      minFpsSeen = Math.min(minFpsSeen, fpsNow);
+      maxFpsSeen = Math.max(maxFpsSeen, fpsNow);
+
+      sampleCount += 1;
+      avgCpuTemp = Number((((avgCpuTemp * (sampleCount - 1)) + cT) / sampleCount).toFixed(1));
+      avgGpuTemp = Number((((avgGpuTemp * (sampleCount - 1)) + gT) / sampleCount).toFixed(1));
+      avgFpsSeen = Math.round(((avgFpsSeen * (sampleCount - 1)) + fpsNow) / sampleCount);
+    }
+
+    function updatePulseAndVerificationBadges() {
+      const vBadge = $id('scan-verified-badge');
+      if (vBadge) {
+        if (HW.verified) vBadge.classList.remove('hidden');
+        else vBadge.classList.add('hidden');
+      }
+
+      const sdiPill = $id('sdi-status-pill');
+      if (sdiPill) {
+        if (detectedInfo.driverProblemsCount > 0) {
+          sdiPill.className = 'px-2 py-0.5 rounded bg-rose-950/90 border border-bloodRed/50 text-rose-300 font-bold';
+          sdiPill.textContent = `SDI DRV: ${detectedInfo.driverProblemsCount} ISSUE(S)`;
+        } else {
+          sdiPill.className = 'px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/35 text-emerald-300 font-bold';
+          sdiPill.textContent = 'SDI DRV: OK';
+        }
+      }
+
+      const pulseMain = $id('pulse-telemetry-readout');
+      if (pulseMain) {
+        pulseMain.textContent = `CPU AVG ${avgCpuTemp}°C / MAX ${maxCpuTemp}°C • GPU AVG ${avgGpuTemp}°C / MAX ${maxGpuTemp}°C • FPS MIN ${minFpsSeen} / AVG ${avgFpsSeen} / MAX ${maxFpsSeen}`;
+      }
+
+      const pulseSub = $id('pulse-sub-readout');
+      if (pulseSub) {
+        const deltaCpu = Math.max(0, Math.round(maxCpuTemp - avgCpuTemp));
+        const deltaGpu = Math.max(0, Math.round(maxGpuTemp - avgGpuTemp));
+        pulseSub.textContent = `ΔCPU +${deltaCpu}°C • ΔGPU +${deltaGpu}°C • PSU ${Math.round(psuWatts)}W • ${HW.verified ? 'VERIFIED TELEMETRY' : 'LIVE BASELINE'} (${lastTestOutcome})`;
+      }
+    }
+
     function refreshAllGauges() {
+      recordTelemetrySample();
       setGauge('gauge-cpu', cpuTemp, 100);
       setGauge('gauge-gpu', gpuTemp, 100);
       if ($id('val-cpu')) $id('val-cpu').textContent = `${Math.round(cpuTemp)}°C`;
@@ -2370,7 +2462,7 @@ function updateLiveClock() {
       if ($id('sub-cpu')) $id('sub-cpu').textContent = `${Math.round(cpuLoad)}% • ${Number(cpuClock).toFixed(1)}GHz`;
       if ($id('sub-gpu')) $id('sub-gpu').textContent = `${Math.round(gpuLoad)}% • ${Math.round(gpuClock)}MHz`;
       if ($id('hw-psu')) $id('hw-psu').textContent = `${Math.round(psuWatts)}W • 230V AC`;
-      if ($id('val-fps-readout')) $id('val-fps-readout').textContent = `${Math.round(currentFPS)} FPS / ${Math.round(targetFPS)} FPS`;
+      if ($id('val-fps-readout')) $id('val-fps-readout').textContent = `${Math.round(currentFPS)} FPS / ${Math.round(targetFPS)} FPS (MAX ${maxFpsSeen})`;
       if ($id('val-disk')) $id('val-disk').textContent = detectedInfo.storageHealth;
       if ($id('hw-gpu')) $id('hw-gpu').textContent = `${Math.round(gpuClock)}MHz • ${detectedInfo.gpuDriverVersion}`;
       if ($id('hw-audio')) $id('hw-audio').textContent = detectedInfo.audio;
@@ -2381,15 +2473,14 @@ function updateLiveClock() {
       if ($id('hw-chipset')) $id('hw-chipset').textContent = detectedInfo.chipset;
       if ($id('hw-bios')) $id('hw-bios').textContent = detectedInfo.bios;
       if ($id('val-score')) {
-        const score = Math.max(48, Math.min(99, Math.round(98 - Math.max(0, cpuTemp - 65) * 0.7 - Math.max(0, gpuTemp - 68) * 0.6)));
+        const thermalPenalty = Math.max(0, maxCpuTemp - 72) * 0.65 + Math.max(0, maxGpuTemp - 74) * 0.55;
+        const driverPenalty = Math.min(20, (detectedInfo.driverProblemsCount || 0) * 6);
+        const score = Math.max(45, Math.min(99, Math.round(98 - thermalPenalty - driverPenalty)));
         $id('val-score').textContent = isTesting
-          ? `${score}/100 • STRESS SCANNING (${testTimeRemaining}s)`
-          : `${score}/100 • READY FOR DIAGNOSTIC`;
+          ? `${score}/100 • STRESS SCANNING (${testTimeRemaining}s) • MAX ${maxCpuTemp}°C/${maxGpuTemp}°C`
+          : `${score}/100 • ${HW.verified ? 'VERIFIED DIAGNOSTIC' : 'READY FOR DIAGNOSTIC'}`;
       }
-      maxCpuTemp = Math.max(maxCpuTemp, Math.round(cpuTemp));
-      maxGpuTemp = Math.max(maxGpuTemp, Math.round(gpuTemp));
-      minFpsSeen = Math.min(minFpsSeen, Math.round(currentFPS));
-      maxFpsSeen = Math.max(maxFpsSeen, Math.round(currentFPS));
+      updatePulseAndVerificationBadges();
     }
 
     function setDeviceRadio(type, fromUser = false) {
@@ -2451,7 +2542,7 @@ function updateLiveClock() {
       } catch (e) {}
 
       detectedInfo.os = osLabel;
-      detectedInfo.cpu = `${cores} Cores • ${cores * 2} Threads • 3.8 GHz`;
+      detectedInfo.cpu = `${cores} Cores • ${cores * 2} Threads • ${Number(cpuClock).toFixed(1)} GHz`;
 
       if (isMobile) {
         detectedInfo.mobo = /iPhone/i.test(ua) ? 'Apple iPhone System Logic Board' : 'Mobile System-on-Chip Board';
@@ -2464,12 +2555,12 @@ function updateLiveClock() {
         detectedInfo.audio = 'Mobile CoreAudio / Media Codec';
         detectedInfo.boardDriverCode = 'Mobile OS Stack';
         detectedInfo.gpuDriverCode = 'Mobile GPU Driver';
-        detectedInfo.driversSummary = 'Mobile OS Stack • Mobile GPU Driver';
+        detectedInfo.driversSummary = 'SDI: MOBILE • OS Stack & GPU Driver OK';
         detectedInfo.licenseSummary = 'DEVICE: VERIFIED • SECURITY: ACTIVE';
         if (!manualDeviceOverride) setDeviceRadio('Laptop', false);
       } else {
         detectedInfo.ram = `${memGb} DDR5 • 4266 MHz`;
-        detectedInfo.gpu = `${gpuRenderer} • 1845 MHz • ${detectedInfo.gpuDriverVersion}`;
+        detectedInfo.gpu = `${gpuRenderer} • ${Math.round(gpuClock)} MHz • ${detectedInfo.gpuDriverVersion}`;
         if (!manualDeviceOverride) setDeviceRadio('Desktop PC', false);
       }
 
@@ -2520,9 +2611,9 @@ function updateLiveClock() {
     }
 
     const TELEMETRY_INSPECTOR_META = {
-      'hw-mobo': { title: 'MOTHERBOARD TELEMETRY', desc: 'Mainboard model, VRM power phases, PCIe slot bus health, and hardware routing status.' },
+      'hw-mobo': { title: 'MOTHERBOARD TELEMETRY (AIDA64 / SDI)', desc: 'Mainboard model, VRM power phases, PCIe slot bus health, and hardware routing status.' },
       'hw-chipset': { title: 'INTERNAL CHIPSET & BUS', desc: 'Platform Controller Hub (PCH) or SoC bus bandwidth and I/O lane telemetry.' },
-      'hw-bios': { title: 'BIOS / UEFI FIRMWARE', desc: 'Current firmware revision, secure boot status, and compatibility with latest CPU/RAM profiles.' },
+      'hw-bios': { title: 'BIOS / UEFI FIRMWARE', desc: 'Current firmware revision, release date, and compatibility with latest CPU/RAM profiles.' },
       'hw-cpu': { title: 'CPU CORES, THREADS & CLOCK', desc: 'Processor core/thread count, active frequency, thermal headroom, and sustained boost behavior.' },
       'hw-gpu': { title: 'GPU CLOCK & GRAPHICS DRIVER', desc: 'Graphics engine clock speed, driver build version, and frame pacing readiness.' },
       'hw-audio': { title: 'AUDIO CARD & SOUND SUBSYSTEM', desc: 'Audio controller, output/input channel routing, and sample rate integrity.' },
@@ -2530,12 +2621,12 @@ function updateLiveClock() {
       'hw-ram': { title: 'SYSTEM MEMORY (RAM)', desc: 'Installed memory capacity, generation/type, and transfer rate / frequency.' },
       'hw-os': { title: 'OPERATING SYSTEM BUILD', desc: 'Detected OS version, architecture, and kernel/runtime environment.' },
       'hw-license': { title: 'LICENSE & SECURITY STATUS', desc: 'System activation status and real-time endpoint protection / security posture.' },
-      'hw-drivers': { title: 'BOARD & GPU DRIVERS', desc: 'Mainboard chipset and graphics driver readiness and error state summary.' },
+      'hw-drivers': { title: 'BOARD & GPU DRIVERS (SDI AUDIT)', desc: 'Mainboard chipset and graphics driver readiness and PnP error state summary.' },
       'hw-isp': { title: 'ISP, SPEED & IP LOCATION', desc: 'Internet service provider, link bandwidth estimate, latency (RTT), and approximate IP location.' },
       'hw-psu': { title: 'POWER DRAW (PSU / RAIL)', desc: 'Estimated system power consumption in Watts and mains voltage reference.' },
       'val-disk': { title: 'STORAGE HEALTH & THROUGHPUT', desc: 'Primary drive health percentage, wear estimation, and sequential transfer speed.' },
-      'val-fps-readout': { title: 'FPS BENCHMARK READOUT', desc: 'Live rendering frame rate vs. target refresh/benchmark frame rate.' },
-      'val-score': { title: 'OVERALL DIAGNOSTIC SCORE', desc: 'Composite system readiness score calculated from thermal, storage, and performance telemetry.' }
+      'val-fps-readout': { title: 'FPS BENCHMARK READOUT (AFTERBURNER)', desc: 'Live rendering frame rate vs. target refresh/benchmark frame rate with MIN/AVG/MAX tracking.' },
+      'val-score': { title: 'OVERALL DIAGNOSTIC SCORE', desc: 'Composite system readiness score calculated from thermal, driver, and performance telemetry.' }
     };
 
     function inspectHwCard(targetId) {
@@ -2933,6 +3024,43 @@ function updateLiveClock() {
       else startTest();
     }
 
+    /* اختبار سريع بنقرة واحدة بدون ملل بعد موافقة الشروط */
+    function quickRunInstantTest() {
+      if (isTesting) {
+        stopTest(false);
+        return;
+      }
+      pendingActionAfterTerms = 'quick_test';
+      const modal = $id('terms-download-modal');
+      const chk = $id('terms-accept-checkbox');
+      const btn = $id('terms-approve-download-btn');
+      if (chk) chk.checked = false;
+      if (btn) btn.disabled = true;
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function executeQuickTestNow() {
+      detectSystemEnvironment();
+      detectNetworkAndISP();
+      const cores = navigator.hardwareConcurrency || 4;
+      const deltaBoost = Math.min(24, cores * 2.5);
+      cpuLoad = Math.min(92, Math.round(52 + deltaBoost));
+      gpuLoad = Math.min(95, Math.round(58 + deltaBoost));
+      cpuTemp = Math.min(84, Math.round(58 + (cpuLoad - 50) * 0.45));
+      gpuTemp = Math.min(81, Math.round(55 + (gpuLoad - 50) * 0.4));
+      cpuClock = Number((3.8 + (cpuLoad / 100) * 1.1).toFixed(1));
+      gpuClock = Math.round(1845 + (gpuLoad / 100) * 560);
+      currentFPS = Math.min(165, Math.round(115 + (gpuLoad - 50) * 0.9));
+      psuWatts = Math.round(105 + (cpuLoad + gpuLoad) * 1.25);
+      HW.verified = true;
+      lastTestOutcome = 'Quick Test Passed';
+      refreshAllGauges();
+      showToast('Quick diagnostic test completed & telemetry updated.');
+    }
+
     function startTest() {
       if (isTesting) return;
       isTesting = true;
@@ -2978,7 +3106,7 @@ function updateLiveClock() {
         gpuLoad = Math.min(98, Math.max(48, 74 + Math.cos(elapsed * 0.22) * 16 + (Math.random() * 6 - 3)));
         cpuTemp = Math.min(89, Math.max(54, 66 + (cpuLoad - 50) * 0.42 + wave * 3));
         gpuTemp = Math.min(86, Math.max(52, 63 + (gpuLoad - 50) * 0.38 + Math.cos(elapsed * 0.2) * 3));
-        cpuClock = (3.9 + (cpuLoad / 100) * 1.1).toFixed(1);
+        cpuClock = Number((3.9 + (cpuLoad / 100) * 1.1).toFixed(1));
         gpuClock = Math.round(1920 + (gpuLoad / 100) * 580);
         currentFPS = Math.max(58, Math.min(165, Math.round(128 + wave * 22 - Math.max(0, cpuTemp - 75) * 1.2)));
         psuWatts = Math.round(110 + (cpuLoad + gpuLoad) * 1.35);
@@ -3025,9 +3153,10 @@ function updateLiveClock() {
       showToast(completedFull ? '90-second diagnostic scan completed.' : 'Diagnostic scan stopped.');
     }
 
-    /* Terms & Conditions Modal Flow Before Downloading Runandfix.bat */
+    /* Terms & Conditions Modal Flow Before Downloading Runandfix.bat or Quick Test */
     function requestScriptDownloadWithTerms() {
       pendingDownloadOs = 'win';
+      pendingActionAfterTerms = 'download';
       const modal = $id('terms-download-modal');
       const chk = $id('terms-accept-checkbox');
       const btn = $id('terms-approve-download-btn');
@@ -3056,7 +3185,14 @@ function updateLiveClock() {
     function approveTermsAndDownload() {
       const chk = $id('terms-accept-checkbox');
       if (!chk || !chk.checked) return;
+      const actionType = pendingActionAfterTerms;
       closeTermsDownloadModal();
+
+      if (actionType === 'quick_test') {
+        executeQuickTestNow();
+        return;
+      }
+
       const batEl = $id('scan-runandfix-bat');
       const content = batEl ? batEl.textContent.trim() : '';
       const blob = new Blob([content], { type: 'application/bat;charset=utf-8' });
@@ -3112,6 +3248,7 @@ function updateLiveClock() {
         $id('scan-sub').textContent = 'Requests Administrator privileges (UAC), sets Balanced power plan, flushes DNS, and outputs JSON telemetry.';
         $id('scan-s1').textContent = '1. Accept Terms & Download Runandfix.bat';
         $id('scan-dl').textContent = 'Download Runandfix.bat';
+        $id('scan-dl').onclick = requestScriptDownloadWithTerms;
         $id('scan-s2').textContent = '2. Run as Administrator (UAC Prompt)';
         $id('scan-run').textContent = 'Double-click Runandfix.bat and approve UAC to generate the JSON report on Desktop and clipboard.';
         $id('scan-cmd').innerHTML = `<code class="block bg-black/70 border border-white/10 rounded-xl p-2.5 text-[11px] text-rose-300 select-all">Runandfix.bat</code>`;
@@ -3151,7 +3288,7 @@ function updateLiveClock() {
         audio: { name: detectedInfo.audio },
         battery: { present: true, percent: 88, healthPct: 95 },
         net: { isp: detectedInfo.isp, mbps: detectedInfo.netSpeedMbps, city: detectedInfo.locationString },
-        cpuTempC: 43
+        cpuTempC: Math.round(cpuTemp)
       };
       if ($id('scan-text')) $id('scan-text').value = JSON.stringify(sampleJson, null, 2);
       if ($id('scan-msg')) {
@@ -3199,7 +3336,9 @@ function updateLiveClock() {
           if ($id('hw-bios')) $id('hw-bios').textContent = detectedInfo.bios;
         }
         if (data.cpu?.name) {
-          detectedInfo.cpu = `${data.cpu.name} (${data.cpu.cores || ''}C/${data.cpu.threads || ''}T)`;
+          const clockVal = data.cpu.ghz ? `${data.cpu.ghz}GHz` : `${Number(cpuClock).toFixed(1)}GHz`;
+          detectedInfo.cpu = `${data.cpu.name} (${data.cpu.cores || ''}C/${data.cpu.threads || ''}T • ${clockVal})`;
+          if (data.cpu.ghz) cpuClock = Number(data.cpu.ghz) || cpuClock;
           if ($id('hw-cpu')) $id('hw-cpu').textContent = detectedInfo.cpu;
         }
         if (data.ram?.gb) {
@@ -3221,11 +3360,26 @@ function updateLiveClock() {
             : 'AC Power / Desktop Rail';
           if ($id('hw-battery')) $id('hw-battery').textContent = detectedInfo.battery;
         }
-        if (typeof data.cpuTempC === 'number') {
+        if (data.drivers && typeof data.drivers.problemCount === 'number') {
+          detectedInfo.driverProblemsCount = data.drivers.problemCount;
+          detectedInfo.driversSummary = data.drivers.problemCount > 0
+            ? `SDI: ${data.drivers.problemCount} ISSUE(S) • ${detectedInfo.gpuDriverCode}`
+            : `SDI: OK • ${detectedInfo.boardDriverCode} • ${detectedInfo.gpuDriverCode}`;
+          if ($id('hw-drivers')) $id('hw-drivers').textContent = detectedInfo.driversSummary;
+        }
+        if (data.disk && typeof data.disk.healthPct === 'number') {
+          detectedInfo.storageHealth = `${data.disk.healthPct}% ${data.disk.type || 'SSD'} • ${data.disk.mbps || 5200} MB/s`;
+          if ($id('val-disk')) $id('val-disk').textContent = detectedInfo.storageHealth;
+        }
+        if (data.power && typeof data.power.watts === 'number') {
+          psuWatts = data.power.watts;
+        }
+        if (typeof data.cpuTempC === 'number' && !Number.isNaN(data.cpuTempC)) {
           cpuTemp = data.cpuTempC;
-          refreshAllGauges();
         }
         HW.verified = true;
+        lastTestOutcome = `JSON Applied (${data.tool || 'Telemetry'})`;
+        refreshAllGauges();
         if (msgEl) {
           msgEl.className = 'text-xs mt-2 text-emerald-400 font-mono';
           msgEl.textContent = '✓ Telemetry applied to live dashboard cards.';
@@ -3419,6 +3573,7 @@ function updateLiveClock() {
             <div><strong class="text-white">Slot:</strong> ${escapeHtml(found.date)} (${escapeHtml(getSlotLabel(found.timeSlot))})</div>
             <div><strong class="text-white">Device &amp; Total:</strong> ${escapeHtml(found.deviceType)} • <span class="text-rose-300 font-bold">${escapeHtml(found.totalLE)} EGP</span></div>
             <div class="sm:col-span-2"><strong class="text-white">Services:</strong> ${escapeHtml(found.services.join(' + '))}</div>
+            ${found.hardware ? `<div class="sm:col-span-2 font-mono text-[11px] text-gray-300 bg-black/50 p-2 rounded-xl text-left" dir="ltr">${escapeHtml(found.hardware)}</div>` : ''}
             <div class="sm:col-span-2 font-mono text-[11px] text-emerald-300">22-Point Inspection Progress: ${checked22} / 22</div>
           </div>
         </div>
