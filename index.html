@@ -1,10 +1,4 @@
-إليك ملف `index.html` الكامل والمحدّث بجميع التفاصيل، متضمنًا:
-
-* الهيدر العلوي بدون شارة `SYS-CORE` مع الساعة الرقمية ومفتاح اللغة وتأمين العنوان على الموبايل.
-* أيقونة الترس في أسفل الصفحة لتسجيل دخول الأدمن (`admin` + كلمة مرور مخفية `J00001`).
-* زر الباور التفاعلي المدمج متعدد الطبقات بعكس الألوان (أحمر ↔ أسود) وتحكم الأدمن في جملتي الباور.
-* أنظمة التشغيل الثمانية (`Windows 11 Pro`، `Windows 10`، `Windows Server`، `Linux / Ubuntu`، `MacBook`، `MacBook Pro`، `iOS`، `Android`) بأيقونات مفرغة، مع تنزيل السكربت المخصص للنظام عند اختياره/تنزيله وزر **اختيار الملف / ربط الجهاز** لقراءة بيانات القطع والهاردوير والتعريفات والإصدارات وربطها بالعدادات الـ 12.
-* تحكم الأدمن الكامل في نصوص وألوان الموقع والأنظمة والسكربتات والشعار الآمن، ووحدة تتبع الطلبات (`Track Order` JSON) المعزولة.
+إليك ملف `index.html` الكامل والمحدّث بدمج الترتيب المرئي المستوحى من `Capture.PNG` مع كامل البيانات والسكربتات والأنظمة الثمانية ولوحة تحكم الأدمن وعزل صور كل قطعة بجانبها:
 
 ```html
 <!DOCTYPE html>
@@ -57,7 +51,7 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Ambient Circuit Backdrop */
+    /* Ambient Backdrop */
     .circuit-backdrop {
       position: fixed;
       inset: 0;
@@ -74,7 +68,7 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.2;
+      opacity: 0.18;
       background-image:
         linear-gradient(to right, rgba(220, 38, 38, 0.14) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(220, 38, 38, 0.14) 1px, transparent 1px);
@@ -83,7 +77,7 @@
       -webkit-mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 88%);
     }
 
-    /* Top Header */
+    /* Header */
     .app-header {
       position: sticky;
       top: 0;
@@ -110,16 +104,16 @@
       display: none !important;
     }
 
-    /* Layered Emblem Power Button */
+    /* Power Button with Color Inversion */
     .power-stage-wrap {
-      padding-top: 1.45rem;
-      padding-bottom: 0.85rem;
+      padding-top: 1.15rem;
+      padding-bottom: 0.65rem;
     }
 
     .power-btn-core {
       position: relative;
-      width: 122px;
-      height: 122px;
+      width: 112px;
+      height: 112px;
       border-radius: 9999px;
       padding: 0;
       border: 0;
@@ -180,7 +174,7 @@
 
     .power-ring-pulse {
       position: absolute;
-      inset: -8px;
+      inset: -7px;
       border-radius: 9999px;
       border: 1.5px solid var(--accent-bright);
       pointer-events: none;
@@ -212,11 +206,6 @@
     /* Panels & Cards */
     .themed-panel {
       background-color: var(--bg-panel);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-    }
-
-    .themed-card {
-      background-color: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.11);
     }
 
@@ -263,15 +252,48 @@
       display: flex;
     }
 
-    /* 4x3 Telemetry Grid (12 Units) */
-    .telemetry-matrix-4x3 {
+    /* Top Trio: CPU Gauge + Center Power + GPU Gauge */
+    .top-trio-stage {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.6rem;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .top-trio-stage {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 1rem;
+      }
+    }
+
+    .side-gauge-card {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 1rem;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    /* 3-Column Hardware Grid (Capture.PNG layout) */
+    .telemetry-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 0.65rem;
     }
 
     @media (min-width: 640px) {
-      .telemetry-matrix-4x3 {
+      .telemetry-matrix-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 900px) {
+      .telemetry-matrix-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.75rem;
       }
@@ -279,65 +301,63 @@
 
     .hw-node-card {
       background-color: var(--bg-card);
-      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0.32) 100%);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(0, 0, 0, 0.34) 100%);
       border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 0.95rem;
-      padding: 0.65rem;
+      border-radius: 0.9rem;
+      padding: 0.8rem;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 168px;
+      align-items: flex-start;
+      gap: 0.7rem;
+      min-height: 126px;
       position: relative;
-      overflow: hidden;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .hw-node-card.hero-sensor-card {
-      min-height: 208px;
+    .hw-node-card.is-primary-card {
       border-color: var(--accent-bright);
-      box-shadow: 0 0 22px var(--accent-glow);
+      box-shadow: 0 0 18px var(--accent-glow);
     }
 
     .hw-node-card:hover {
       border-color: var(--accent-bright);
     }
 
-    .pulse-canvas-box {
-      width: 100%;
-      height: 36px;
-      border-radius: 0.48rem;
-      background: rgba(0, 0, 0, 0.78);
-      border: 1px solid rgba(220, 38, 38, 0.26);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .hero-sensor-card .pulse-canvas-box {
+    /* Isolated Cutout Emblem Container beside each part */
+    .cutout-part-box {
+      width: 44px;
       height: 44px;
-    }
-
-    .security-badge-box {
-      width: 100%;
-      height: 36px;
-      border-radius: 0.48rem;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, rgba(239, 68, 68, 0.22), rgba(7, 9, 14, 0.95));
+      border: 1px solid rgba(239, 68, 68, 0.38);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 0.55rem;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7);
     }
 
-    .gauge-meter-wrap {
-      width: 52px;
-      height: 30px;
-      flex-shrink: 0;
+    .cutout-part-img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+      filter: contrast(1.12) saturate(1.15);
     }
 
-    .hero-gauge-wrap {
-      width: 78px;
-      height: 46px;
-      flex-shrink: 0;
+    .cutout-part-svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .pulse-canvas-box {
+      width: 100%;
+      height: 28px;
+      border-radius: 0.42rem;
+      background: rgba(0, 0, 0, 0.78);
+      border: 1px solid rgba(220, 38, 38, 0.24);
+      overflow: hidden;
+      margin-top: 0.35rem;
     }
 
     .lamp-red {
@@ -372,7 +392,6 @@
        ======================================================================= -->
   <header id="app-top-header" class="app-header w-full">
     <div class="max-w-5xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
-      <!-- Brand Logo + Full Wrapping Title & Subtitle -->
       <div class="flex items-center gap-2.5 min-w-0 flex-1">
         <div id="header-logo-frame" class="w-10 h-10 rounded-xl bg-black border border-red-600/60 flex items-center justify-center shrink-0 overflow-hidden shadow-[0_0_15px_rgba(220,38,38,0.28)]">
           <img id="header-custom-logo" src="" alt="Brand Logo" class="w-full h-full object-contain hidden" />
@@ -392,7 +411,6 @@
         </div>
       </div>
 
-      <!-- Digital Clock + Language Toggle -->
       <div class="flex items-center gap-1.5 shrink-0">
         <div id="header-clock-wrapper" class="header-clock-box px-2.5 py-1 rounded-lg bg-black/85 border border-white/15 text-[11px] font-mono-tech text-red-400">
           <span id="header-live-clock">00:00:00</span>
@@ -653,7 +671,7 @@
         </div>
       </div>
 
-      <!-- D. Safe Logo Upload (Up to 6MB, PNG/JPG/WebP/Sanitized SVG) -->
+      <!-- D. Safe Logo Upload -->
       <div class="rounded-xl bg-black/55 border border-white/10 p-3 space-y-2 text-xs">
         <div class="flex items-center justify-between gap-2">
           <span class="text-slate-300 font-bold">4. رفع شعار آمن (PNG / JPG / WebP / SVG حتى 6MB)</span>
@@ -683,72 +701,122 @@
        MAIN DIAGNOSTIC WORKFLOW
        ======================================================================= -->
   <main id="diagnostic-main-stage" class="relative z-10 max-w-5xl mx-auto px-3 pb-6 space-y-3">
-    <!-- 3. Layered Emblem Power Button -->
-    <section id="power-entry-panel" class="power-stage-wrap flex flex-col items-center justify-center text-center">
-      <div class="relative inline-flex items-center justify-center my-2">
-        <span class="power-ring-pulse" aria-hidden="true"></span>
-        <button
-          type="button"
-          id="btn-power-toggle"
-          class="power-btn-core state-red"
-          aria-pressed="false"
-          aria-label="Power Diagnostic Switch"
-        >
-          <svg class="power-btn-svg" viewBox="0 0 200 200" aria-hidden="true">
-            <defs>
-              <linearGradient id="pwrMetallicRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#3f434e" />
-                <stop offset="35%" stop-color="#14161b" />
-                <stop offset="70%" stop-color="#2b2f38" />
-                <stop offset="100%" stop-color="#090a0d" />
-              </linearGradient>
-              <radialGradient id="pwrRedGrad" cx="50%" cy="38%" r="62%">
-                <stop offset="0%" stop-color="#ff4d4d" />
-                <stop offset="55%" stop-color="#dc2626" />
-                <stop offset="100%" stop-color="#5c0a0a" />
-              </radialGradient>
-              <radialGradient id="pwrBlackGrad" cx="50%" cy="38%" r="62%">
-                <stop offset="0%" stop-color="#222632" />
-                <stop offset="65%" stop-color="#090a0f" />
-                <stop offset="100%" stop-color="#020203" />
-              </radialGradient>
-              <linearGradient id="pwrGlassGloss" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
-                <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06" />
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-              </linearGradient>
-            </defs>
+    <!-- 3. Top Trio: CPU Circular Gauge + Center Power Button + GPU Circular Gauge -->
+    <section id="power-entry-panel" class="power-stage-wrap space-y-2">
+      <div class="top-trio-stage">
+        <!-- Left/Start: CPU Thermal & Frequency Ring Gauge (Capture.PNG style) -->
+        <div id="top-cpu-gauge-box" class="side-gauge-card">
+          <div class="flex items-center justify-center gap-2 mb-1">
+            <span class="cutout-part-box" style="width:32px;height:32px;">
+              <svg class="cutout-part-svg" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" aria-hidden="true">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+              </svg>
+            </span>
+            <span class="text-[11px] font-extrabold text-slate-200">CPU</span>
+          </div>
 
-            <circle cx="100" cy="100" r="95" fill="url(#pwrMetallicRim)" stroke="#050507" stroke-width="3" />
-            <circle cx="100" cy="100" r="82" fill="#07080b" />
-            <circle class="pwr-layer-disc" cx="100" cy="100" r="78" />
-            <circle class="pwr-layer-ring" cx="100" cy="100" r="78" fill="none" stroke-width="2" />
-            <path
-              class="pwr-layer-emblem"
-              d="M100 32 L119 86 C126 98 139 94 134 64 C153 84 162 110 156 126 L100 168 L44 126 C38 110 47 84 66 64 C61 94 74 98 81 86 Z"
-            />
-            <circle class="pwr-layer-disc" cx="100" cy="112" r="24" opacity="0.92" />
-            <path
-              class="pwr-layer-glyph"
-              d="M100 94 V111 M87 101 A17 17 0 1 0 113 101"
-              fill="none"
-              stroke-width="6.2"
-              stroke-linecap="round"
-            />
-            <ellipse cx="100" cy="58" rx="54" ry="26" fill="url(#pwrGlassGloss)" />
-          </svg>
-        </button>
+          <div id="top-cpu-ring-host" class="my-0.5"></div>
+
+          <div id="top-cpu-spec" class="custom-font-target text-[10px] text-slate-300 font-semibold truncate max-w-full mt-1">
+            Logical Cores Ready
+          </div>
+          <div id="top-cpu-headroom" class="text-[10px] font-mono-tech text-slate-400 truncate max-w-full">
+            Thermal Headroom Ready
+          </div>
+        </div>
+
+        <!-- Center: Layered Power Button + Sentences -->
+        <div class="flex flex-col items-center justify-center text-center px-2">
+          <div class="relative inline-flex items-center justify-center my-1">
+            <span class="power-ring-pulse" aria-hidden="true"></span>
+            <button
+              type="button"
+              id="btn-power-toggle"
+              class="power-btn-core state-red"
+              aria-pressed="false"
+              aria-label="Power Diagnostic Switch"
+            >
+              <svg class="power-btn-svg" viewBox="0 0 200 200" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pwrMetallicRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3f434e" />
+                    <stop offset="35%" stop-color="#14161b" />
+                    <stop offset="70%" stop-color="#2b2f38" />
+                    <stop offset="100%" stop-color="#090a0d" />
+                  </linearGradient>
+                  <radialGradient id="pwrRedGrad" cx="50%" cy="38%" r="62%">
+                    <stop offset="0%" stop-color="#ff4d4d" />
+                    <stop offset="55%" stop-color="#dc2626" />
+                    <stop offset="100%" stop-color="#5c0a0a" />
+                  </radialGradient>
+                  <radialGradient id="pwrBlackGrad" cx="50%" cy="38%" r="62%">
+                    <stop offset="0%" stop-color="#222632" />
+                    <stop offset="65%" stop-color="#090a0f" />
+                    <stop offset="100%" stop-color="#020203" />
+                  </radialGradient>
+                  <linearGradient id="pwrGlassGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+                    <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+
+                <circle cx="100" cy="100" r="95" fill="url(#pwrMetallicRim)" stroke="#050507" stroke-width="3" />
+                <circle cx="100" cy="100" r="82" fill="#07080b" />
+                <circle class="pwr-layer-disc" cx="100" cy="100" r="78" />
+                <circle class="pwr-layer-ring" cx="100" cy="100" r="78" fill="none" stroke-width="2" />
+                <path
+                  class="pwr-layer-emblem"
+                  d="M100 32 L119 86 C126 98 139 94 134 64 C153 84 162 110 156 126 L100 168 L44 126 C38 110 47 84 66 64 C61 94 74 98 81 86 Z"
+                />
+                <circle class="pwr-layer-disc" cx="100" cy="112" r="24" opacity="0.92" />
+                <path
+                  class="pwr-layer-glyph"
+                  d="M100 94 V111 M87 101 A17 17 0 1 0 113 101"
+                  fill="none"
+                  stroke-width="6.2"
+                  stroke-linecap="round"
+                />
+                <ellipse cx="100" cy="58" rx="54" ry="26" fill="url(#pwrGlassGloss)" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="power-status-label" class="custom-font-target mt-1.5 text-xs sm:text-sm font-extrabold tracking-wide text-red-400">
+            اضغط لتشغيل وحدة الفحص
+          </p>
+          <p id="power-sub-hint" class="custom-font-target text-[11px] text-slate-400 mt-0.5">
+            تبديل حالة الطاقة وفتح مسار التشخيص المباشر
+          </p>
+        </div>
+
+        <!-- Right/End: GPU Thermal & Clock Ring Gauge (Capture.PNG style) -->
+        <div id="top-gpu-gauge-box" class="side-gauge-card">
+          <div class="flex items-center justify-center gap-2 mb-1">
+            <span class="cutout-part-box" style="width:32px;height:32px;">
+              <svg class="cutout-part-svg" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="6" width="18" height="12" rx="2" />
+                <circle cx="8.5" cy="12" r="2.2" />
+                <circle cx="15.5" cy="12" r="2.2" />
+              </svg>
+            </span>
+            <span class="text-[11px] font-extrabold text-slate-200">GPU</span>
+          </div>
+
+          <div id="top-gpu-ring-host" class="my-0.5"></div>
+
+          <div id="top-gpu-spec" class="custom-font-target text-[10px] text-slate-300 font-semibold truncate max-w-full mt-1">
+            Graphics Pipeline Ready
+          </div>
+          <div id="top-gpu-headroom" class="text-[10px] font-mono-tech text-slate-400 truncate max-w-full">
+            Throttle Margin Ready
+          </div>
+        </div>
       </div>
-
-      <p id="power-status-label" class="custom-font-target mt-2 text-xs sm:text-sm font-extrabold tracking-wide text-red-400">
-        اضغط لتشغيل وحدة الفحص
-      </p>
-      <p id="power-sub-hint" class="custom-font-target text-[11px] text-slate-400 mt-0.5">
-        تبديل حالة الطاقة وفتح مسار التشخيص المباشر
-      </p>
     </section>
 
-    <!-- 4. OS Selection (8 OSes: clicking an OS downloads its script immediately + provides File Link button) -->
+    <!-- 4. OS Selection (8 Operating Systems + Script Download + File Linker) -->
     <section id="os-selection-panel" class="hidden themed-panel rounded-2xl p-3.5 shadow-xl space-y-3">
       <div class="flex items-center justify-between gap-2">
         <h2 id="os-step-title" class="custom-font-target text-xs sm:text-sm font-extrabold text-white">اختار النظام التشغيلي عندك</h2>
@@ -823,7 +891,6 @@
         </button>
       </div>
 
-      <!-- Selected OS Box + File Picker to Link Device Hardware/Drivers/Versions -->
       <div id="os-selection-summary-box" class="hidden rounded-xl bg-black/80 border border-white/10 p-3 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
@@ -834,7 +901,6 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Choose Downloaded Script / Report File to Link Device -->
             <label class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/45 text-xs font-extrabold text-emerald-200 cursor-pointer">
               <span id="btn-choose-linked-file-label">اختيار الملف وربط الجهاز</span>
               <input id="inp-link-device-file" type="file" accept=".ps1,.sh,.txt,.json,.log,.command" class="hidden" />
@@ -847,7 +913,7 @@
         </div>
 
         <p id="simple-client-note" class="custom-font-target text-[11px] text-slate-300">
-          هذه المرحلة مخصصة لتسجيل مواصفات جهازك على الموقع بأمان تام وبدون أي تعديل على ملفاتك أو إعداداتك.
+          باختيار النظام يتم تحميل سكربته الخاص؛ وبعد تشغيله أو تجهيز ملفه يمكنك اختياره عبر "اختيار الملف وربط الجهاز" لعرض بيانات القطع والتعريفات والإصدارات.
         </p>
 
         <p id="os-script-link-status" class="text-[11px] text-emerald-300 min-h-[1rem]" role="status"></p>
@@ -911,9 +977,9 @@
     </section>
 
     <!-- =====================================================================
-         6, 7 & 8. LIVE DIAGNOSTICS STAGE
+         6, 7 & 8. LIVE DIAGNOSTICS STAGE (12 Cards with Cutout Part Icon Beside Each + Bottom Diagnostic Score)
          ===================================================================== -->
-    <section id="diagnostic-active-panel" class="hidden space-y-3">
+    <section id="diagnostic-active-panel" class="space-y-3">
       <div id="active-scan-bar" class="themed-panel rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span id="scan-live-lamp" class="w-3 h-3 rounded-full lamp-red shrink-0" aria-hidden="true"></span>
@@ -937,8 +1003,28 @@
 
       <p id="download-status-msg" class="text-[11px] text-emerald-400 min-h-[1rem] px-1" role="status"></p>
 
-      <!-- 4x3 Grid Host (Built once, updated in-place) -->
+      <!-- 12 Units Grid Host (Built once, updated in-place) -->
       <div id="twelve-grid-host"></div>
+
+      <!-- Bottom Diagnostic Score Bar (Capture.PNG bottom summary strip) -->
+      <div id="diagnostic-score-banner" class="themed-panel rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 border border-red-600/35">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-red-600/15 border border-red-500/40 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M3 12h4l3 7 4-14 3 7h4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="diag-score-title" class="custom-font-target text-xs font-extrabold text-red-400">DIAGNOSTIC SCORE</span>
+              <span id="diag-score-badge" class="text-xs font-mono-tech font-extrabold text-white">94 / 100 • READY FOR DIAGNOSTIC</span>
+            </div>
+            <p id="diag-score-desc" class="custom-font-target text-[11px] text-slate-300 truncate">
+              Balanced telemetry across thermal headroom, memory allocation, storage health &amp; network latency.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- =====================================================================
@@ -1005,15 +1091,15 @@
          CONSTANTS & STORAGE KEYS
          ===================================================================== */
       const STORAGE_KEYS = {
-        lang: 'diag_app_lang_v19',
-        cfg: 'diag_app_cfg_v19',
-        osNames: 'diag_app_os_names_v19',
-        osScripts: 'diag_app_os_scripts_v19',
-        logo: 'diag_app_logo_v19',
-        sig: 'diag_app_sig_v19',
-        terms: 'diag_app_terms_v19',
-        os: 'diag_app_os_v19',
-        pcSkip: 'diag_app_pc_skip_v19'
+        lang: 'diag_app_lang_v20',
+        cfg: 'diag_app_cfg_v20',
+        osNames: 'diag_app_os_names_v20',
+        osScripts: 'diag_app_os_scripts_v20',
+        logo: 'diag_app_logo_v20',
+        sig: 'diag_app_sig_v20',
+        terms: 'diag_app_terms_v20',
+        os: 'diag_app_os_v20',
+        pcSkip: 'diag_app_pc_skip_v20'
       };
 
       const MAX_LOGO_BYTES = 6 * 1024 * 1024;
@@ -1166,7 +1252,8 @@
           footerAdmin: 'إعدادات الأدمن',
           liveTag: 'حي',
           estTag: 'تقديري',
-          verifiedText: 'تم التحقق • آمن'
+          scoreTitle: 'التقييم العام للجاهزية (DIAGNOSTIC SCORE)',
+          scoreDesc: 'تقييم متوازن للحرارة والذاكرة والتخزين والاتصال وجاهزية الفحص.'
         },
         en: {
           dir: 'ltr',
@@ -1200,27 +1287,111 @@
           footerAdmin: 'Admin Settings',
           liveTag: 'Live',
           estTag: 'Estimated',
-          verifiedText: 'VERIFIED • SAFE'
+          scoreTitle: 'DIAGNOSTIC SCORE',
+          scoreDesc: 'Balanced readiness across thermal headroom, memory, storage & network.'
         }
       };
 
+      /* =====================================================================
+         12 HARDWARE & DIAGNOSTIC UNITS WITH DEDICATED CUTOUT PART EMBLEMS
+         ===================================================================== */
       const HW_UNITS_12 = [
-        { id: 'mobo', titleAr: 'اللوحة الأم', titleEn: 'Motherboard', gauge: 'arc', wave: 'sine', isDriverSec: false, isHeroSensor: false, unit: '%' },
-        { id: 'bios', titleAr: 'البايوس والتعريف', titleEn: 'BIOS & Chipset', gauge: 'bar', wave: 'none', isDriverSec: true, isHeroSensor: false, unit: '%' },
-        { id: 'cpu', titleAr: 'المعالج (CPU)', titleEn: 'Processor (CPU)', gauge: 'hero_ring', wave: 'spike', isDriverSec: false, isHeroSensor: true, unit: '%' },
+        { id: 'mobo', titleAr: 'اللوحة الأم', titleEn: 'Motherboard', partKind: 'mobo', wave: 'sine', unit: '%' },
+        { id: 'bios', titleAr: 'البايوس والتعريف', titleEn: 'BIOS & Firmware', partKind: 'bios', wave: 'none', unit: '%' },
+        { id: 'cpu', titleAr: 'المعالج (CPU)', titleEn: 'Processor (CPU)', partKind: 'cpu', wave: 'spike', unit: '%' },
 
-        { id: 'ram', titleAr: 'الرامات (RAM)', titleEn: 'Memory (RAM)', gauge: 'ring_open', wave: 'pulse', isDriverSec: false, isHeroSensor: false, unit: '%' },
-        { id: 'ram_chip', titleAr: 'تردد وشرائح الرام', titleEn: 'RAM Clock & Profile', gauge: 'ticks', wave: 'saw', isDriverSec: false, isHeroSensor: false, unit: 'MHz' },
-        { id: 'gpu', titleAr: 'كارت الشاشة (GPU)', titleEn: 'Graphics (GPU)', gauge: 'hero_dual', wave: 'ecg', isDriverSec: false, isHeroSensor: true, unit: '%' },
+        { id: 'ram', titleAr: 'الرامات (RAM)', titleEn: 'Memory (RAM)', partKind: 'ram', wave: 'pulse', unit: '%' },
+        { id: 'ram_chip', titleAr: 'تردد وشرائح الرام', titleEn: 'RAM Clock & Profile', partKind: 'ram_chip', wave: 'saw', unit: 'MHz' },
+        { id: 'gpu', titleAr: 'كارت الشاشة (GPU)', titleEn: 'Graphics (GPU)', partKind: 'gpu', wave: 'ecg', unit: '%' },
 
-        { id: 'gpu_drv', titleAr: 'تعريف الرسوميات', titleEn: 'Graphics Driver', gauge: 'needle', wave: 'none', isDriverSec: true, isHeroSensor: false, unit: 'ms' },
-        { id: 'storage', titleAr: 'التخزين (SSD/HDD)', titleEn: 'Storage Drive', gauge: 'storage_split', wave: 'bars', isDriverSec: false, isHeroSensor: false, unit: '%' },
-        { id: 'disk_io', titleAr: 'حالة وسرعة القرص', titleEn: 'Drive Health & I/O', gauge: 'bar', wave: 'step', isDriverSec: false, isHeroSensor: false, unit: '%' },
+        { id: 'gpu_drv', titleAr: 'تعريف الرسوميات', titleEn: 'Graphics Driver', partKind: 'gpu_drv', wave: 'none', unit: 'ms' },
+        { id: 'storage', titleAr: 'التخزين (SSD/HDD)', titleEn: 'Storage Drive', partKind: 'storage', wave: 'bars', unit: '%' },
+        { id: 'disk_io', titleAr: 'حالة وسرعة القرص', titleEn: 'Drive Health & I/O', partKind: 'disk_io', wave: 'step', unit: '%' },
 
-        { id: 'power', titleAr: 'الطاقة والبطارية', titleEn: 'Power & Battery', gauge: 'arc', wave: 'sine', isDriverSec: false, isHeroSensor: false, unit: '%' },
-        { id: 'os_sec', titleAr: 'النظام والحماية', titleEn: 'OS & Security', gauge: 'ticks', wave: 'none', isDriverSec: true, isHeroSensor: false, unit: '%' },
-        { id: 'network', titleAr: 'الشبكة والـ Ping', titleEn: 'Network & Ping', gauge: 'needle', wave: 'ecg', isDriverSec: false, isHeroSensor: false, unit: 'ms' }
+        { id: 'power', titleAr: 'الطاقة والبطارية', titleEn: 'Power & Battery', partKind: 'power', wave: 'sine', unit: '%' },
+        { id: 'os_sec', titleAr: 'النظام والحماية', titleEn: 'OS & Security', partKind: 'os_sec', wave: 'none', unit: '%' },
+        { id: 'network', titleAr: 'الشبكة والـ Ping', titleEn: 'Network & Ping', partKind: 'network', wave: 'ecg', unit: 'ms' }
       ];
+
+      function buildCutoutPartIcon(kind) {
+        switch (kind) {
+          case 'mobo':
+            return `<span class="cutout-part-box" aria-hidden="true">
+              <svg class="cutout-part-svg" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="1.9">
+                <rect x="4" y="3" width="16" height="18" rx="2" />
+                <rect x="8" y="6" width="5" height="5" />
+                <path d="M16 6v6M18 6v6M7 15h10M7 18h6" />
+              </svg>
+            </span>`;
+          case 'bios':
+            return `<span class="cutout-part-box" aria-hidden="true">
+              <svg class="cutout-part-svg" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.9">
+                <rect x="6" y="6" width="12" height="12" rx="1.8" />
+                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                <circle cx="12" cy="12" r="2" fill="#38bdf8" />
+              </svg>
+            </span>`;
+          case 'cpu':
+            return `<span class="cutout-part-box" aria-hidden="true">
+              <svg class="cutout-part-svg" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="1.9">
+                <rect x="5.5" y="5.5" width="13" height="13" rx="2" />
+                <rect x="9" y="9" width="6" height="6" rx="1" fill="rgba(251,113,133,0.25)" />
+                <path d="M8.5 2v3.5M12 2v3.5M15.5 2v3.5M8.5 18.5V22M12 18.5V22M15.5 18.5V22M2 8.5h3.5M2 12h3.5M2 15.5h3.5M18.5 8.5H22M18.5 12H22M18.5 15.5H22" />
+              </svg>
+            </span>`;
+          case 'ram':
+          case 'ram_chip':
+            return `<span class="cutout-part-box" aria-hidden="true">
+              <svg class="cutout-part-svg" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.9">
+                <rect x="2.5" y="7" width="19" height="10" rx="1.8" />
+                <rect x="5" y="9.5" width="3" height="3.5" fill="#4ade80" />
+                <rect x="9.5" y="9.5" width="3" height="3.5" fill="#4ade80" />
+                <rect x="14" y="9.5" width="3" height="3.5" fill="#4ade80" />
+                <path d="M6 17v2M10 17v2M14 17v2M18 17v2" />
+              </svg>
+            </span>`;
+          case 'gpu':
+          case 'gpu_drv':
+            return `<span class="cutout-part-box" aria-hidden="true">
+              <svg class="cutout-part-svg" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="1.9">
+                <rect x="3" y="6" width="18" height="11" rx="2" />
+                <circle cx="8.5" cy="11.5" r="2.5" />
+                <circle cx="15.5" cy="11.5" r="2.5" />
+                <path d="M6 17v2.5M10 17v2.5M14 17v2.5" />
+              </svg>
+            </span>`;
+          case 'storage':
+          case 'disk_io':
+            return `<span class="cutout-part-box" aria-hidden="true">
+              <svg class="cutout-part-svg" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.9">
+                <rect x="5" y="3" width="14" height="18" rx="2.5" />
+                <circle cx="12" cy="10" r="3.5" />
+                <path d="M8 17h8" stroke-linecap="round" />
+              </svg>
+            </span>`;
+          case 'power':
+            return `<span class="cutout-part-box" aria-hidden="true">
+              <svg class="cutout-part-svg" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke-linejoin="round" />
+              </svg>
+            </span>`;
+          case 'os_sec':
+            return `<span class="cutout-part-box" aria-hidden="true">
+              <svg class="cutout-part-svg" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>`;
+          case 'network':
+          default:
+            return `<span class="cutout-part-box" aria-hidden="true">
+              <svg class="cutout-part-svg" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.9">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+              </svg>
+            </span>`;
+        }
+      }
 
       /* =====================================================================
          APPLICATION STATE
@@ -1262,7 +1433,7 @@
         pulseAudioEnabled: true,
         lampGreen: false,
         gridBuilt: false,
-        linkedDeviceData: null, // Holds parsed hardware/driver/version telemetry from linked file
+        linkedDeviceData: null,
         metrics: {},
         peaks: {},
         minima: {},
@@ -1337,7 +1508,30 @@
       }
 
       /* =====================================================================
-         SCRIPT DOWNLOAD & LINKED DEVICE FILE PARSER (HARDWARE/DRIVERS/VERSIONS)
+         TOP CIRCULAR GAUGES (CPU & GPU - CAPTURE.PNG STYLE)
+         ===================================================================== */
+      function buildTopCircularGaugeHTML(tempC, freqLabel, loadPct, accentHex) {
+        const safeTemp = Math.max(20, Math.min(105, Math.round(tempC)));
+        const safeLoad = Math.max(1, Math.min(100, Math.round(loadPct)));
+        const r = 42;
+        const circ = 2 * Math.PI * r;
+        const dashOffset = circ - (safeLoad / 100) * circ;
+
+        return `<div class="relative w-28 h-28 flex items-center justify-center">
+          <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="${r}" fill="rgba(0,0,0,0.65)" stroke="rgba(255,255,255,0.12)" stroke-width="6" />
+            <circle cx="50" cy="50" r="${r}" fill="none" stroke="${accentHex}" stroke-width="6" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}" stroke-linecap="round" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-2">
+            <span class="text-base font-mono-tech font-extrabold text-white leading-none">${safeTemp}°C</span>
+            <span class="text-[9px] font-mono-tech text-slate-300 mt-1 leading-tight">${freqLabel}</span>
+            <span class="text-[9px] font-mono-tech text-red-400 font-bold leading-tight">${safeLoad}%</span>
+          </div>
+        </div>`;
+      }
+
+      /* =====================================================================
+         SCRIPT DOWNLOAD & LINKED DEVICE FILE PARSER
          ===================================================================== */
       async function downloadScriptForOs(osKey, customDownloadName = null) {
         const key = osKey || state.selectedOs || 'win11pro';
@@ -1395,7 +1589,6 @@
           networkLatency: null
         };
 
-        // Try JSON format first
         try {
           const obj = JSON.parse(text);
           if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
@@ -1421,7 +1614,6 @@
           }
         } catch (_) {}
 
-        // Fallback: parse key=value or line-based output from scripts
         const lines = text.split(/\r?\n/);
         for (const line of lines) {
           const clean = line.replace(/^#\s*/, '').trim();
@@ -1471,16 +1663,13 @@
 
           $('os-script-link-status').textContent = msg;
           $('download-status-msg').textContent = msg;
-
-          if (state.gridBuilt || state.scanning) {
-            refreshTelemetryReadings();
-          }
+          refreshTelemetryReadings();
         };
         reader.readAsText(file);
       }
 
       /* =====================================================================
-         12 DEDICATED INTERNAL TELEMETRY COLLECTORS (ERROR-ISOLATED)
+         12 DEDICATED INTERNAL TELEMETRY COLLECTORS
          ===================================================================== */
       function buildDeviceContext() {
         const nav = navigator || {};
@@ -1538,8 +1727,8 @@
           return {
             value: 96,
             max: 100,
-            spec: ctx.linked?.mobo || ctx.osLabel,
-            driver: ctx.osVersion ? `Ver: ${ctx.osVersion}` : (ctx.isPc ? 'System Board Bus' : 'SoC Platform Bus'),
+            spec: ctx.linked?.mobo || `${ctx.osLabel} System Board`,
+            driver: ctx.osVersion ? `OS Ver: ${ctx.osVersion}` : (ctx.isPc ? 'System Board Bus' : 'SoC Platform Bus'),
             source: ctx.linked?.mobo ? 'live' : 'est'
           };
         },
@@ -1548,7 +1737,7 @@
             value: 100,
             max: 100,
             spec: ctx.linked?.biosVersion || (ctx.isPc ? 'UEFI / Firmware Chain' : 'Verified Boot Chain'),
-            driver: ctx.osVersion ? `OS Ver: ${ctx.osVersion}` : 'Security Check OK',
+            driver: ctx.osVersion ? `Ver: ${ctx.osVersion}` : 'Security Check OK',
             source: ctx.linked?.biosVersion ? 'live' : 'est'
           };
         },
@@ -1560,11 +1749,10 @@
           return {
             value: usage,
             max: 100,
-            subA: `LOAD ${usage}%`,
-            subB: `TEMP ${thermal}°C`,
-            subC: `${freqGhz} GHz`,
-            spec: ctx.linked?.cpu || `${ctx.cores} Logical Threads`,
-            driver: ctx.osVersion ? `Ver ${ctx.osVersion}` : 'Scheduler Active',
+            tempC: thermal,
+            freqLabel: `${freqGhz} GHz`,
+            spec: ctx.linked?.cpu || `${ctx.cores} Logical Threads • ${freqGhz} GHz`,
+            driver: ctx.osVersion ? `Ver ${ctx.osVersion}` : `${Math.max(12, 95 - thermal)}°C headroom to Tjmax`,
             source: (ctx.coresLive || ctx.linked?.cpu) ? 'live' : 'est'
           };
         },
@@ -1584,8 +1772,8 @@
           return {
             value: speedMhz,
             max: 6800,
-            spec: ctx.isPc ? 'Dual-Channel Profile' : 'LPDDR Bus Profile',
-            driver: 'SPD / Bus Sync',
+            spec: `${speedMhz} MHz • ${ctx.isPc ? 'Dual-Channel' : 'LPDDR Bus'}`,
+            driver: 'SPD / Timing Profile',
             source: ctx.linked?.ramMhz ? 'live' : 'est'
           };
         },
@@ -1593,15 +1781,14 @@
           const wave = Math.abs(Math.cos(performance.now() / 1300));
           const usage = ctx.linked?.gpuLoad ?? Math.max(8, Math.min(94, Math.round(16 + wave * 42)));
           const thermal = ctx.linked?.gpuTemp ?? Math.max(35, Math.min(84, Math.round(37 + usage * 0.35)));
-          const clockGhz = Number((1.45 + wave * 0.75).toFixed(2));
+          const clockMhz = Math.round(1150 + wave * 650);
           return {
             value: usage,
             max: 100,
-            subA: `LOAD ${usage}%`,
-            subB: `TEMP ${thermal}°C`,
-            subC: `${clockGhz} GHz`,
-            spec: ctx.gpuRenderer,
-            driver: ctx.linked?.gpuDriver ? `DRV ${ctx.linked.gpuDriver}` : `${window.screen.width}x${window.screen.height}`,
+            tempC: thermal,
+            freqLabel: `${clockMhz} MHz`,
+            spec: `${ctx.gpuRenderer} • ${clockMhz} MHz`,
+            driver: ctx.linked?.gpuDriver ? `DRV ${ctx.linked.gpuDriver}` : `${Math.max(14, 96 - thermal)}°C headroom to throttle`,
             source: ctx.gpuLive ? 'live' : 'est'
           };
         },
@@ -1609,8 +1796,8 @@
           return {
             value: 16,
             max: 60,
-            spec: ctx.linked?.gpuDriver ? `Version: ${ctx.linked.gpuDriver}` : ctx.gpuRenderer,
-            driver: ctx.linked?.gpuDriver ? 'Linked Driver Ver' : 'Driver Signed & Safe',
+            spec: ctx.linked?.gpuDriver ? `Driver Ver: ${ctx.linked.gpuDriver}` : ctx.gpuRenderer,
+            driver: ctx.linked?.gpuDriver ? 'Verified Driver Version' : 'Driver Family Active',
             source: ctx.linked?.gpuDriver ? 'live' : 'est'
           };
         },
@@ -1619,7 +1806,7 @@
             value: 52,
             max: 100,
             spec: ctx.linked?.storageSpec || (ctx.isPc ? 'USED 52% • FREE 48%' : 'App Quota • 48% Free'),
-            driver: 'Block Layer OK',
+            driver: 'Storage Controller OK',
             source: ctx.linked?.storageSpec ? 'live' : 'est'
           };
         },
@@ -1627,8 +1814,8 @@
           return {
             value: 94,
             max: 100,
-            spec: ctx.linked?.storageHealth || 'Read/Write Queue Healthy',
-            driver: 'I/O Latency Normal',
+            spec: ctx.linked?.storageHealth || '94% Healthy • Low Queue',
+            driver: 'I/O Throughput Normal',
             source: ctx.linked?.storageHealth ? 'live' : 'est'
           };
         },
@@ -1636,8 +1823,8 @@
           return {
             value: 93,
             max: 100,
-            spec: ctx.isPc ? 'Power Rail & ACPI' : 'Battery & Power Rail',
-            driver: 'Voltage Stable',
+            spec: ctx.isPc ? 'Power Rail & PSU Load' : 'Battery & Power Rail',
+            driver: 'Voltage & Rail Stable',
             source: 'est'
           };
         },
@@ -1654,7 +1841,7 @@
           return {
             value: ctx.rtt,
             max: 240,
-            spec: `${ctx.effType} • ${ctx.rtt}ms`,
+            spec: `${ctx.effType} • ${ctx.rtt}ms Ping`,
             driver: ctx.online ? 'Connected' : 'Offline',
             source: ctx.rttLive ? 'live' : 'est'
           };
@@ -1679,6 +1866,26 @@
         document.querySelectorAll('.custom-font-target').forEach((el) => {
           el.style.color = fontColor;
         });
+
+        refreshTopSideGauges();
+      }
+
+      function refreshTopSideGauges() {
+        const accent = state.cfg.accentColor || '#ef4444';
+        const cpuM = state.metrics.cpu || { tempC: 44, freqLabel: '2.90 GHz', value: 18, spec: 'Logical Cores Ready', driver: 'Thermal Headroom Ready' };
+        const gpuM = state.metrics.gpu || { tempC: 41, freqLabel: '1200 MHz', value: 12, spec: 'Graphics Pipeline Ready', driver: 'Throttle Margin Ready' };
+
+        if ($('top-cpu-ring-host')) {
+          $('top-cpu-ring-host').innerHTML = buildTopCircularGaugeHTML(cpuM.tempC ?? 44, cpuM.freqLabel || '2.90 GHz', cpuM.value ?? 18, accent);
+        }
+        if ($('top-cpu-spec')) $('top-cpu-spec').textContent = cpuM.spec;
+        if ($('top-cpu-headroom')) $('top-cpu-headroom').textContent = cpuM.driver;
+
+        if ($('top-gpu-ring-host')) {
+          $('top-gpu-ring-host').innerHTML = buildTopCircularGaugeHTML(gpuM.tempC ?? 41, gpuM.freqLabel || '1200 MHz', gpuM.value ?? 12, accent);
+        }
+        if ($('top-gpu-spec')) $('top-gpu-spec').textContent = gpuM.spec;
+        if ($('top-gpu-headroom')) $('top-gpu-headroom').textContent = gpuM.driver;
       }
 
       function applyUiState() {
@@ -1750,6 +1957,8 @@
 
         $('btn-toggle-pulse-audio').textContent = state.pulseAudioEnabled ? dict.audioOn : dict.audioOff;
         $('footer-admin-label').textContent = dict.footerAdmin;
+        $('diag-score-title').textContent = dict.scoreTitle;
+        $('diag-score-desc').textContent = dict.scoreDesc;
 
         if (state.selectedOs && OS_DEFINITIONS[state.selectedOs]) {
           const activeOsName = state.osNames[state.selectedOs] || OS_DEFINITIONS[state.selectedOs].defaultName;
@@ -1761,8 +1970,6 @@
           for (const u of HW_UNITS_12) {
             const tEl = $(`unit-title-${u.id}`);
             if (tEl) tEl.textContent = state.lang === 'ar' ? u.titleAr : u.titleEn;
-            const secEl = $(`sec-verified-${u.id}`);
-            if (secEl) secEl.textContent = dict.verifiedText;
             const m = state.metrics[u.id];
             if (m) updateUnitSourceBadge(u.id, m.source);
           }
@@ -1781,7 +1988,7 @@
       }
 
       /* =====================================================================
-         SAFE LOGO UPLOAD (UP TO 6MB, PNG/JPG/WebP/SANITIZED SVG)
+         SAFE LOGO UPLOAD
          ===================================================================== */
       function applyStoredLogo() {
         const saved = localStorage.getItem(STORAGE_KEYS.logo);
@@ -1896,7 +2103,6 @@
           btn.classList.add('state-red');
           $('os-selection-panel').classList.add('hidden');
           $('terms-sign-panel').classList.add('hidden');
-          $('diagnostic-active-panel').classList.add('hidden');
         }
         applyUiState();
       }
@@ -1928,6 +2134,7 @@
         }
 
         syncStartButtonState();
+        refreshTelemetryReadings();
       }
 
       /* =====================================================================
@@ -2063,76 +2270,8 @@
       }
 
       /* =====================================================================
-         12-UNIT GRID BUILD (ONCE) & IN-PLACE TELEMETRY UPDATES
+         12-UNIT GRID BUILD (ONCE) WITH CUTOUT PART ICON BESIDE EACH UNIT
          ===================================================================== */
-      function buildGaugeSVG(type, val, max = 100, isHero = false) {
-        const safeMax = max > 0 ? max : 100;
-        const pct = Math.max(0, Math.min(100, Math.round((val / safeMax) * 100)));
-        const cls = isHero ? 'hero-gauge-wrap' : 'gauge-meter-wrap';
-
-        if (type === 'hero_ring' || type === 'hero_dual') {
-          const rOuter = 17;
-          const rInner = 11.5;
-          const cOut = 2 * Math.PI * rOuter;
-          const cIn = 2 * Math.PI * rInner;
-          const offOut = cOut - (pct / 100) * cOut;
-          const innerPct = Math.min(100, Math.max(15, Math.round(pct * 0.84 + 10)));
-          const offIn = cIn - (innerPct / 100) * cIn;
-          return `<svg class="${cls}" viewBox="0 0 64 42" aria-hidden="true">
-            <circle cx="32" cy="21" r="${rOuter}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3.6"/>
-            <circle cx="32" cy="21" r="${rOuter}" fill="none" stroke="#ef4444" stroke-width="3.6" stroke-dasharray="${cOut.toFixed(1)}" stroke-dashoffset="${offOut.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 32 21)"/>
-            <circle cx="32" cy="21" r="${rInner}" fill="none" stroke="rgba(56,189,248,0.16)" stroke-width="2.6"/>
-            <circle cx="32" cy="21" r="${rInner}" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="${cIn.toFixed(1)}" stroke-dashoffset="${offIn.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 32 21)"/>
-          </svg>`;
-        }
-
-        if (type === 'ring_open') {
-          const r = 11;
-          const c = 2 * Math.PI * r;
-          const offset = c - (pct / 100) * c;
-          return `<svg class="${cls}" viewBox="0 0 48 28" aria-hidden="true">
-            <circle cx="24" cy="14" r="${r}" fill="none" stroke="rgba(56,189,248,0.2)" stroke-width="3.2"/>
-            <circle cx="24" cy="14" r="${r}" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 24 14)"/>
-          </svg>`;
-        }
-
-        if (type === 'storage_split') {
-          const usedW = Math.max(4, Math.round((pct / 100) * 40));
-          const freeW = Math.max(4, 40 - usedW);
-          return `<svg class="${cls}" viewBox="0 0 48 28" aria-hidden="true">
-            <rect x="4" y="6" width="40" height="5.5" rx="2" fill="rgba(255,255,255,0.1)"/>
-            <rect x="4" y="6" width="${usedW}" height="5.5" rx="2" fill="#ef4444"/>
-            <rect x="4" y="16" width="40" height="5.5" rx="2" fill="rgba(255,255,255,0.1)"/>
-            <rect x="4" y="16" width="${freeW}" height="5.5" rx="2" fill="#38bdf8"/>
-          </svg>`;
-        }
-
-        if (type === 'bar') {
-          const w1 = Math.round((pct / 100) * 40);
-          return `<svg class="${cls}" viewBox="0 0 48 28" aria-hidden="true">
-            <rect x="4" y="11" width="40" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
-            <rect x="4" y="11" width="${w1}" height="6" rx="3" fill="#ef4444"/>
-          </svg>`;
-        }
-
-        if (type === 'ticks') {
-          const active = Math.ceil((pct / 100) * 6);
-          let bars = '';
-          for (let i = 0; i < 6; i++) {
-            const fill = i < active ? '#ef4444' : 'rgba(255,255,255,0.12)';
-            bars += `<rect x="${5 + i * 6.5}" y="${19 - i * 2}" width="4" height="${6 + i * 2}" rx="1" fill="${fill}"/>`;
-          }
-          return `<svg class="${cls}" viewBox="0 0 48 28" aria-hidden="true">${bars}</svg>`;
-        }
-
-        const angle = -90 + (pct / 100) * 180;
-        return `<svg class="${cls}" viewBox="0 0 48 28" aria-hidden="true">
-          <path d="M 8 23 A 16 16 0 0 1 40 23" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="3" stroke-linecap="round"/>
-          <path d="M 8 23 A 16 16 0 0 1 40 23" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="50.2" stroke-dashoffset="${(50.2 - (pct / 100) * 50.2).toFixed(1)}" stroke-linecap="round"/>
-          <line x1="24" y1="23" x2="24" y2="10" stroke="#fca5a5" stroke-width="1.8" stroke-linecap="round" transform="rotate(${angle} 24 23)"/>
-        </svg>`;
-      }
-
       function updateUnitSourceBadge(unitId, srcType) {
         const el = $(`src-${unitId}`);
         if (!el) return;
@@ -2151,57 +2290,37 @@
         if (state.gridBuilt) return;
         const host = $('twelve-grid-host');
         if (!host) return;
-        const dict = I18N[state.lang] || I18N.ar;
 
         const cardsHtml = HW_UNITS_12.map((u) => {
           const title = state.lang === 'ar' ? u.titleAr : u.titleEn;
-
-          const multiIndicatorHtml = u.isHeroSensor
-            ? `<div class="grid grid-cols-3 gap-1 text-center text-[9px] font-mono-tech bg-black/80 border border-white/10 rounded-md px-1 py-1 my-1">
-                <span id="sub-a-${u.id}" class="text-red-400 font-bold truncate">LOAD 0%</span>
-                <span id="sub-b-${u.id}" class="text-amber-300 font-bold truncate">TEMP 0°C</span>
-                <span id="sub-c-${u.id}" class="text-sky-300 font-bold truncate">0.00 GHz</span>
-              </div>`
+          const isPrimary = u.id === 'mobo';
+          const waveHtml = u.wave !== 'none'
+            ? `<div class="pulse-canvas-box"><canvas id="wave-${u.id}" class="w-full h-full block"></canvas></div>`
             : '';
 
-          const bottomVisualHtml = u.isDriverSec
-            ? `<div class="security-badge-box my-1">
-                <span id="sec-verified-${u.id}" class="text-[9px] font-mono-tech font-bold text-emerald-400">${dict.verifiedText}</span>
-                <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  <path d="M9 12l2 2 4-4" />
-                </svg>
-              </div>`
-            : `<div class="pulse-canvas-box my-1">
-                <canvas id="wave-${u.id}" class="w-full h-full block"></canvas>
-              </div>`;
+          return `<article class="hw-node-card ${isPrimary ? 'is-primary-card' : ''}" data-unit-id="${u.id}">
+            ${buildCutoutPartIcon(u.partKind)}
 
-          return `<article class="hw-node-card ${u.isHeroSensor ? 'hero-sensor-card' : ''}" data-unit-id="${u.id}">
-            <div class="flex items-start justify-between gap-1">
-              <div class="min-w-0">
-                <h3 id="unit-title-${u.id}" class="custom-font-target text-[11px] sm:text-xs font-extrabold text-white truncate">${title}</h3>
-                <div class="flex items-center gap-1.5 mt-0.5">
-                  <span id="val-${u.id}" class="text-xs sm:text-sm font-mono-tech font-bold text-red-400 leading-tight">0${u.unit}</span>
-                  <span id="src-${u.id}" class="text-[9px] font-bold px-1.5 py-0.5 rounded src-badge-est">—</span>
-                </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center justify-between gap-1">
+                <h3 id="unit-title-${u.id}" class="custom-font-target text-[11px] font-extrabold text-white truncate">${title}</h3>
+                <span id="src-${u.id}" class="text-[9px] font-bold px-1.5 py-0.5 rounded src-badge-est shrink-0">—</span>
               </div>
-              <div id="gauge-${u.id}">${buildGaugeSVG(u.gauge, 0, 100, u.isHeroSensor)}</div>
-            </div>
 
-            ${multiIndicatorHtml}
-            ${bottomVisualHtml}
-
-            <div class="space-y-0.5 text-[10px] leading-tight">
-              <div id="spec-${u.id}" class="custom-font-target text-slate-200 font-semibold truncate">—</div>
-              <div class="flex items-center justify-between text-slate-400 font-mono-tech gap-1">
-                <span id="drv-${u.id}" class="truncate">—</span>
-                <span id="mm-${u.id}" class="text-[9px] text-slate-400 shrink-0">MIN 0 / MAX 0</span>
+              <div class="flex items-baseline justify-between gap-1">
+                <span id="val-${u.id}" class="text-xs font-mono-tech font-extrabold text-red-400">0${u.unit}</span>
+                <span id="mm-${u.id}" class="text-[9px] font-mono-tech text-slate-400 truncate">MIN 0 / MAX 0</span>
               </div>
+
+              <div id="spec-${u.id}" class="custom-font-target text-[10px] text-slate-200 font-semibold truncate">—</div>
+              <div id="drv-${u.id}" class="text-[10px] text-slate-400 leading-snug line-clamp-2">—</div>
+
+              ${waveHtml}
             </div>
           </article>`;
         }).join('');
 
-        host.innerHTML = `<div class="telemetry-matrix-4x3">${cardsHtml}</div>`;
+        host.innerHTML = `<div class="telemetry-matrix-grid">${cardsHtml}</div>`;
         state.gridBuilt = true;
         applyAllThemeColors();
       }
@@ -2224,28 +2343,27 @@
           if (state.minima[u.id] === undefined || reading.value < state.minima[u.id]) state.minima[u.id] = reading.value;
 
           const valEl = $(`val-${u.id}`);
-          const gaugeEl = $(`gauge-${u.id}`);
           const specEl = $(`spec-${u.id}`);
           const drvEl = $(`drv-${u.id}`);
           const mmEl = $(`mm-${u.id}`);
 
           if (valEl) valEl.textContent = `${reading.value}${u.unit}`;
-          if (gaugeEl) gaugeEl.innerHTML = buildGaugeSVG(u.gauge, reading.value, reading.max, u.isHeroSensor);
           if (specEl) specEl.textContent = reading.spec;
           if (drvEl) drvEl.textContent = reading.driver;
           if (mmEl) mmEl.textContent = `MIN ${state.minima[u.id]} / MAX ${state.peaks[u.id]}`;
 
-          if (u.isHeroSensor) {
-            const aEl = $(`sub-a-${u.id}`);
-            const bEl = $(`sub-b-${u.id}`);
-            const cEl = $(`sub-c-${u.id}`);
-            if (aEl) aEl.textContent = reading.subA || '—';
-            if (bEl) bEl.textContent = reading.subB || '—';
-            if (cEl) cEl.textContent = reading.subC || '—';
-          }
-
           updateUnitSourceBadge(u.id, reading.source);
         }
+
+        // Compute balanced readiness score
+        const cpuLoad = state.metrics.cpu?.value ?? 20;
+        const ramLoad = state.metrics.ram?.value ?? 30;
+        const score = Math.max(68, Math.min(99, Math.round(98 - cpuLoad * 0.08 - ramLoad * 0.05)));
+        if ($('diag-score-badge')) {
+          $('diag-score-badge').textContent = `${score} / 100 • ${state.linkedDeviceData ? 'LINKED READY' : 'READY FOR DIAGNOSTIC'}`;
+        }
+
+        refreshTopSideGauges();
       }
 
       /* =====================================================================
@@ -2255,7 +2373,7 @@
 
       function syncWaveformCanvasSize(canvas) {
         const w = Math.max(80, canvas.clientWidth || 110);
-        const h = Math.max(28, canvas.clientHeight || 36);
+        const h = Math.max(22, canvas.clientHeight || 28);
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const targetW = Math.floor(w * dpr);
         const targetH = Math.floor(h * dpr);
@@ -2271,7 +2389,7 @@
         const accent = state.cfg.accentColor || '#ef4444';
 
         for (const u of HW_UNITS_12) {
-          if (u.isDriverSec) continue;
+          if (u.wave === 'none') continue;
           const canvas = $(`wave-${u.id}`);
           if (!canvas) continue;
           const { w, h, dpr } = syncWaveformCanvasSize(canvas);
@@ -2284,14 +2402,10 @@
           ctx.beginPath();
           ctx.moveTo(0, h * 0.5);
           ctx.lineTo(w, h * 0.5);
-          for (let gx = 16; gx < w; gx += 16) {
-            ctx.moveTo(gx, 0);
-            ctx.lineTo(gx, h);
-          }
           ctx.stroke();
 
           ctx.strokeStyle = accent;
-          ctx.lineWidth = 1.6;
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
 
           for (let x = 0; x <= w; x += 2) {
@@ -2527,6 +2641,8 @@
 
       document.addEventListener('DOMContentLoaded', () => {
         applyStoredLogo();
+        ensureGridBuiltOnce();
+        refreshTelemetryReadings();
         applyUiState();
         updateDigitalClock();
         state.clockIntervalId = setInterval(updateDigitalClock, 1000);
@@ -2725,7 +2841,6 @@
           $('logo-feedback-msg').textContent = 'تمت استعادة الشعار الافتراضي.';
         });
 
-        // Power Toggle & OS Selection (Downloads OS script immediately on click)
         $('btn-power-toggle').addEventListener('click', () => setPowerState(!state.powerOn));
         $('btn-back-to-power').addEventListener('click', () => setPowerState(false));
 
@@ -2735,7 +2850,6 @@
           });
         });
 
-        // Link downloaded script / report file to inspect hardware, drivers & versions
         $('inp-link-device-file').addEventListener('change', (e) => {
           handleLinkedDeviceFile(e.target.files && e.target.files[0]);
         });
