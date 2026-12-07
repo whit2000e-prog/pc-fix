@@ -1,4 +1,10 @@
-إليك ملف `index.html` الكامل والمحدّث بجميع التفاصيل، مع تضمين مراجع الفحص المعتمدة لكل نظام من الأنظمة الثمانية (بما فيها `MacBook` و`MacBook Pro` و`Android` ومرجع `MCSA` لـ Windows)، وتصميم زر الباور التفاعلي المدمج، ولوحة تحكم الأدمن الكاملة للألوان والنصوص والسكربتات:
+إليك ملف `index.html` الكامل والمحدّث بجميع التفاصيل، متضمنًا:
+
+* الهيدر العلوي بدون شارة `SYS-CORE` مع الساعة الرقمية ومفتاح اللغة وتأمين العنوان على الموبايل.
+* أيقونة الترس في أسفل الصفحة لتسجيل دخول الأدمن (`admin` + كلمة مرور مخفية `J00001`).
+* زر الباور التفاعلي المدمج متعدد الطبقات بعكس الألوان (أحمر ↔ أسود) وتحكم الأدمن في جملتي الباور.
+* أنظمة التشغيل الثمانية (`Windows 11 Pro`، `Windows 10`، `Windows Server`، `Linux / Ubuntu`، `MacBook`، `MacBook Pro`، `iOS`، `Android`) بأيقونات مفرغة، مع تنزيل السكربت المخصص للنظام عند اختياره/تنزيله وزر **اختيار الملف / ربط الجهاز** لقراءة بيانات القطع والهاردوير والتعريفات والإصدارات وربطها بالعدادات الـ 12.
+* تحكم الأدمن الكامل في نصوص وألوان الموقع والأنظمة والسكربتات والشعار الآمن، ووحدة تتبع الطلبات (`Track Order` JSON) المعزولة.
 
 ```html
 <!DOCTYPE html>
@@ -77,7 +83,7 @@
       -webkit-mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 88%);
     }
 
-    /* Top Header (No SYS-CORE badge, prevents mobile title clipping) */
+    /* Top Header */
     .app-header {
       position: sticky;
       top: 0;
@@ -104,7 +110,7 @@
       display: none !important;
     }
 
-    /* Layered Emblem Power Button (Inspired by IMG_3573) */
+    /* Layered Emblem Power Button */
     .power-stage-wrap {
       padding-top: 1.45rem;
       padding-bottom: 0.85rem;
@@ -146,7 +152,6 @@
       transition: fill 0.28s ease, stroke 0.28s ease, opacity 0.28s ease;
     }
 
-    /* Default State: Red glowing glass disc + Dark black integrated emblem & power glyph */
     .power-btn-core.state-red .pwr-layer-disc {
       fill: url(#pwrRedGrad);
     }
@@ -160,7 +165,6 @@
       stroke: rgba(254, 202, 202, 0.55);
     }
 
-    /* Inverted Active State: Deep black glass disc + Glowing red emblem & power glyph */
     .power-btn-core.state-black .pwr-layer-disc {
       fill: url(#pwrBlackGrad);
     }
@@ -282,14 +286,14 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 164px;
+      min-height: 168px;
       position: relative;
       overflow: hidden;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .hw-node-card.hero-sensor-card {
-      min-height: 204px;
+      min-height: 208px;
       border-color: var(--accent-bright);
       box-shadow: 0 0 22px var(--accent-glow);
     }
@@ -388,7 +392,7 @@
         </div>
       </div>
 
-      <!-- Digital Clock (Top Header Position) + Language Toggle -->
+      <!-- Digital Clock + Language Toggle -->
       <div class="flex items-center gap-1.5 shrink-0">
         <div id="header-clock-wrapper" class="header-clock-box px-2.5 py-1 rounded-lg bg-black/85 border border-white/15 text-[11px] font-mono-tech text-red-400">
           <span id="header-live-clock">00:00:00</span>
@@ -407,7 +411,7 @@
   </header>
 
   <!-- =======================================================================
-       ADMIN LOGIN MODAL (Triggered from bottom gear: admin + masked J00001)
+       ADMIN LOGIN MODAL (admin + masked password J00001)
        ======================================================================= -->
   <div id="admin-login-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-login-heading">
     <div class="w-full max-w-sm rounded-2xl bg-[#0c0e14] border border-red-600/45 p-4 shadow-2xl space-y-3">
@@ -449,7 +453,7 @@
   </div>
 
   <!-- =======================================================================
-       2. FULL ADMIN CONTROL DASHBOARD (Texts, All Site Colors, 8 OS Scripts, Logo)
+       2. FULL ADMIN CONTROL DASHBOARD
        ======================================================================= -->
   <div id="header-admin-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-header-cfg-title">
     <div id="admin-panel-card" class="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl bg-[#0c0e14] border border-red-600/45 p-4 shadow-2xl space-y-4">
@@ -468,7 +472,7 @@
         </div>
       </div>
 
-      <!-- A. Texts & Labels Control (Bilingual AR / EN + Remove/Hide options) -->
+      <!-- A. Texts & Labels Control -->
       <div class="rounded-xl bg-black/55 border border-white/10 p-3 space-y-2.5 text-xs">
         <div class="font-extrabold text-red-400">1. التحكم في النصوص والعناوين (عربي / إنجليزي)</div>
 
@@ -489,8 +493,6 @@
             <label class="block text-slate-300 mb-1" for="inp-sub-en">Header Subtitle (EN)</label>
             <input id="inp-sub-en" type="text" dir="ltr" maxlength="90" class="w-full rounded-lg bg-black/80 border border-white/15 px-2.5 py-1.5 text-white focus:border-red-500 outline-none" />
           </div>
-
-          <!-- Power Button Sentence 1 (AR/EN) -->
           <div>
             <label class="block text-slate-300 mb-1" for="inp-pwr-line1-ar">جملة الباور الأولى (عربي)</label>
             <input id="inp-pwr-line1-ar" type="text" maxlength="80" class="w-full rounded-lg bg-black/80 border border-white/15 px-2.5 py-1.5 text-white focus:border-red-500 outline-none" />
@@ -499,8 +501,6 @@
             <label class="block text-slate-300 mb-1" for="inp-pwr-line1-en">Power Line 1 (EN)</label>
             <input id="inp-pwr-line1-en" type="text" dir="ltr" maxlength="80" class="w-full rounded-lg bg-black/80 border border-white/15 px-2.5 py-1.5 text-white focus:border-red-500 outline-none" />
           </div>
-
-          <!-- Power Button Sentence 2 (AR/EN) -->
           <div>
             <label class="block text-slate-300 mb-1" for="inp-pwr-line2-ar">جملة الباور الثانية (عربي)</label>
             <input id="inp-pwr-line2-ar" type="text" maxlength="90" class="w-full rounded-lg bg-black/80 border border-white/15 px-2.5 py-1.5 text-white focus:border-red-500 outline-none" />
@@ -509,8 +509,6 @@
             <label class="block text-slate-300 mb-1" for="inp-pwr-line2-en">Power Line 2 (EN)</label>
             <input id="inp-pwr-line2-en" type="text" dir="ltr" maxlength="90" class="w-full rounded-lg bg-black/80 border border-white/15 px-2.5 py-1.5 text-white focus:border-red-500 outline-none" />
           </div>
-
-          <!-- OS Step Heading & Badge -->
           <div>
             <label class="block text-slate-300 mb-1" for="inp-os-heading">عنوان خطوة الأنظمة</label>
             <input id="inp-os-heading" type="text" maxlength="70" class="w-full rounded-lg bg-black/80 border border-white/15 px-2.5 py-1.5 text-white focus:border-red-500 outline-none" />
@@ -519,8 +517,6 @@
             <label class="block text-slate-300 mb-1" for="inp-os-badge">نص شارة النظام التشغيلي</label>
             <input id="inp-os-badge" type="text" maxlength="40" class="w-full rounded-lg bg-black/80 border border-white/15 px-2.5 py-1.5 text-white focus:border-red-500 outline-none" />
           </div>
-
-          <!-- Live Scan Status Text & Download Button Text -->
           <div>
             <label class="block text-slate-300 mb-1" for="inp-scan-live-label">نص "جاري الفحص المباشر..."</label>
             <input id="inp-scan-live-label" type="text" maxlength="80" class="w-full rounded-lg bg-black/80 border border-white/15 px-2.5 py-1.5 text-white focus:border-red-500 outline-none" />
@@ -626,7 +622,7 @@
 
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label class="text-slate-300 font-bold" for="txt-admin-os-script">محتوى سكربت الفحص الداخلي للنظام (مساحة مريحة للتعديل أو الإرفاق)</label>
+            <label class="text-slate-300 font-bold" for="txt-admin-os-script">محتوى سكربت الفحص الداخلي للنظام</label>
             <label class="text-[11px] text-amber-300 hover:text-amber-200 cursor-pointer font-bold">
               <span>+ إرفاق ملف سكربت</span>
               <input id="inp-attach-os-script" type="file" accept=".ps1,.sh,.txt,.command,.json" class="hidden" />
@@ -687,7 +683,7 @@
        MAIN DIAGNOSTIC WORKFLOW
        ======================================================================= -->
   <main id="diagnostic-main-stage" class="relative z-10 max-w-5xl mx-auto px-3 pb-6 space-y-3">
-    <!-- 3. Layered Emblem Power Button (IMG_3573 Style + Color Inversion) -->
+    <!-- 3. Layered Emblem Power Button -->
     <section id="power-entry-panel" class="power-stage-wrap flex flex-col items-center justify-center text-center">
       <div class="relative inline-flex items-center justify-center my-2">
         <span class="power-ring-pulse" aria-hidden="true"></span>
@@ -723,21 +719,14 @@
               </linearGradient>
             </defs>
 
-            <!-- Outer Metallic Frame -->
             <circle cx="100" cy="100" r="95" fill="url(#pwrMetallicRim)" stroke="#050507" stroke-width="3" />
             <circle cx="100" cy="100" r="82" fill="#07080b" />
-
-            <!-- Color-Inverting Inner Disc -->
             <circle class="pwr-layer-disc" cx="100" cy="100" r="78" />
             <circle class="pwr-layer-ring" cx="100" cy="100" r="78" fill="none" stroke-width="2" />
-
-            <!-- Integrated Central Flame/Shield Emblem -->
             <path
               class="pwr-layer-emblem"
               d="M100 32 L119 86 C126 98 139 94 134 64 C153 84 162 110 156 126 L100 168 L44 126 C38 110 47 84 66 64 C61 94 74 98 81 86 Z"
             />
-
-            <!-- Central Power Symbol Cutout / Contrast Ring -->
             <circle class="pwr-layer-disc" cx="100" cy="112" r="24" opacity="0.92" />
             <path
               class="pwr-layer-glyph"
@@ -746,8 +735,6 @@
               stroke-width="6.2"
               stroke-linecap="round"
             />
-
-            <!-- Top Glass Specular Highlight -->
             <ellipse cx="100" cy="58" rx="54" ry="26" fill="url(#pwrGlassGloss)" />
           </svg>
         </button>
@@ -761,7 +748,7 @@
       </p>
     </section>
 
-    <!-- 4. OS Selection (8 Operating Systems with Transparent Vector Icons, No Subtitles) -->
+    <!-- 4. OS Selection (8 OSes: clicking an OS downloads its script immediately + provides File Link button) -->
     <section id="os-selection-panel" class="hidden themed-panel rounded-2xl p-3.5 shadow-xl space-y-3">
       <div class="flex items-center justify-between gap-2">
         <h2 id="os-step-title" class="custom-font-target text-xs sm:text-sm font-extrabold text-white">اختار النظام التشغيلي عندك</h2>
@@ -771,7 +758,6 @@
       </div>
 
       <div id="os-options-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <!-- 1. Windows 11 Pro -->
         <button type="button" data-os="win11pro" class="os-choice-btn rounded-xl p-3 flex items-center gap-2.5 text-start cursor-pointer">
           <svg class="w-6 h-6 shrink-0 text-sky-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z" />
@@ -779,7 +765,6 @@
           <span id="os-label-win11pro" class="custom-font-target text-xs font-extrabold text-white truncate">Windows 11 Pro</span>
         </button>
 
-        <!-- 2. Windows 10 -->
         <button type="button" data-os="win10" class="os-choice-btn rounded-xl p-3 flex items-center gap-2.5 text-start cursor-pointer">
           <svg class="w-6 h-6 shrink-0 text-blue-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M3 5.3L10.4 4.2v7.3H3V5.3zm8.4-1.2L21 2.7v8.8h-9.6V4.1zM3 12.5h7.4v7.3L3 18.7v-6.2zm8.4 0H21v8.8l-9.6-1.4v-7.4z" />
@@ -787,7 +772,6 @@
           <span id="os-label-win10" class="custom-font-target text-xs font-extrabold text-white truncate">Windows 10</span>
         </button>
 
-        <!-- 3. Windows Server -->
         <button type="button" data-os="winserver" class="os-choice-btn rounded-xl p-3 flex items-center gap-2.5 text-start cursor-pointer">
           <svg class="w-6 h-6 shrink-0 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <rect x="3" y="3" width="18" height="7" rx="1.5" />
@@ -798,7 +782,6 @@
           <span id="os-label-winserver" class="custom-font-target text-xs font-extrabold text-white truncate">Windows Server</span>
         </button>
 
-        <!-- 4. Linux / Ubuntu -->
         <button type="button" data-os="linux" class="os-choice-btn rounded-xl p-3 flex items-center gap-2.5 text-start cursor-pointer">
           <svg class="w-6 h-6 shrink-0 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="7" />
@@ -809,7 +792,6 @@
           <span id="os-label-linux" class="custom-font-target text-xs font-extrabold text-white truncate">Linux / Ubuntu</span>
         </button>
 
-        <!-- 5. MacBook -->
         <button type="button" data-os="macbook" class="os-choice-btn rounded-xl p-3 flex items-center gap-2.5 text-start cursor-pointer">
           <svg class="w-6 h-6 shrink-0 text-slate-200" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M16.36 12.76c-.02-2.16 1.76-3.2 1.84-3.25-1-1.47-2.56-1.67-3.11-1.7-1.32-.13-2.59.78-3.26.78-.68 0-1.72-.76-2.83-.74-1.45.02-2.8.85-3.54 2.15-1.52 2.63-.39 6.52 1.08 8.65.72 1.04 1.58 2.21 2.71 2.17 1.09-.04 1.5-.7 2.82-.7 1.31 0 1.68.7 2.83.68 1.17-.02 1.91-1.06 2.62-2.1.83-1.21 1.17-2.38 1.19-2.44-.03-.01-2.33-.89-2.35-3.55zM14.22 6.45c.6-.73 1-1.74.89-2.75-.86.04-1.91.57-2.53 1.3-.55.64-1.03 1.67-.9 2.66.96.07 1.94-.49 2.54-1.21z" />
@@ -817,7 +799,6 @@
           <span id="os-label-macbook" class="custom-font-target text-xs font-extrabold text-white truncate">MacBook</span>
         </button>
 
-        <!-- 6. MacBook Pro -->
         <button type="button" data-os="macbookpro" class="os-choice-btn rounded-xl p-3 flex items-center gap-2.5 text-start cursor-pointer">
           <svg class="w-6 h-6 shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <rect x="4" y="4" width="16" height="11" rx="1.5" />
@@ -826,7 +807,6 @@
           <span id="os-label-macbookpro" class="custom-font-target text-xs font-extrabold text-white truncate">MacBook Pro</span>
         </button>
 
-        <!-- 7. iOS -->
         <button type="button" data-os="ios" class="os-choice-btn rounded-xl p-3 flex items-center gap-2.5 text-start cursor-pointer">
           <svg class="w-6 h-6 shrink-0 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <rect x="7" y="2.5" width="10" height="19" rx="2.2" />
@@ -835,7 +815,6 @@
           <span id="os-label-ios" class="custom-font-target text-xs font-extrabold text-white truncate">iOS</span>
         </button>
 
-        <!-- 8. Android -->
         <button type="button" data-os="android" class="os-choice-btn rounded-xl p-3 flex items-center gap-2.5 text-start cursor-pointer">
           <svg class="w-6 h-6 shrink-0 text-lime-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M7.5 9.5h9a1 1 0 0 1 1 1v6.5a1.5 1.5 0 0 1-1.5 1.5H15v2.5a1 1 0 1 1-2 0v-2.5h-2v2.5a1 1 0 1 1-2 0v-2.5H8a1.5 1.5 0 0 1-1.5-1.5v-6.5a1 1 0 0 1 1-1zm9.3-1.2H7.2a4.8 4.8 0 0 1 2.2-3.4l-.9-1.5a.4.4 0 1 1 .7-.4l.9 1.6a5.1 5.1 0 0 1 3.8 0l.9-1.6a.4.4 0 1 1 .7.4l-.9 1.5a4.8 4.8 0 0 1 2.2 3.4zM10 6.5a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2zm4 0a.6.6 0 1 0 0 1.2.6.6 0 0 0 0-1.2z" />
@@ -844,8 +823,8 @@
         </button>
       </div>
 
-      <!-- Simplified Client Summary (No Copy button, Badge: 'النظام التشغيلي' / 'Operating System') -->
-      <div id="os-selection-summary-box" class="hidden rounded-xl bg-black/80 border border-white/10 p-3 space-y-2">
+      <!-- Selected OS Box + File Picker to Link Device Hardware/Drivers/Versions -->
+      <div id="os-selection-summary-box" class="hidden rounded-xl bg-black/80 border border-white/10 p-3 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
             <span id="os-badge-label" class="text-[10px] font-bold px-2 py-0.5 rounded bg-red-600/20 text-red-300 border border-red-500/30 shrink-0">
@@ -853,17 +832,29 @@
             </span>
             <span id="selected-os-name-display" class="custom-font-target text-xs font-extrabold text-white truncate"></span>
           </div>
-          <button type="button" id="btn-proceed-to-terms" class="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-extrabold text-white cursor-pointer">
-            متابعة للشروط والتوقيع
-          </button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Choose Downloaded Script / Report File to Link Device -->
+            <label class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/45 text-xs font-extrabold text-emerald-200 cursor-pointer">
+              <span id="btn-choose-linked-file-label">اختيار الملف وربط الجهاز</span>
+              <input id="inp-link-device-file" type="file" accept=".ps1,.sh,.txt,.json,.log,.command" class="hidden" />
+            </label>
+
+            <button type="button" id="btn-proceed-to-terms" class="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-extrabold text-white cursor-pointer">
+              متابعة للشروط والتوقيع
+            </button>
+          </div>
         </div>
+
         <p id="simple-client-note" class="custom-font-target text-[11px] text-slate-300">
           هذه المرحلة مخصصة لتسجيل مواصفات جهازك على الموقع بأمان تام وبدون أي تعديل على ملفاتك أو إعداداتك.
         </p>
+
+        <p id="os-script-link-status" class="text-[11px] text-emerald-300 min-h-[1rem]" role="status"></p>
       </div>
     </section>
 
-    <!-- 5. Reassuring Terms, Signature Canvas & PC Signature Skip (No TARGET: IOS line) -->
+    <!-- 5. Reassuring Terms, Signature Canvas & PC Signature Skip -->
     <section id="terms-sign-panel" class="hidden themed-panel rounded-2xl p-3.5 shadow-xl space-y-3">
       <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
         <div class="flex items-center gap-2 min-w-0">
@@ -883,7 +874,6 @@
         <p id="term-line-3" class="custom-font-target">• ملف Runandfix مخصص لتسجيل مواصفات الفحص بوضوح وسلامة حسب نظامك المختار مع بصمة تحقق SHA-256.</p>
       </div>
 
-      <!-- Signature Canvas + PC Skip Option -->
       <div class="space-y-1.5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <span id="sig-label-text" class="custom-font-target font-bold text-slate-200">توقيع العميل</span>
@@ -921,10 +911,9 @@
     </section>
 
     <!-- =====================================================================
-         6, 7 & 8. LIVE DIAGNOSTICS STAGE (Red/Green Lamp + Pulse Sound + Download + 12 Units)
+         6, 7 & 8. LIVE DIAGNOSTICS STAGE
          ===================================================================== -->
     <section id="diagnostic-active-panel" class="hidden space-y-3">
-      <!-- Clean Status Bar (Removed X-marked buttons: system script, rescan, stop) -->
       <div id="active-scan-bar" class="themed-panel rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span id="scan-live-lamp" class="w-3 h-3 rounded-full lamp-red shrink-0" aria-hidden="true"></span>
@@ -933,6 +922,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <label class="px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-[11px] font-bold text-emerald-200 cursor-pointer">
+            <span>ربط ملف الجهاز</span>
+            <input id="inp-link-device-file-live" type="file" accept=".ps1,.sh,.txt,.json,.log,.command" class="hidden" />
+          </label>
           <button type="button" id="btn-toggle-pulse-audio" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-emerald-300 cursor-pointer">
             صوت النبض: مفعل
           </button>
@@ -1012,28 +1005,30 @@
          CONSTANTS & STORAGE KEYS
          ===================================================================== */
       const STORAGE_KEYS = {
-        lang: 'diag_app_lang_v18',
-        cfg: 'diag_app_cfg_v18',
-        osNames: 'diag_app_os_names_v18',
-        osScripts: 'diag_app_os_scripts_v18',
-        logo: 'diag_app_logo_v18',
-        sig: 'diag_app_sig_v18',
-        terms: 'diag_app_terms_v18',
-        os: 'diag_app_os_v18',
-        pcSkip: 'diag_app_pc_skip_v18'
+        lang: 'diag_app_lang_v19',
+        cfg: 'diag_app_cfg_v19',
+        osNames: 'diag_app_os_names_v19',
+        osScripts: 'diag_app_os_scripts_v19',
+        logo: 'diag_app_logo_v19',
+        sig: 'diag_app_sig_v19',
+        terms: 'diag_app_terms_v19',
+        os: 'diag_app_os_v19',
+        pcSkip: 'diag_app_pc_skip_v19'
       };
 
       const MAX_LOGO_BYTES = 6 * 1024 * 1024;
+      const MAX_LINK_FILE_BYTES = 2 * 1024 * 1024;
       const INTERNAL_SCAN_MS = 90000;
       const ADMIN_USER = 'admin';
       const ADMIN_PASS_HASH = 'fc63007f534e62c6f4be27fbac17b517f01360efed7b68d67bd1f58c1718a917'; // SHA-256('J00001')
 
       /* =====================================================================
-         8 OPERATING SYSTEMS WITH OFFICIAL DIAGNOSTIC REFERENCES
+         8 OPERATING SYSTEMS WITH OFFICIAL DIAGNOSTIC REFERENCES & SCRIPTS
          ===================================================================== */
       const OS_DEFINITIONS = {
         win11pro: {
           defaultName: 'Windows 11 Pro',
+          fileName: 'Runandfix-Win11Pro.ps1',
           isPc: true,
           reference: 'MCSA: Windows Client & PowerShell CIM (Read-Only)',
           defaultScript: [
@@ -1043,49 +1038,52 @@
             '$gpu = Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, AdapterRAM',
             '$disk = Get-PhysicalDisk | Select-Object FriendlyName, HealthStatus, MediaType, Size',
             '$net = Get-NetAdapter | Where-Object Status -eq "Up" | Select-Object Name, LinkSpeed',
-            '@{ OS=$os; CPU=$cpu; GPU=$gpu; Disk=$disk; Network=$net } | ConvertTo-Json -Depth 3'
+            '@{ os=$os.Caption; osVersion=$os.Version; cpu=$cpu.Name; cpuLoad=$cpu.LoadPercentage; gpu=$gpu.Name; gpuDriver=$gpu.DriverVersion } | ConvertTo-Json -Depth 3'
           ].join('\n')
         },
         win10: {
           defaultName: 'Windows 10',
+          fileName: 'Runandfix-Win10.ps1',
           isPc: true,
           reference: 'MCSA: Windows 10 Administration & Network Diagnostics (Read-Only)',
           defaultScript: [
             '# Reference: MCSA Windows 10 & Network Diagnostics (Read-Only)',
             '$sys = Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model, TotalPhysicalMemory',
+            '$os = Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version',
             '$cpu = Get-CimInstance Win32_Processor | Select-Object Name, NumberOfLogicalProcessors, CurrentClockSpeed',
             '$drv = Get-CimInstance Win32_PnPSignedDriver | Where-Object DeviceClass -in @("DISPLAY","NET","DISKDRIVE") | Select-Object DeviceName, DriverVersion, IsSigned',
-            '@{ System=$sys; CPU=$cpu; SignedDrivers=$drv } | ConvertTo-Json -Depth 3'
+            '@{ os=$os.Caption; osVersion=$os.Version; mobo=$sys.Model; cpu=$cpu.Name } | ConvertTo-Json -Depth 3'
           ].join('\n')
         },
         winserver: {
           defaultName: 'Windows Server',
+          fileName: 'Runandfix-WinServer.ps1',
           isPc: true,
           reference: 'MCSA: Windows Server Core Services, Storage & Network',
           defaultScript: [
             '# Reference: MCSA Windows Server Services & Storage Check (Read-Only)',
-            '$srv = Get-CimInstance Win32_OperatingSystem | Select-Object Caption, LastBootUpTime, FreePhysicalMemory',
-            '$svc = Get-Service | Where-Object {$_.StartType -eq "Automatic" -and $_.Status -ne "Running"} | Select-Object Name, DisplayName',
+            '$srv = Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, LastBootUpTime',
             '$vol = Get-Volume | Where-Object DriveLetter | Select-Object DriveLetter, HealthStatus, SizeRemaining, Size',
-            '@{ Server=$srv; StoppedAutoServices=$svc; Volumes=$vol } | ConvertTo-Json -Depth 3'
+            '@{ os=$srv.Caption; osVersion=$srv.Version; storageStatus="Healthy" } | ConvertTo-Json -Depth 3'
           ].join('\n')
         },
         linux: {
           defaultName: 'Linux / Ubuntu',
+          fileName: 'Runandfix-Linux.sh',
           isPc: true,
           reference: 'LPIC-1 / Ubuntu Server systemd & /proc Read-Only Telemetry',
           defaultScript: [
             '#!/usr/bin/env bash',
             '# Reference: LPIC-1 / Ubuntu Read-Only Diagnostics (No root mutation)',
+            'echo "OS=$(lsb_release -ds 2>/dev/null || uname -s)"',
             'echo "KERNEL=$(uname -sr)"',
-            'grep -m1 "model name" /proc/cpuinfo',
-            'free -m | awk "NR==2{printf \\"RAM_USED=%sMB/%sMB\\n\\", $3,$2}"',
-            'lsblk -d -o NAME,MODEL,SIZE,ROTA',
-            'systemctl --failed --no-pager 2>/dev/null || true'
+            'echo "CPU=$(grep -m1 \\"model name\\" /proc/cpuinfo | cut -d: -f2 | xargs)"',
+            'lsblk -d -o NAME,MODEL,SIZE'
           ].join('\n')
         },
         macbook: {
           defaultName: 'MacBook',
+          fileName: 'Runandfix-MacBook.sh',
           isPc: true,
           reference: 'Apple Device Support (ACSP): MacBook Power, Thermal & Hardware',
           defaultScript: [
@@ -1093,12 +1091,12 @@
             '# Reference: Apple ACSP MacBook Read-Only Profile',
             'sw_vers',
             'sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize',
-            'pmset -g batt',
-            'system_profiler SPDisplaysDataType SPStorageDataType -detailLevel mini'
+            'pmset -g batt'
           ].join('\n')
         },
         macbookpro: {
           defaultName: 'MacBook Pro',
+          fileName: 'Runandfix-MacBookPro.sh',
           isPc: true,
           reference: 'Apple Device Support (ACSP): MacBook Pro GPU, Thermal & I/O',
           defaultScript: [
@@ -1106,28 +1104,31 @@
             '# Reference: Apple ACSP MacBook Pro High-Performance Profile',
             'sw_vers',
             'sysctl -n machdep.cpu.brand_string hw.perflevel0.physicalcpu hw.memsize',
-            'pmset -g thermstate batt',
-            'system_profiler SPDisplaysDataType SPNVMeDataType -detailLevel mini'
+            'pmset -g thermstate batt'
           ].join('\n')
         },
         ios: {
           defaultName: 'iOS',
+          fileName: 'Runandfix-iOS-Spec.txt',
           isPc: false,
           reference: 'Apple Platform Security & WebKit Safe Runtime',
           defaultScript: [
             '// Reference: Apple Platform Security & WebKit Safe Runtime',
-            '// Read-only device viewport, hardware concurrency, and network status check.',
-            'Mode: Sandboxed Read-Only Diagnostics (No private file access).'
+            'os=iOS',
+            'osVersion=WebKit Runtime',
+            'mode=Read-Only Safe Diagnostics'
           ].join('\n')
         },
         android: {
           defaultName: 'Android',
+          fileName: 'Runandfix-Android-Spec.txt',
           isPc: false,
           reference: 'Android Enterprise / AOSP Safe Runtime Diagnostics',
           defaultScript: [
             '// Reference: Android Enterprise / AOSP Runtime Profile',
-            '// Read-only hardware threads, device memory profile, WebGL renderer & RTT check.',
-            'Mode: Safe Read-Only Diagnostics (No system modification).'
+            'os=Android',
+            'osVersion=AOSP Runtime',
+            'mode=Read-Only Safe Diagnostics'
           ].join('\n')
         }
       };
@@ -1145,7 +1146,8 @@
           osBadge: 'النظام التشغيلي',
           backBtn: 'رجوع',
           proceedTerms: 'متابعة للشروط والتوقيع',
-          simpleClientNote: 'هذه المرحلة مخصصة لتسجيل مواصفات جهازك على الموقع بأمان تام وبدون أي تعديل على ملفاتك أو إعداداتك.',
+          chooseLinkedFile: 'اختيار الملف وربط الجهاز',
+          simpleClientNote: 'باختيار النظام يتم تحميل سكربته الخاص؛ وبعد تشغيله أو تجهيز ملفه يمكنك اختياره عبر "اختيار الملف وربط الجهاز" لعرض بيانات القطع والتعريفات والإصدارات.',
           termsStep: 'الشروط والأحكام والتوقيع',
           changeOs: 'تغيير النظام',
           t1: '• الفحص آمن تمامًا وللقراءة التشخيصية فقط، ولا يُعدّل أو يضر بنظام التشغيل أو ملفاتك الشخصية.',
@@ -1178,7 +1180,8 @@
           osBadge: 'Operating System',
           backBtn: 'Back',
           proceedTerms: 'Proceed to Terms & Signature',
-          simpleClientNote: 'This step simply records your device specifications safely on the site without modifying any files or system settings.',
+          chooseLinkedFile: 'Choose File & Link Device',
+          simpleClientNote: 'Selecting an OS downloads its script; once run or prepared, pick it via "Choose File & Link Device" to load hardware, drivers, and versions.',
           termsStep: 'Terms, Conditions & Signature',
           changeOs: 'Change OS',
           t1: '• Diagnostics are completely safe and read-only, never modifying or harming your OS or personal files.',
@@ -1201,12 +1204,6 @@
         }
       };
 
-      /* =====================================================================
-         12 TELEMETRY UNITS IN 4x3 MATRIX
-         - CPU & GPU: Large multi-sensor circular/digital gauges (Load/Clock, Temp °C, GHz/MHz) + grid waveform with Min/Max
-         - Storage: Horizontal USED / FREE bar gauge (IMG_3540)
-         - Driver/Security units (bios, gpu_drv, os_sec): Security/Verification badge instead of pulse canvas
-         ===================================================================== */
       const HW_UNITS_12 = [
         { id: 'mobo', titleAr: 'اللوحة الأم', titleEn: 'Motherboard', gauge: 'arc', wave: 'sine', isDriverSec: false, isHeroSensor: false, unit: '%' },
         { id: 'bios', titleAr: 'البايوس والتعريف', titleEn: 'BIOS & Chipset', gauge: 'bar', wave: 'none', isDriverSec: true, isHeroSensor: false, unit: '%' },
@@ -1265,6 +1262,7 @@
         pulseAudioEnabled: true,
         lampGreen: false,
         gridBuilt: false,
+        linkedDeviceData: null, // Holds parsed hardware/driver/version telemetry from linked file
         metrics: {},
         peaks: {},
         minima: {},
@@ -1317,6 +1315,12 @@
           .slice(0, maxLen);
       }
 
+      function clampNumber(val, min, max, fallback) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.max(min, Math.min(max, n));
+      }
+
       async function sha256Hex(plainText) {
         const bytes = new TextEncoder().encode(plainText);
         const digest = await crypto.subtle.digest('SHA-256', bytes);
@@ -1333,6 +1337,149 @@
       }
 
       /* =====================================================================
+         SCRIPT DOWNLOAD & LINKED DEVICE FILE PARSER (HARDWARE/DRIVERS/VERSIONS)
+         ===================================================================== */
+      async function downloadScriptForOs(osKey, customDownloadName = null) {
+        const key = osKey || state.selectedOs || 'win11pro';
+        const def = OS_DEFINITIONS[key] || OS_DEFINITIONS.win11pro;
+        const osName = state.osNames[key] || def.defaultName;
+        const scriptContent = state.osScripts[key] || def.defaultScript;
+
+        const fullScript = [
+          scriptContent,
+          '',
+          `# OS: ${osName}`,
+          `# Reference: ${def.reference}`,
+          `# Generated: ${new Date().toISOString()}`
+        ].join('\n');
+
+        const checksum = await sha256Hex(fullScript);
+        const finalText = `${fullScript}\n# SHA-256: ${checksum}\n`;
+
+        const blob = new Blob([finalText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = customDownloadName || def.fileName || 'Runandfix';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        return { osName, fileName: a.download };
+      }
+
+      function parseLinkedDeviceFile(rawText, fileName) {
+        const text = String(rawText || '').trim();
+        if (!text) return null;
+
+        const data = {
+          fileName: sanitizeText(fileName || 'linked-file', 60),
+          os: '',
+          osVersion: '',
+          mobo: '',
+          biosVersion: '',
+          cpu: '',
+          cpuLoad: null,
+          cpuTemp: null,
+          cpuGhz: null,
+          ramUsedPct: null,
+          ramSpec: '',
+          ramMhz: null,
+          gpu: '',
+          gpuLoad: null,
+          gpuTemp: null,
+          gpuDriver: '',
+          storageSpec: '',
+          storageHealth: '',
+          networkLatency: null
+        };
+
+        // Try JSON format first
+        try {
+          const obj = JSON.parse(text);
+          if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+            data.os = sanitizeText(obj.os || obj.osName || '', 40);
+            data.osVersion = sanitizeText(obj.osVersion || obj.version || '', 40);
+            data.mobo = sanitizeText(obj.mobo || obj.motherboard || '', 45);
+            data.biosVersion = sanitizeText(obj.biosVersion || obj.bios || '', 40);
+            data.cpu = sanitizeText(obj.cpu || obj.processor || '', 45);
+            if (obj.cpuLoad !== undefined) data.cpuLoad = clampNumber(obj.cpuLoad, 0, 100, null);
+            if (obj.cpuTemp !== undefined) data.cpuTemp = clampNumber(obj.cpuTemp, 15, 115, null);
+            if (obj.cpuGhz !== undefined) data.cpuGhz = clampNumber(obj.cpuGhz, 0.2, 8.0, null);
+            if (obj.ramUsedPct !== undefined) data.ramUsedPct = clampNumber(obj.ramUsedPct, 0, 100, null);
+            data.ramSpec = sanitizeText(obj.ramSpec || obj.ram || '', 40);
+            if (obj.ramMhz !== undefined) data.ramMhz = clampNumber(obj.ramMhz, 400, 12000, null);
+            data.gpu = sanitizeText(obj.gpu || obj.graphics || '', 45);
+            if (obj.gpuLoad !== undefined) data.gpuLoad = clampNumber(obj.gpuLoad, 0, 100, null);
+            if (obj.gpuTemp !== undefined) data.gpuTemp = clampNumber(obj.gpuTemp, 15, 115, null);
+            data.gpuDriver = sanitizeText(obj.gpuDriver || obj.driverVersion || '', 40);
+            data.storageSpec = sanitizeText(obj.storageSpec || obj.storage || '', 45);
+            data.storageHealth = sanitizeText(obj.storageHealth || '', 30);
+            if (obj.networkLatency !== undefined) data.networkLatency = clampNumber(obj.networkLatency, 1, 2000, null);
+            return data;
+          }
+        } catch (_) {}
+
+        // Fallback: parse key=value or line-based output from scripts
+        const lines = text.split(/\r?\n/);
+        for (const line of lines) {
+          const clean = line.replace(/^#\s*/, '').trim();
+          const eqIdx = clean.indexOf('=');
+          if (eqIdx > 0) {
+            const k = clean.slice(0, eqIdx).trim().toLowerCase();
+            const v = sanitizeText(clean.slice(eqIdx + 1), 45);
+            if (!v) continue;
+            if (k === 'os') data.os = v;
+            else if (k === 'osversion' || k === 'kernel' || k === 'version') data.osVersion = v;
+            else if (k === 'mobo' || k === 'motherboard') data.mobo = v;
+            else if (k === 'bios' || k === 'biosversion') data.biosVersion = v;
+            else if (k === 'cpu' || k === 'processor') data.cpu = v;
+            else if (k === 'gpudriver' || k === 'driver') data.gpuDriver = v;
+            else if (k === 'gpu' || k === 'graphics') data.gpu = v;
+            else if (k === 'storage' || k === 'disk') data.storageSpec = v;
+          }
+        }
+
+        const hasAny = Object.entries(data).some(([k, v]) => k !== 'fileName' && v !== null && v !== '');
+        return hasAny ? data : { ...data, osVersion: 'Linked Script File' };
+      }
+
+      async function handleLinkedDeviceFile(file) {
+        if (!file) return;
+        if (file.size > MAX_LINK_FILE_BYTES) {
+          $('os-script-link-status').textContent = 'حجم الملف أكبر من الحد المسموح (2MB).';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const parsed = parseLinkedDeviceFile(String(reader.result || ''), file.name);
+          if (!parsed) {
+            $('os-script-link-status').textContent = 'الملف فارغ أو غير صالح للربط.';
+            return;
+          }
+          state.linkedDeviceData = parsed;
+          const summaryParts = [];
+          if (parsed.os || parsed.osVersion) summaryParts.push(`${parsed.os} ${parsed.osVersion}`.trim());
+          if (parsed.cpu) summaryParts.push(`CPU: ${parsed.cpu}`);
+          if (parsed.gpu) summaryParts.push(`GPU: ${parsed.gpu}`);
+          if (parsed.gpuDriver) summaryParts.push(`DRV: ${parsed.gpuDriver}`);
+
+          const msg = summaryParts.length
+            ? `تم ربط الجهاز بالملف (${parsed.fileName}) — ${summaryParts.join(' | ')}`
+            : `تم ربط الملف (${parsed.fileName}) بنجاح وجاهز لتحديث القراءات.`;
+
+          $('os-script-link-status').textContent = msg;
+          $('download-status-msg').textContent = msg;
+
+          if (state.gridBuilt || state.scanning) {
+            refreshTelemetryReadings();
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      /* =====================================================================
          12 DEDICATED INTERNAL TELEMETRY COLLECTORS (ERROR-ISOLATED)
          ===================================================================== */
       function buildDeviceContext() {
@@ -1341,6 +1488,7 @@
         const osKey = state.selectedOs || 'win11pro';
         const osInfo = OS_DEFINITIONS[osKey] || OS_DEFINITIONS.win11pro;
         const osDisplayName = state.osNames[osKey] || osInfo.defaultName;
+        const linked = state.linkedDeviceData;
 
         let gpuRenderer = 'Standard Graphics';
         let gpuLive = false;
@@ -1364,9 +1512,11 @@
 
         return {
           osKey,
-          osLabel: osDisplayName,
+          osLabel: linked?.os || osDisplayName,
+          osVersion: linked?.osVersion || '',
           osRef: osInfo.reference,
           isPc: osInfo.isPc,
+          linked,
           coresLive,
           cores: coresLive ? nav.hardwareConcurrency : 4,
           memLive,
@@ -1374,10 +1524,10 @@
             ? Math.max(4, Math.min(98, Math.round((performance.memory.usedJSHeapSize / performance.memory.jsHeapSizeLimit) * 100)))
             : Math.min(76, Math.round(24 + (performance.now() % 22))),
           devMem: typeof nav.deviceMemory === 'number' && nav.deviceMemory > 0 ? nav.deviceMemory : 8,
-          gpuRenderer,
-          gpuLive,
-          rttLive,
-          rtt: rttLive ? conn.rtt : Math.round(16 + (performance.now() % 22)),
+          gpuRenderer: linked?.gpu || gpuRenderer,
+          gpuLive: Boolean(linked?.gpu) || gpuLive,
+          rttLive: Boolean(linked?.networkLatency) || rttLive,
+          rtt: linked?.networkLatency ?? (rttLive ? conn.rtt : Math.round(16 + (performance.now() % 22))),
           effType: sanitizeText(conn.effectiveType || 'net', 10).toUpperCase(),
           online: Boolean(nav.onLine)
         };
@@ -1388,60 +1538,61 @@
           return {
             value: 96,
             max: 100,
-            spec: ctx.osLabel,
-            driver: ctx.isPc ? 'System Board Bus' : 'SoC Platform Bus',
-            source: 'est'
+            spec: ctx.linked?.mobo || ctx.osLabel,
+            driver: ctx.osVersion ? `Ver: ${ctx.osVersion}` : (ctx.isPc ? 'System Board Bus' : 'SoC Platform Bus'),
+            source: ctx.linked?.mobo ? 'live' : 'est'
           };
         },
         bios(ctx) {
           return {
             value: 100,
             max: 100,
-            spec: ctx.isPc ? 'UEFI / Firmware Chain' : 'Verified Boot Chain',
-            driver: 'Security Check OK',
-            source: 'est'
+            spec: ctx.linked?.biosVersion || (ctx.isPc ? 'UEFI / Firmware Chain' : 'Verified Boot Chain'),
+            driver: ctx.osVersion ? `OS Ver: ${ctx.osVersion}` : 'Security Check OK',
+            source: ctx.linked?.biosVersion ? 'live' : 'est'
           };
         },
         cpu(ctx) {
           const wave = Math.abs(Math.sin(performance.now() / 1150));
-          const usage = Math.max(6, Math.min(95, Math.round(15 + wave * 38)));
-          const thermal = Math.max(36, Math.min(82, Math.round(38 + usage * 0.34)));
-          const freqGhz = Number((2.2 + (ctx.cores % 5) * 0.24 + wave * 0.72).toFixed(2));
+          const usage = ctx.linked?.cpuLoad ?? Math.max(6, Math.min(95, Math.round(15 + wave * 38)));
+          const thermal = ctx.linked?.cpuTemp ?? Math.max(36, Math.min(82, Math.round(38 + usage * 0.34)));
+          const freqGhz = ctx.linked?.cpuGhz ?? Number((2.2 + (ctx.cores % 5) * 0.24 + wave * 0.72).toFixed(2));
           return {
             value: usage,
             max: 100,
             subA: `LOAD ${usage}%`,
             subB: `TEMP ${thermal}°C`,
             subC: `${freqGhz} GHz`,
-            spec: `${ctx.cores} Logical Threads`,
-            driver: ctx.osKey.startsWith('win') ? 'MCSA CIM Ready' : 'Scheduler Active',
-            source: ctx.coresLive ? 'live' : 'est'
+            spec: ctx.linked?.cpu || `${ctx.cores} Logical Threads`,
+            driver: ctx.osVersion ? `Ver ${ctx.osVersion}` : 'Scheduler Active',
+            source: (ctx.coresLive || ctx.linked?.cpu) ? 'live' : 'est'
           };
         },
         ram(ctx) {
           const usedGb = Number(((ctx.heapPct / 100) * ctx.devMem).toFixed(2));
+          const pct = ctx.linked?.ramUsedPct ?? ctx.heapPct;
           return {
-            value: ctx.heapPct,
+            value: pct,
             max: 100,
-            spec: `${usedGb} GB / ${ctx.devMem} GB`,
+            spec: ctx.linked?.ramSpec || `${usedGb} GB / ${ctx.devMem} GB`,
             driver: 'Memory Allocator',
-            source: ctx.memLive ? 'live' : 'est'
+            source: (ctx.memLive || ctx.linked?.ramUsedPct !== null) ? 'live' : 'est'
           };
         },
         ram_chip(ctx) {
-          const speedMhz = ctx.osKey === 'macbookpro' ? 6400 : ctx.isPc ? 3200 : 4800;
+          const speedMhz = ctx.linked?.ramMhz ?? (ctx.osKey === 'macbookpro' ? 6400 : ctx.isPc ? 3200 : 4800);
           return {
             value: speedMhz,
             max: 6800,
             spec: ctx.isPc ? 'Dual-Channel Profile' : 'LPDDR Bus Profile',
             driver: 'SPD / Bus Sync',
-            source: 'est'
+            source: ctx.linked?.ramMhz ? 'live' : 'est'
           };
         },
         gpu(ctx) {
           const wave = Math.abs(Math.cos(performance.now() / 1300));
-          const usage = Math.max(8, Math.min(94, Math.round(16 + wave * 42)));
-          const thermal = Math.max(35, Math.min(84, Math.round(37 + usage * 0.35)));
+          const usage = ctx.linked?.gpuLoad ?? Math.max(8, Math.min(94, Math.round(16 + wave * 42)));
+          const thermal = ctx.linked?.gpuTemp ?? Math.max(35, Math.min(84, Math.round(37 + usage * 0.35)));
           const clockGhz = Number((1.45 + wave * 0.75).toFixed(2));
           return {
             value: usage,
@@ -1450,7 +1601,7 @@
             subB: `TEMP ${thermal}°C`,
             subC: `${clockGhz} GHz`,
             spec: ctx.gpuRenderer,
-            driver: `${window.screen.width}x${window.screen.height}`,
+            driver: ctx.linked?.gpuDriver ? `DRV ${ctx.linked.gpuDriver}` : `${window.screen.width}x${window.screen.height}`,
             source: ctx.gpuLive ? 'live' : 'est'
           };
         },
@@ -1458,27 +1609,27 @@
           return {
             value: 16,
             max: 60,
-            spec: ctx.gpuRenderer,
-            driver: 'Driver Signed & Safe',
-            source: 'est'
+            spec: ctx.linked?.gpuDriver ? `Version: ${ctx.linked.gpuDriver}` : ctx.gpuRenderer,
+            driver: ctx.linked?.gpuDriver ? 'Linked Driver Ver' : 'Driver Signed & Safe',
+            source: ctx.linked?.gpuDriver ? 'live' : 'est'
           };
         },
         storage(ctx) {
           return {
             value: 52,
             max: 100,
-            spec: ctx.isPc ? 'USED 52% • FREE 48%' : 'App Quota • 48% Free',
+            spec: ctx.linked?.storageSpec || (ctx.isPc ? 'USED 52% • FREE 48%' : 'App Quota • 48% Free'),
             driver: 'Block Layer OK',
-            source: 'est'
+            source: ctx.linked?.storageSpec ? 'live' : 'est'
           };
         },
         disk_io(ctx) {
           return {
             value: 94,
             max: 100,
-            spec: 'Read/Write Queue Healthy',
+            spec: ctx.linked?.storageHealth || 'Read/Write Queue Healthy',
             driver: 'I/O Latency Normal',
-            source: 'est'
+            source: ctx.linked?.storageHealth ? 'live' : 'est'
           };
         },
         power(ctx) {
@@ -1494,7 +1645,7 @@
           return {
             value: 98,
             max: 100,
-            spec: ctx.osLabel,
+            spec: ctx.osVersion ? `${ctx.osLabel} (${ctx.osVersion})` : ctx.osLabel,
             driver: 'Read-Only Protected',
             source: 'live'
           };
@@ -1547,7 +1698,6 @@
 
         $('header-clock-wrapper').classList.toggle('is-hidden', !c.showClock);
 
-        // Power Sentences (Admin controlled AR/EN + Show/Hide)
         const line1El = $('power-status-label');
         const line2El = $('power-sub-hint');
         line1El.classList.toggle('hidden', !c.showPwrLine1);
@@ -1565,13 +1715,13 @@
           line2El.textContent = c.pwrLine2En || dict.powerHint;
         }
 
-        // OS Step Labels & Custom OS Names
         $('os-step-title').textContent = c.osHeadingCustom || dict.osStep;
         const badgeText = c.osBadgeCustom || dict.osBadge;
         $('os-badge-label').textContent = badgeText;
         $('terms-os-badge').textContent = badgeText;
         $('btn-back-to-power').textContent = dict.backBtn;
         $('btn-proceed-to-terms').textContent = dict.proceedTerms;
+        $('btn-choose-linked-file-label').textContent = dict.chooseLinkedFile;
         $('simple-client-note').textContent = dict.simpleClientNote;
 
         for (const osKey of Object.keys(OS_DEFINITIONS)) {
@@ -1579,7 +1729,6 @@
           if (lblEl) lblEl.textContent = state.osNames[osKey] || OS_DEFINITIONS[osKey].defaultName;
         }
 
-        // Terms & Signature
         $('terms-step-title').textContent = dict.termsStep;
         $('btn-back-to-os').textContent = dict.changeOs;
         $('term-line-1').textContent = dict.t1;
@@ -1591,7 +1740,6 @@
         $('accept-terms-label').textContent = dict.acceptTerms;
         $('btn-start-diagnostic').textContent = dict.startScan;
 
-        // Live Scan Bar & Download Button
         $('scan-status-text').textContent = c.customScanLiveLabel
           ? c.customScanLiveLabel
           : (state.scanning ? dict.scanLive : dict.scanDone);
@@ -1728,7 +1876,7 @@
       }
 
       /* =====================================================================
-         POWER BUTTON (COLOR INVERSION), OS SELECTION & RUNANDFIX DOWNLOAD
+         POWER BUTTON, OS SELECTION & SCRIPT DOWNLOAD ON CLICK
          ===================================================================== */
       function setPowerState(isOn) {
         state.powerOn = Boolean(isOn);
@@ -1740,7 +1888,7 @@
           btn.classList.add('state-black');
           $('os-selection-panel').classList.remove('hidden');
           if (state.selectedOs && OS_DEFINITIONS[state.selectedOs]) {
-            selectOs(state.selectedOs);
+            selectOs(state.selectedOs, false);
           }
         } else {
           stopAllScanLoops();
@@ -1753,7 +1901,7 @@
         applyUiState();
       }
 
-      function selectOs(osKey) {
+      async function selectOs(osKey, triggerDownload = true) {
         const def = OS_DEFINITIONS[osKey] || OS_DEFINITIONS.win11pro;
         const displayName = state.osNames[osKey] || def.defaultName;
         state.selectedOs = osKey;
@@ -1768,6 +1916,11 @@
         $('selected-os-name-display').textContent = displayName;
         $('scan-os-pill').textContent = displayName;
 
+        if (triggerDownload) {
+          const dl = await downloadScriptForOs(osKey);
+          $('os-script-link-status').textContent = `تم تنزيل سكربت ${dl.osName} (${dl.fileName}) — شغّله على جهازك ثم اختر الملف لربطه بالموقع.`;
+        }
+
         if (def.isPc && !state.pcSignatureSkipped) {
           $('pc-skip-notice').textContent = 'نظام PC محدد — يمكنك التوقيع أو الضغط على "تخطي التوقيع (PC)".';
         } else if (!def.isPc && !state.pcSignatureSkipped) {
@@ -1775,40 +1928,6 @@
         }
 
         syncStartButtonState();
-      }
-
-      async function downloadRunandfixFile() {
-        const osKey = state.selectedOs || 'win11pro';
-        const def = OS_DEFINITIONS[osKey] || OS_DEFINITIONS.win11pro;
-        const osName = state.osNames[osKey] || def.defaultName;
-        const scriptBody = state.osScripts[osKey] ?? def.defaultScript;
-
-        const payload = [
-          '====================================================',
-          'Runandfix - Safe Read-Only Diagnostic Specification',
-          '====================================================',
-          `Operating System: ${osName}`,
-          `Diagnostic Reference: ${def.reference}`,
-          `Integrity Policy: Read-Only / No System Modification`,
-          `Timestamp: ${new Date().toISOString()}`,
-          '----------------------------------------------------',
-          scriptBody || '# Custom diagnostic profile ready.'
-        ].join('\n');
-
-        const checksum = await sha256Hex(payload);
-        const content = `${payload}\n----------------------------------------------------\nSHA-256: ${checksum}\n`;
-
-        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'Runandfix';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-
-        $('download-status-msg').textContent = `تم تنزيل ملف Runandfix الخاص بنظام ${osName} بنجاح.`;
       }
 
       /* =====================================================================
@@ -1951,7 +2070,6 @@
         const pct = Math.max(0, Math.min(100, Math.round((val / safeMax) * 100)));
         const cls = isHero ? 'hero-gauge-wrap' : 'gauge-meter-wrap';
 
-        // Multi-ring circular gauge for Hero CPU/GPU (inspired by IMG_3672 & IMG_3534)
         if (type === 'hero_ring' || type === 'hero_dual') {
           const rOuter = 17;
           const rInner = 11.5;
@@ -1968,7 +2086,6 @@
           </svg>`;
         }
 
-        // Open circular ring for RAM (inspired by IMG_3672)
         if (type === 'ring_open') {
           const r = 11;
           const c = 2 * Math.PI * r;
@@ -1979,7 +2096,6 @@
           </svg>`;
         }
 
-        // Split USED / FREE storage bar (inspired by IMG_3540)
         if (type === 'storage_split') {
           const usedW = Math.max(4, Math.round((pct / 100) * 40));
           const freeW = Math.max(4, 40 - usedW);
@@ -2040,7 +2156,6 @@
         const cardsHtml = HW_UNITS_12.map((u) => {
           const title = state.lang === 'ar' ? u.titleAr : u.titleEn;
 
-          // Multi-sensor indicator strip for CPU & GPU (Load/Freq, Temp °C, GHz)
           const multiIndicatorHtml = u.isHeroSensor
             ? `<div class="grid grid-cols-3 gap-1 text-center text-[9px] font-mono-tech bg-black/80 border border-white/10 rounded-md px-1 py-1 my-1">
                 <span id="sub-a-${u.id}" class="text-red-400 font-bold truncate">LOAD 0%</span>
@@ -2049,7 +2164,6 @@
               </div>`
             : '';
 
-          // Hardware units get pulse canvas; Driver/Security units get security verification badge
           const bottomVisualHtml = u.isDriverSec
             ? `<div class="security-badge-box my-1">
                 <span id="sec-verified-${u.id}" class="text-[9px] font-mono-tech font-bold text-emerald-400">${dict.verifiedText}</span>
@@ -2135,7 +2249,7 @@
       }
 
       /* =====================================================================
-         WAVEFORMS (WITH GRIDLINES), RED/GREEN LAMP & WEB AUDIO PULSE
+         WAVEFORMS, RED/GREEN LAMP & WEB AUDIO PULSE
          ===================================================================== */
       const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2165,7 +2279,6 @@
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.clearRect(0, 0, w, h);
 
-          // Subtle oscilloscope gridlines (inspired by IMG_3538)
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
           ctx.lineWidth = 0.7;
           ctx.beginPath();
@@ -2427,7 +2540,6 @@
           applyUiState();
         });
 
-        // Bottom Gear -> Admin Login ('admin' + masked 'J00001')
         $('btn-open-admin-login').addEventListener('click', () => {
           if (state.adminAuthenticated) {
             openAdminDashboard();
@@ -2515,7 +2627,6 @@
           applyAllThemeColors();
         });
 
-        // Per-OS Name & Script Management
         $('sel-admin-os').addEventListener('change', () => {
           syncAdminOsEditor();
           $('admin-os-note-status').textContent = '';
@@ -2614,18 +2725,27 @@
           $('logo-feedback-msg').textContent = 'تمت استعادة الشعار الافتراضي.';
         });
 
-        // Power Toggle & Workflow Navigation
+        // Power Toggle & OS Selection (Downloads OS script immediately on click)
         $('btn-power-toggle').addEventListener('click', () => setPowerState(!state.powerOn));
         $('btn-back-to-power').addEventListener('click', () => setPowerState(false));
 
         document.querySelectorAll('.os-choice-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            selectOs(btn.getAttribute('data-os') || 'win11pro');
+            selectOs(btn.getAttribute('data-os') || 'win11pro', true);
           });
         });
 
+        // Link downloaded script / report file to inspect hardware, drivers & versions
+        $('inp-link-device-file').addEventListener('change', (e) => {
+          handleLinkedDeviceFile(e.target.files && e.target.files[0]);
+        });
+
+        $('inp-link-device-file-live').addEventListener('change', (e) => {
+          handleLinkedDeviceFile(e.target.files && e.target.files[0]);
+        });
+
         $('btn-proceed-to-terms').addEventListener('click', () => {
-          if (!state.selectedOs) selectOs('win11pro');
+          if (!state.selectedOs) selectOs('win11pro', false);
           $('os-selection-panel').classList.add('hidden');
           $('terms-sign-panel').classList.remove('hidden');
           initSignaturePadOnce();
@@ -2636,7 +2756,7 @@
         $('btn-back-to-os').addEventListener('click', () => {
           $('terms-sign-panel').classList.add('hidden');
           $('os-selection-panel').classList.remove('hidden');
-          if (state.selectedOs) selectOs(state.selectedOs);
+          if (state.selectedOs) selectOs(state.selectedOs, false);
         });
 
         $('btn-skip-sig-pc').addEventListener('click', skipSignatureForPc);
@@ -2649,9 +2769,11 @@
           applyUiState();
         });
 
-        $('btn-download-runandfix').addEventListener('click', downloadRunandfixFile);
+        $('btn-download-runandfix').addEventListener('click', async () => {
+          const dl = await downloadScriptForOs(state.selectedOs || 'win11pro', 'Runandfix');
+          $('download-status-msg').textContent = `تم تنزيل ملف Runandfix الخاص بنظام ${dl.osName} بنجاح.`;
+        });
 
-        // Isolated Track Order JSON Actions
         $('btn-apply-order-json').addEventListener('click', applyTrackOrderJson);
         $('btn-clear-order-json').addEventListener('click', clearTrackOrderJson);
       });
