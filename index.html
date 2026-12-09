@@ -13,14 +13,13 @@
       --text-main: #f8fafc;
       --text-muted: #9aa7bd;
       --accent-red: #e11d2e;
-      --accent-red-glow: rgba(225, 29, 46, 0.5);
+      --accent-red-glow: rgba(225, 29, 46, 0.52);
       --accent-green: #16a34a;
-      --accent-gold: #eab308;
       --border-subtle: rgba(255, 255, 255, 0.11);
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 9px;
-      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.42);
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.44);
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", "Cairo", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -34,8 +33,8 @@
     html, body {
       min-height: 100%;
       background:
-        radial-gradient(circle at 50% -10%, rgba(225, 29, 46, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 50% -10%, rgba(225, 29, 46, 0.18) 0%, transparent 46%),
+        radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 42%),
         var(--bg-page);
       color: var(--text-main);
       font-family: var(--font-sans);
@@ -97,7 +96,7 @@
       justify-content: space-between;
       gap: 14px;
       padding: 14px 20px;
-      background: linear-gradient(90deg, rgba(225, 29, 46, 0.14) 0%, var(--bg-surface) 45%, rgba(255, 255, 255, 0.03) 100%);
+      background: linear-gradient(90deg, rgba(225, 29, 46, 0.16) 0%, var(--bg-surface) 48%, rgba(255, 255, 255, 0.03) 100%);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
@@ -218,12 +217,12 @@
     }
 
     .side-circle-card {
-      width: 224px;
-      height: 224px;
+      width: 226px;
+      height: 226px;
       border-radius: 50%;
       background: radial-gradient(circle at 50% 25%, #1d273d 0%, #0d121d 78%);
       border: 2px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(225, 29, 46, 0.12);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), inset 0 0 24px rgba(225, 29, 46, 0.14);
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -285,7 +284,7 @@
       position: absolute;
       inset: 14px;
       border-radius: 50%;
-      border: 2px solid rgba(225, 29, 46, 0.75);
+      border: 2px solid rgba(225, 29, 46, 0.78);
       pointer-events: none;
       opacity: 0;
       transform: scale(0.85);
@@ -305,7 +304,7 @@
 
     @keyframes freqWave {
       0% {
-        opacity: 0.9;
+        opacity: 0.92;
         transform: scale(0.86);
         border-color: #ff4d5e;
       }
@@ -486,7 +485,7 @@
       box-shadow: 0 0 12px rgba(22, 163, 74, 0.8);
     }
 
-    /* Rounded Rectangular Cards Grid with 3D Flip */
+    /* Rounded Rectangular Part Cards Grid with 3D Flip */
     .modules-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -531,7 +530,7 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
-      min-height: 235px;
+      min-height: 245px;
     }
 
     .flip-scene:not(.is-flipped) .flip-back {
@@ -555,7 +554,7 @@
 
     .part-photo-box {
       width: 100%;
-      height: 150px;
+      height: 156px;
       border-radius: 14px;
       background: #090d16;
       border: 1px solid var(--border-subtle);
@@ -640,12 +639,12 @@
       align-self: flex-start;
       padding: 7px 12px;
       font-size: 0.8rem;
-      background: rgba(225, 29, 46, 0.2);
-      border-color: rgba(244, 63, 94, 0.5);
+      background: rgba(225, 29, 46, 0.22);
+      border-color: rgba(244, 63, 94, 0.55);
       color: #ffe4e6;
     }
 
-    /* Order & JSON Bridge Section */
+    /* Order Summary & JSON Bridge Section */
     .json-box {
       display: flex;
       flex-direction: column;
@@ -726,14 +725,14 @@
 
     .modal-card {
       width: 100%;
-      max-width: 840px;
+      max-width: 860px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--bg-surface);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: var(--radius-lg);
       padding: 20px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -867,7 +866,7 @@
         </div>
       </div>
 
-      <!-- In-Place OS Selection + Runandfix Download + Upload Bridge (No Terms/Signature step) -->
+      <!-- In-Place OS Selection + Runandfix Download + Upload Bridge -->
       <div class="hidden" id="osAndBridgeBox" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-subtle);">
         <div class="section-head">
           <div>
@@ -888,7 +887,7 @@
       </div>
     </section>
 
-    <!-- 3. Rounded Rectangular Part Cards Grid (with 3D Flip & Pulse Limited to CPU, GPU, RAM, Storage) -->
+    <!-- 3. Rounded Rectangular Part Cards Grid (with 3D Flip & Pulse Limited to CPU, RAM, GPU, SSD) -->
     <section class="panel hidden" id="liveDiagSection">
       <div class="live-status-bar">
         <div class="status-left">
@@ -1070,7 +1069,7 @@
         <div id="adminCardPhotosEl" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
 
-      <!-- OS & Scripts Manager + Future Extension Hook -->
+      <!-- OS & Scripts Manager -->
       <div class="admin-sub-box">
         <label style="font-size:0.92rem;color:#fff;font-weight:800;">إدارة الأنظمة والسكربتات (Runandfix)</label>
         <div id="adminOsListEl" style="display:flex;flex-direction:column;gap:10px;"></div>
@@ -1109,7 +1108,6 @@
       const ADMIN_PASS = "J00001";
       const SOFTWARE_VERSION = "v2.4.0-live";
 
-      // Reference visuals from prompt context
       const DEFAULT_CARD_VISUALS = {
         motherboard: "GEM_PHOTO_EE2C1B7C-779C-4881-B0FB-7F6EB0E7EBAE_L0_001_7D91B03E-2456-46B6-95F1-7C6ECFC35968_IMG_3697.png",
         bios: "GEM_PHOTO_87C7FA2C-BB7C-4EFE-9244-743A2095F6F0_L0_001_B7A09FA1-304C-448E-AFC8-6DEBEE9FA2C0_IMG_3707.png",
@@ -1189,7 +1187,7 @@
         }
       ];
 
-      // ASCII art of an Arab man walking with a camel in desert, golden-on-green style (no extra labels/text)
+      // Golden-on-green ASCII art of an Arab man walking with a camel in desert (no extra labels/text)
       const RUNANDFIX_DESERT_ART_GREEN_GOLD = [
         "\x1b[32m========================================================================\x1b[0m",
         "\x1b[33m              . . .     _.-._                                         \x1b[0m",
@@ -1217,8 +1215,8 @@
         accentColor: "#e11d2e",
         dlBgColor: "#15803d",
         dlTextColor: "#ffffff",
-        customLogo: null, // null | { type: 'svg' | 'dataurl', value: string } | 'removed'
-        cardImages: {}, // cardId -> { type: 'dataurl' | 'removed', value?: string }
+        customLogo: null,
+        cardImages: {},
         anydeskId: "",
         clientConsent: false,
         futureExtensions: {},
@@ -1375,7 +1373,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           return true;
-        } catch (err) {
+        } catch {
           const msg = state.lang === "ar"
             ? "تعذر حفظ البيانات في التخزين المحلي (احتمال امتلاء المساحة أو كبر حجم الملفات)."
             : "Failed to save to localStorage (storage quota exceeded or file too large).";
@@ -1532,7 +1530,6 @@
           const flipCard = document.createElement("div");
           flipCard.className = "flip-card";
 
-          // Front face
           const front = document.createElement("div");
           front.className = "flip-face flip-front";
 
@@ -1592,7 +1589,6 @@
             front.appendChild(gpsBtn);
           }
 
-          // Back face (shows photo + flip back)
           const back = document.createElement("div");
           back.className = "flip-face flip-back";
 
@@ -1653,7 +1649,6 @@
         const imp = state.importedOrder;
         const osObj = state.osList.find((o) => o.id === state.selectedOsId) || state.osList[0];
 
-        // Update Left & Right Hero Circles
         const cpuLoadText = `${liveTelemetry.cpuLoadPct}%`;
         const cpuTempText = imp?.cpuTempC ? `${imp.cpuTempC}°C` : (isAr ? "غير متاح بالمتصفح" : "N/A in browser");
         const cpuFreqText = imp?.cpuGhz ? `${imp.cpuGhz} GHz` : (liveTelemetry.cpuCores ? `${liveTelemetry.cpuCores} Cores` : "--");
@@ -1849,7 +1844,6 @@
         if (pulseRafId) { cancelAnimationFrame(pulseRafId); pulseRafId = null; }
       }
 
-      // One-step live GPS sharing via Google Maps with direct user consent
       function sendOneStepLiveGps() {
         const isAr = state.lang === "ar";
         if (!navigator.geolocation) {
@@ -1879,7 +1873,6 @@
         );
       }
 
-      // Download Runandfix test file (starts with green/gold desert man + camel art, no extra labels)
       function downloadRunandfixFile() {
         const osItem = state.osList.find((o) => o.id === state.selectedOsId) || state.osList[0];
         const ext = osItem.platformType === "windows" ? ".ps1" : osItem.platformType === "mobile" ? ".js" : ".sh";
@@ -1895,7 +1888,6 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
 
-      // Parse imported JSON or text output safely
       function applyImportedPayload(rawText, sourceOrderCode = "") {
         const isAr = state.lang === "ar";
         let parsed = null;
@@ -1903,7 +1895,6 @@
         try {
           parsed = JSON.parse(rawText);
         } catch {
-          // If plain text output was uploaded, wrap it safely without throwing
           const trimmed = (rawText || "").trim();
           if (!trimmed) {
             showBanner(dom.jsonFeedbackEl, isAr ? "الملف أو النص فارغ." : "Empty payload.", "err");
@@ -1963,7 +1954,6 @@
         showBanner(dom.bridgeFeedbackEl, summary, "ok");
       }
 
-      // Render OS cards
       function renderOsCards() {
         const t = state.texts[state.lang];
         const frag = document.createDocumentFragment();
@@ -1997,7 +1987,6 @@
         dom.osGridEl.replaceChildren(frag);
       }
 
-      // Safe SVG sanitizer for logo upload
       function sanitizeSvg(svgText) {
         const parser = new DOMParser();
         const doc = parser.parseFromString(svgText, "image/svg+xml");
@@ -2086,7 +2075,6 @@
         updateClock();
       }
 
-      // Admin panel population
       function populateAdminForm() {
         document.getElementById("admSiteTitleAr").value = state.texts.ar.siteTitle;
         document.getElementById("admSiteTitleEn").value = state.texts.en.siteTitle;
@@ -2221,7 +2209,6 @@
         dom.adminOsListEl.replaceChildren(frag);
       }
 
-      // Event bindings
       dom.langToggleBtn.addEventListener("click", () => {
         unlockAudioIfNeeded();
         state.lang = state.lang === "ar" ? "en" : "ar";
@@ -2298,7 +2285,6 @@
         dom.bridgeFeedbackEl.classList.add("hidden");
       });
 
-      // Admin login & panel
       dom.openAdminLoginBtn.addEventListener("click", () => {
         if (adminUnlocked) {
           populateAdminForm();
@@ -2416,7 +2402,6 @@
         if (clockTimerId) clearInterval(clockTimerId);
       });
 
-      // Init
       buildPartCardsOnce();
       applyThemeAndLanguage();
       if (state.liveStarted) {
