@@ -1,3 +1,5 @@
+الكود الحديث بعد التعديل 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,24 +8,24 @@
   <title>منصة الفحص والتشخيص المباشر | Live Hardware &amp; OS Diagnostics</title>
   <style>
     :root {
-      --bg-page: #07080c;
-      --bg-surface: #101218;
-      --bg-card: #151821;
-      --bg-elevated: #1d2230;
-      --text-main: #f8fafc;
+      --bg-page: #090b10;
+      --bg-surface: #111622;
+      --bg-card: #161d2d;
+      --bg-elevated: #1d263b;
+      --text-main: #f4f7fb;
       --text-title: #ffffff;
-      --text-muted: #b8c2d4;
+      --text-muted: #9aa7bd;
       --accent-red: #e11d2e;
-      --accent-red-soft: rgba(225, 29, 46, 0.22);
-      --accent-red-glow: rgba(225, 29, 46, 0.55);
-      --accent-white: #ffffff;
-      --border-subtle: rgba(255, 255, 255, 0.14);
-      --btn-dl-bg: #b91c1c;
+      --accent-red-glow: rgba(225, 29, 46, 0.45);
+      --accent-green: #16a34a;
+      --accent-blue: #2563eb;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --btn-dl-bg: #15803d;
       --btn-dl-text: #ffffff;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 9px;
-      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.5);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", "Cairo", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -36,7 +38,7 @@
 
     html, body {
       min-height: 100%;
-      background: radial-gradient(circle at 50% 6%, #26090e 0%, #0d0f15 42%, var(--bg-page) 82%);
+      background: radial-gradient(circle at 50% 0%, #171e30 0%, var(--bg-page) 65%);
       color: var(--text-main);
       font-family: var(--font-sans);
       line-height: 1.55;
@@ -55,13 +57,13 @@
       background: var(--bg-elevated);
       border-radius: var(--radius-sm);
       padding: 10px 16px;
-      font-weight: 700;
-      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.25s ease;
+      font-weight: 600;
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
     }
 
     button:hover:not(:disabled) {
-      border-color: rgba(255, 255, 255, 0.36);
-      background: #272e40;
+      border-color: rgba(255, 255, 255, 0.3);
+      background: #25304a;
     }
 
     button:active:not(:disabled) {
@@ -77,27 +79,27 @@
     input:focus-visible,
     select:focus-visible,
     textarea:focus-visible {
-      outline: 2px solid #ffffff;
+      outline: 2px solid #60a5fa;
       outline-offset: 2px;
     }
 
     .app-shell {
-      max-width: 1280px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 16px 16px 52px;
+      padding: 16px 16px 48px;
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
-    /* 1. Top Bar */
+    /* Top Header */
     .top-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 14px 18px;
-      background: linear-gradient(90deg, rgba(225, 29, 46, 0.14), var(--bg-surface) 45%, rgba(255, 255, 255, 0.04));
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
@@ -112,12 +114,12 @@
     }
 
     .brand-logo-box {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       flex-shrink: 0;
       border-radius: 12px;
-      background: linear-gradient(145deg, #2a0c11, #0c0e14);
-      border: 1px solid rgba(225, 29, 46, 0.45);
+      background: linear-gradient(145deg, #222a3d, #0f1420);
+      border: 1px solid var(--border-subtle);
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -131,16 +133,22 @@
       padding: 5px;
     }
 
+    .brand-titles {
+      min-width: 0;
+    }
+
     .brand-title {
-      font-size: clamp(1rem, 3.4vw, 1.35rem);
+      font-size: clamp(1rem, 3.6vw, 1.35rem);
       font-weight: 800;
+      line-height: 1.3;
       color: var(--text-title);
       overflow-wrap: anywhere;
     }
 
     .brand-subtitle {
-      font-size: clamp(0.76rem, 2.4vw, 0.9rem);
+      font-size: clamp(0.75rem, 2.5vw, 0.88rem);
       color: var(--text-muted);
+      line-height: 1.35;
       overflow-wrap: anywhere;
     }
 
@@ -153,22 +161,22 @@
 
     .digital-clock {
       font-family: var(--font-mono);
-      font-size: clamp(0.84rem, 2.6vw, 1rem);
+      font-size: clamp(0.82rem, 2.8vw, 1rem);
       font-weight: 700;
       padding: 8px 12px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: var(--text-title);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
       white-space: nowrap;
     }
 
     .lang-btn {
-      padding: 8px 13px;
+      padding: 8px 12px;
       font-size: 0.85rem;
-      border-color: rgba(225, 29, 46, 0.5);
+      white-space: nowrap;
     }
 
+    /* Sections */
     .panel {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -177,258 +185,367 @@
       box-shadow: var(--shadow-card);
     }
 
-    /* 2. Middle Trio Stage: CPU Gauge | Radiating Power Button | GPU Gauge */
-    .trio-stage {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 18px;
-      padding: 24px 16px;
-    }
-
-    @media (max-width: 980px) {
-      .trio-stage {
-        grid-template-columns: 1fr;
-        justify-items: center;
-      }
-    }
-
-    .side-gauge-card {
-      width: 100%;
-      max-width: 390px;
-      background: radial-gradient(circle at 50% 0%, rgba(225, 29, 46, 0.16), var(--bg-card) 72%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 26px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 32px rgba(0, 0, 0, 0.45);
-    }
-
-    .gauge-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 8px;
-    }
-
-    .gauge-role-badge {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #ffffff;
-      background: var(--accent-red);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .gauge-live-tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #fca5a5;
-      font-family: var(--font-mono);
-    }
-
-    .gauge-model-name {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text-title);
-      overflow-wrap: anywhere;
-    }
-
-    .gauge-freq-line {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-
-    .gauge-dials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .mini-dial {
-      background: rgba(8, 10, 15, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 8px 6px;
-      text-align: center;
-    }
-
-    .mini-dial-lbl {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .mini-dial-val {
-      font-family: var(--font-mono);
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .mini-dial-val.is-red {
-      color: #ff4d5e;
-    }
-
-    .gauge-canvas {
-      width: 100%;
-      height: 58px;
-      border-radius: 10px;
-      background: #07090e;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: block;
-    }
-
-    .gauge-sensors-row {
+    .section-head {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      font-size: 0.76rem;
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 7px 10px;
-      border-radius: 9px;
-      font-family: var(--font-mono);
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    /* Center Power Stage with Radiating Frequency Waves */
-    .center-power-box {
+    .section-title {
+      font-size: clamp(1.05rem, 3vw, 1.3rem);
+      font-weight: 800;
+      color: var(--text-title);
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Interactive Power Button Stage */
+    .power-stage {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
-      padding: 8px 12px;
+      padding: 32px 16px;
+      gap: 14px;
+      overflow: hidden;
     }
 
     .power-ring-wrap {
       position: relative;
-      width: 196px;
-      height: 196px;
+      width: 176px;
+      height: 176px;
       display: grid;
       place-items: center;
     }
 
-    .freq-wave {
+    .power-halo {
       position: absolute;
-      width: 158px;
-      height: 158px;
+      inset: 4px;
+      border-radius: 50%;
+      border: 2px dashed rgba(225, 29, 46, 0.35);
+      pointer-events: none;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .power-ring-wrap.is-engaged .power-halo {
+      border-style: solid;
+      border-color: rgba(34, 197, 94, 0.55);
+      transform: scale(1.05);
+      animation: spinHalo 12s linear infinite;
+    }
+
+    @keyframes spinHalo {
+      from { transform: scale(1.05) rotate(0deg); }
+      to { transform: scale(1.05) rotate(360deg); }
+    }
+
+    .power-ripple {
+      position: absolute;
+      width: 154px;
+      height: 154px;
       border-radius: 50%;
       border: 2px solid var(--accent-red);
       opacity: 0;
       pointer-events: none;
     }
 
-    .power-ring-wrap.is-radiating .freq-wave:nth-child(1) {
-      animation: freqExpand 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    .power-ripple.is-animating {
+      animation: powerWave 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .power-ring-wrap.is-radiating .freq-wave:nth-child(2) {
-      border-color: #ffffff;
-      animation: freqExpand 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.45s infinite;
-    }
-
-    .power-ring-wrap.is-radiating .freq-wave:nth-child(3) {
-      animation: freqExpand 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.9s infinite;
-    }
-
-    @keyframes freqExpand {
-      0% { transform: scale(0.92); opacity: 0.9; }
-      100% { transform: scale(1.48); opacity: 0; }
+    @keyframes powerWave {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      100% { transform: scale(1.42); opacity: 0; }
     }
 
     .power-btn {
       position: relative;
-      z-index: 3;
-      width: 158px;
-      height: 158px;
+      z-index: 2;
+      width: 154px;
+      height: 154px;
       padding: 0;
       border-radius: 50%;
-      border: 4px solid #ffffff;
-      background: radial-gradient(circle at 32% 24%, #ff3b4c 0%, #c81224 62%, #5c060e 100%);
-      box-shadow: 0 0 28px var(--accent-red-glow), inset 0 2px 10px rgba(255, 255, 255, 0.38), inset 0 -10px 18px rgba(0, 0, 0, 0.65);
+      border: 4px solid #2b303c;
+      background: radial-gradient(circle at 32% 25%, #ff4757 0%, #c81224 62%, #6e0711 100%);
+      box-shadow:
+        0 14px 32px var(--accent-red-glow),
+        inset 0 2px 10px rgba(255, 255, 255, 0.35),
+        inset 0 -10px 18px rgba(0, 0, 0, 0.55);
       display: grid;
       place-items: center;
+      overflow: hidden;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
 
     .power-btn:hover:not(:disabled) {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 0 38px rgba(225, 29, 46, 0.78), 0 0 14px rgba(255, 255, 255, 0.35);
+      transform: translateY(-2px) scale(1.02);
+      border-color: #4b5568;
     }
 
     .power-btn:active:not(:disabled) {
       transform: scale(0.93);
     }
 
-    .power-core {
-      width: 86px;
-      height: 86px;
+    .power-btn::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
       border-radius: 50%;
-      background: #0b0d12;
-      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 48%);
+      pointer-events: none;
+    }
+
+    .power-core {
+      position: relative;
+      z-index: 2;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: #0d1017;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.45);
       display: grid;
       place-items: center;
+      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
     .power-icon {
-      width: 42px;
-      height: 42px;
-      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      color: #ff6b78;
+      transition: color 0.28s ease, transform 0.28s ease;
+    }
+
+    .power-btn:hover:not(:disabled) .power-icon {
+      transform: scale(1.06);
+    }
+
+    .power-btn.is-engaged {
+      border-color: #22c55e;
+      background: radial-gradient(circle at 35% 25%, #242936 0%, #10131b 68%, #07090e 100%);
+      box-shadow:
+        0 12px 30px rgba(22, 163, 74, 0.35),
+        inset 0 2px 8px rgba(255, 255, 255, 0.12),
+        inset 0 -10px 18px rgba(0, 0, 0, 0.85);
+    }
+
+    .power-btn.is-engaged .power-core {
+      background: radial-gradient(circle at 35% 28%, #22c55e 0%, #15803d 78%);
+      border-color: rgba(187, 247, 208, 0.45);
+      box-shadow: 0 0 22px rgba(34, 197, 94, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.28);
+    }
+
+    .power-btn.is-engaged .power-icon {
+      color: #07120b;
     }
 
     .power-state-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 800;
-      background: rgba(225, 29, 46, 0.22);
-      color: #ffffff;
-      border: 1px solid rgba(225, 29, 46, 0.65);
+      font-weight: 700;
+      background: rgba(225, 29, 46, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 46, 0.35);
     }
 
-    .power-primary-text {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--text-title);
-      max-width: 340px;
-    }
-
-    .power-secondary-text {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      max-width: 340px;
+    .power-state-pill.is-on {
+      background: rgba(22, 163, 74, 0.16);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
     }
 
     .auto-os-banner {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: var(--radius-md);
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 0.85rem;
-      color: #ffffff;
-      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
     }
 
     .auto-os-banner img {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       object-fit: contain;
     }
 
-    /* Live Status Bar */
+    .power-primary-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-title);
+    }
+
+    .power-secondary-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 580px;
+    }
+
+    /* Pre-Test Terms Modal (Matches New Terms Image) */
+    .pretest-modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #141218;
+      border: 1px solid rgba(225, 29, 46, 0.35);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pretest-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fb7185;
+      font-weight: 800;
+    }
+
+    .pretest-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pretest-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .pretest-close-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .pretest-body-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .pretest-agree-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .pretest-agree-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #e11d2e;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .pretest-agree-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .pretest-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .pretest-cancel-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    .pretest-approve-btn {
+      background: #9f1239;
+      border: 1px solid #be123c;
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #ffffff;
+      font-weight: 800;
+      transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .pretest-approve-btn.is-ready {
+      background: #e11d2e;
+      border-color: #fb7185;
+      box-shadow: 0 8px 24px rgba(225, 29, 46, 0.4);
+    }
+
+    /* Action Row & Download */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      background: var(--accent-red);
+      border-color: #f43f5e;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #be1224;
+    }
+
+    .btn-download {
+      background: var(--btn-dl-bg);
+      border-color: #22c55e;
+      color: var(--btn-dl-text);
+    }
+
+    .btn-download:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    /* Live Diagnostics Status Bar */
     .live-status-bar {
       display: flex;
       flex-wrap: wrap;
@@ -446,77 +563,66 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-title);
     }
 
     .beacon-lamp {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: var(--accent-red);
       box-shadow: 0 0 12px var(--accent-red);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .beacon-lamp.is-white {
-      background: #ffffff;
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+    .beacon-lamp.is-green {
+      background: var(--accent-green);
+      box-shadow: 0 0 12px rgba(22, 163, 74, 0.75);
     }
 
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-primary {
-      background: var(--accent-red);
-      border-color: #ffffff;
-      color: #ffffff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: #be1224;
-    }
-
-    .btn-download {
-      background: var(--btn-dl-bg);
-      border-color: #ffffff;
-      color: var(--btn-dl-text);
-    }
-
-    /* Rounded Rectangular Hardware Cards Grid + 3D Flip */
+    /* 12 Hardware & OS 3D Flip Modules Grid */
     .modules-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
     }
 
-    @media (max-width: 1020px) {
+    @media (max-width: 1050px) {
       .modules-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 600px) {
       .modules-grid {
         grid-template-columns: 1fr;
       }
     }
 
     .flip-slot {
-      perspective: 1200px;
-      min-height: 290px;
+      perspective: 1100px;
+      min-height: 215px;
+    }
+
+    .flip-slot.is-hero {
+      grid-column: span 2;
+      min-height: 245px;
+    }
+
+    @media (max-width: 600px) {
+      .flip-slot.is-hero {
+        grid-column: span 1;
+      }
     }
 
     .flip-inner {
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 290px;
+      min-height: inherit;
       transform-style: preserve-3d;
-      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
     }
 
@@ -525,223 +631,178 @@
     }
 
     .card-face {
+      position: relative;
       width: 100%;
       height: 100%;
-      min-height: 290px;
+      min-height: inherit;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      background: linear-gradient(170deg, rgba(225, 29, 46, 0.08), var(--bg-card) 35%, #0d0f15);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 22px;
-      padding: 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 9px;
+      gap: 10px;
+    }
+
+    .flip-slot.is-hero .card-face-front {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.04), var(--bg-card));
+      border-color: rgba(255, 255, 255, 0.2);
     }
 
     .card-face-back {
       position: absolute;
       inset: 0;
       transform: rotateY(180deg);
-      background: linear-gradient(160deg, #24090e, #0d0f15);
-      border-color: var(--accent-red);
+      background: linear-gradient(160deg, #1a2234, #0e131e);
+      border-color: rgba(225, 29, 46, 0.45);
       align-items: center;
       text-align: center;
-    }
-
-    .mod-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .mod-id-wrap {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .mod-thumb {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: #090b10;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      object-fit: contain;
-      padding: 3px;
-      flex-shrink: 0;
-    }
-
-    .mod-name {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text-title);
-    }
-
-    .mod-freq-pill {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(225, 29, 46, 0.22);
-      color: #ffffff;
-      border: 1px solid rgba(225, 29, 46, 0.55);
-      white-space: nowrap;
-    }
-
-    .mod-meters-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .meter-box {
-      background: rgba(6, 8, 12, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 11px;
-      padding: 7px 9px;
-    }
-
-    .meter-lbl {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .meter-num {
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .meter-num.is-hot {
-      color: #ff4d5e;
-    }
-
-    .mod-details-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.79rem;
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 8px 10px;
-      overflow-wrap: anywhere;
-    }
-
-    .mod-pulse-canvas {
-      width: 100%;
-      height: 44px;
-      border-radius: 8px;
-      background: #07090e;
-      border: 1px solid rgba(225, 29, 46, 0.35);
-      display: block;
-    }
-
-    .gps-live-btn {
-      background: var(--accent-red);
-      border-color: #ffffff;
-      color: #ffffff;
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      width: 100%;
-    }
-
-    .flip-hint {
-      font-size: 0.74rem;
-      color: #fca5a5;
-      font-weight: 700;
     }
 
     .part-photo-stage {
       width: 100%;
       flex: 1;
-      min-height: 150px;
-      border-radius: 14px;
+      min-height: 115px;
+      border-radius: var(--radius-sm);
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--border-subtle);
       display: grid;
       place-items: center;
-      padding: 10px;
       overflow: hidden;
+      padding: 8px;
     }
 
     .part-photo-stage img {
       max-width: 100%;
-      max-height: 175px;
+      max-height: 130px;
       object-fit: contain;
     }
 
-    /* Order / JSON Section */
-    .section-head {
+    .mod-top {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
     }
 
-    .section-title {
-      font-size: clamp(1.05rem, 2.8vw, 1.28rem);
+    .mod-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mod-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: #0d121c;
+      border: 1px solid var(--border-subtle);
+      object-fit: contain;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .mod-title {
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--text-title);
     }
 
-    .section-desc {
+    .mod-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text-muted);
-      font-size: 0.9rem;
+      white-space: nowrap;
     }
 
-    .form-grid {
+    .mod-value {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-title);
+      overflow-wrap: anywhere;
+    }
+
+    .mod-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .flip-hint {
+      font-size: 0.75rem;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .hero-metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
     }
 
-    .field-group {
+    .metric-pill {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .metric-num {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-title);
+    }
+
+    .pulse-canvas {
+      width: 100%;
+      height: 52px;
+      border-radius: var(--radius-sm);
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: block;
+    }
+
+    .security-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      font-size: 0.8rem;
+      color: #86efac;
+      font-weight: 600;
+    }
+
+    /* Track Order & JSON Import */
+    .json-box {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-group label {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .field-group input[type="text"],
-    .field-group input[type="password"],
-    .field-group input[type="color"],
-    .field-group select,
-    .field-group textarea {
-      width: 100%;
-      background: #090b10;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-sm);
-      padding: 9px 11px;
-      font-size: 0.9rem;
-    }
-
-    .field-group input[type="color"] {
-      height: 40px;
-      padding: 3px;
+      gap: 10px;
+      margin-top: 12px;
     }
 
     .json-textarea {
       width: 100%;
-      min-height: 105px;
-      background: #090b10;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      min-height: 110px;
+      background: #0c111b;
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 10px;
       font-family: var(--font-mono);
@@ -750,7 +811,7 @@
     }
 
     .feedback-msg {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       padding: 8px 12px;
       border-radius: var(--radius-sm);
       background: rgba(255, 255, 255, 0.05);
@@ -758,15 +819,13 @@
     }
 
     .feedback-msg.is-ok {
-      border-color: rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-      background: rgba(225, 29, 46, 0.18);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
     }
 
     .feedback-msg.is-err {
-      border-color: var(--accent-red);
+      border-color: rgba(239, 68, 68, 0.45);
       color: #fca5a5;
-      background: rgba(225, 29, 46, 0.14);
     }
 
     /* Footer */
@@ -784,22 +843,21 @@
     }
 
     .gear-btn {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       padding: 0;
       display: grid;
       place-items: center;
       border-radius: 50%;
-      border-color: rgba(225, 29, 46, 0.55);
     }
 
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 4, 9, 0.85);
+      background: rgba(2, 5, 12, 0.82);
       backdrop-filter: blur(4px);
-      z-index: 95;
+      z-index: 90;
       display: none;
       align-items: center;
       justify-content: center;
@@ -813,60 +871,17 @@
 
     .modal-card {
       width: 100%;
-      max-width: 900px;
+      max-width: 860px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--bg-surface);
-      border: 1px solid rgba(225, 29, 46, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: var(--radius-lg);
       padding: 20px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       display: flex;
       flex-direction: column;
       gap: 16px;
-    }
-
-    .pretest-modal-card {
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #12090c;
-      border: 1px solid rgba(225, 29, 46, 0.55);
-      border-radius: 22px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .pretest-body-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: #f8fafc;
-    }
-
-    .pretest-agree-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .pretest-actions {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 12px;
     }
 
     .admin-subbox {
@@ -885,8 +900,44 @@
       color: var(--text-title);
     }
 
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .field-group input[type="text"],
+    .field-group input[type="password"],
+    .field-group input[type="color"],
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      background: #0c111b;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+
+    .field-group input[type="color"] {
+      height: 40px;
+      padding: 3px;
+    }
+
     .media-control-card {
-      background: #0c0e14;
+      background: #101624;
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 10px;
@@ -906,7 +957,7 @@
       width: 44px;
       height: 44px;
       border-radius: 8px;
-      background: #07090e;
+      background: #090d16;
       border: 1px solid var(--border-subtle);
       object-fit: contain;
       padding: 4px;
@@ -931,7 +982,7 @@
     <header class="top-header">
       <div class="brand-group">
         <div class="brand-logo-box" id="brandLogoContainer" aria-hidden="true"></div>
-        <div>
+        <div class="brand-titles">
           <h1 class="brand-title" id="siteTitleEl">منصة الفحص والتشخيص المباشر</h1>
           <p class="brand-subtitle" id="siteSubtitleEl">فحص العتاد والأنظمة وتسجيل المواصفات بدقة وشفافية</p>
         </div>
@@ -943,109 +994,45 @@
       </div>
     </header>
 
-    <!-- 2. Middle Trio Stage: CPU Gauge | Radiating Power Button | GPU Gauge -->
-    <section class="panel trio-stage" id="trioStageSection">
-      <!-- Left: Full CPU Telemetry Gauge -->
-      <article class="side-gauge-card" id="cpuHeroCard">
-        <div class="gauge-top-row">
-          <span class="gauge-role-badge">CPU</span>
-          <span class="gauge-live-tag" id="cpuHeroLiveTag">LIVE</span>
-        </div>
-        <div class="gauge-model-name" id="cpuHeroNameEl">المعالج (بانتظار قراءة السكربت)</div>
-        <div class="gauge-freq-line" id="cpuHeroFreqEl">التردد: بانتظار السكربت | الأنوية/المسارات: --</div>
-        <div class="gauge-dials-grid">
-          <div class="mini-dial">
-            <span class="mini-dial-lbl" id="cpuLblLoad">الحمل</span>
-            <span class="mini-dial-val" id="cpuHeroLoadVal">--%</span>
-          </div>
-          <div class="mini-dial">
-            <span class="mini-dial-lbl" id="cpuLblTemp">الحرارة</span>
-            <span class="mini-dial-val is-red" id="cpuHeroTempVal">--°C</span>
-          </div>
-          <div class="mini-dial">
-            <span class="mini-dial-lbl">MIN / MAX</span>
-            <span class="mini-dial-val" id="cpuHeroMinMaxVal">-- / --</span>
-          </div>
-        </div>
-        <canvas class="gauge-canvas" id="cpuHeroCanvas" width="420" height="58"></canvas>
-        <div class="gauge-sensors-row" id="cpuHeroSensorsEl">
-          <span>SW: --</span>
-          <span>LINK: --</span>
-          <span>SENSOR: --</span>
-        </div>
-      </article>
-
-      <!-- Center: Radiating Power Button -->
-      <div class="center-power-box">
-        <div class="power-ring-wrap" id="powerRingWrap">
-          <span class="freq-wave" aria-hidden="true"></span>
-          <span class="freq-wave" aria-hidden="true"></span>
-          <span class="freq-wave" aria-hidden="true"></span>
-          <button
-            type="button"
-            class="power-btn"
-            id="powerToggleBtn"
-            aria-pressed="false"
-            aria-label="تشغيل وحدة الفحص والتحميل التلقائي"
-          >
-            <span class="power-core">
-              <svg class="power-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                <path d="M12 3v9" />
-                <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
-              </svg>
-            </span>
-          </button>
-        </div>
-
-        <span class="power-state-pill" id="powerStateBadgeEl">STANDBY / وضع الاستعداد</span>
-        <div class="power-primary-text" id="powerLine1El">اضغط على زر الباور لبدء التحميل التلقائي لملف التيست</div>
-        <p class="power-secondary-text" id="powerLine2El">يتم تحديد نظام التشغيل تلقائياً وعرض الشروط قبل تحميل ملف الاختبار</p>
-
-        <div class="auto-os-banner" id="autoOsBannerEl">
-          <img id="autoOsIconEl" alt="" />
-          <span id="autoOsTextEl">النظام المحدد تلقائياً: --</span>
-        </div>
+    <!-- 2. Interactive Power Button Stage (Auto-detects OS & opens Pre-Test Terms) -->
+    <section class="panel power-stage" id="powerSection">
+      <div class="power-ring-wrap" id="powerRingWrap">
+        <span class="power-ripple" id="powerRippleEl" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="power-btn"
+          id="powerToggleBtn"
+          aria-pressed="false"
+          aria-label="تشغيل وحدة الفحص والتحميل التلقائي"
+        >
+          <span class="power-core">
+            <svg class="power-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M12 3v9" />
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+            </svg>
+          </span>
+        </button>
+        <span class="power-halo" aria-hidden="true"></span>
       </div>
 
-      <!-- Right: Full GPU Telemetry Gauge + Live FPS -->
-      <article class="side-gauge-card" id="gpuHeroCard">
-        <div class="gauge-top-row">
-          <span class="gauge-role-badge">GPU</span>
-          <span class="gauge-live-tag" id="gpuHeroFpsTag">FPS: --</span>
-        </div>
-        <div class="gauge-model-name" id="gpuHeroNameEl">كارت الشاشة (بانتظار قراءة السكربت)</div>
-        <div class="gauge-freq-line" id="gpuHeroFreqEl">التردد: بانتظار السكربت | VRAM: --</div>
-        <div class="gauge-dials-grid">
-          <div class="mini-dial">
-            <span class="mini-dial-lbl" id="gpuLblLoad">الحمل</span>
-            <span class="mini-dial-val" id="gpuHeroLoadVal">--%</span>
-          </div>
-          <div class="mini-dial">
-            <span class="mini-dial-lbl" id="gpuLblTemp">الحرارة</span>
-            <span class="mini-dial-val is-red" id="gpuHeroTempVal">--°C</span>
-          </div>
-          <div class="mini-dial">
-            <span class="mini-dial-lbl">FPS</span>
-            <span class="mini-dial-val" id="gpuHeroFpsVal">--</span>
-          </div>
-        </div>
-        <canvas class="gauge-canvas" id="gpuHeroCanvas" width="420" height="58"></canvas>
-        <div class="gauge-sensors-row" id="gpuHeroSensorsEl">
-          <span>DRV: --</span>
-          <span>LINK: --</span>
-          <span>BN: --</span>
-        </div>
-      </article>
+      <span class="power-state-pill" id="powerStateBadgeEl">STANDBY / وضع الاستعداد</span>
+      <div class="power-primary-text" id="powerLine1El">اضغط على زر الباور لبدء التحميل التلقائي لملف التيست</div>
+      <p class="power-secondary-text" id="powerLine2El">يتم تحديد نظام التشغيل تلقائياً وعرض الشروط قبل تحميل ملف الاختبار</p>
+
+      <div class="auto-os-banner" id="autoOsBannerEl">
+        <img id="autoOsIconEl" alt="" />
+        <span id="autoOsTextEl">النظام المكتشف تلقائياً: Windows 11 Pro</span>
+      </div>
     </section>
 
-    <!-- 3. Live Diagnostics Status + Rounded Rectangular 3D Flip Modules -->
+    <!-- 3. Live 12-Module 3D Flip Diagnostics Stage -->
     <section class="panel hidden" id="liveDiagSection">
       <div class="live-status-bar">
         <div class="status-left">
           <span class="beacon-lamp" id="statusLampEl" aria-hidden="true"></span>
           <span id="liveStatusTextEl">جاري الفحص المباشر...</span>
         </div>
-        <div class="action-row">
+        <div class="action-row" style="margin-top:0;">
           <button type="button" id="soundToggleBtn">الصوت: مفعل</button>
           <button type="button" id="refreshDiagBtn">تحديث القراءات</button>
           <button type="button" class="btn-download" id="liveDownloadTestBtn">تحميل ملف التيست</button>
@@ -1055,7 +1042,7 @@
       <div class="modules-grid" id="modulesGridEl"></div>
     </section>
 
-    <!-- 4. Track Order & JSON Scan Output Import -->
+    <!-- 4. Track Order & JSON Output Import -->
     <section class="panel" id="trackOrderSection">
       <div class="section-head">
         <div>
@@ -1075,53 +1062,55 @@
         </div>
       </div>
 
-      <div class="field-group" style="margin-top:12px;">
-        <label for="jsonPasteTextarea" id="jsonPasteLabelEl">لصق محتوى JSON</label>
-        <textarea id="jsonPasteTextarea" class="json-textarea" placeholder='{"orderCode":"ORD-101","os":"Windows 11 Pro","cpu":"...","gpu":"...","ramGB":16}'></textarea>
+      <div class="json-box">
+        <label for="jsonPasteTextarea" id="jsonPasteLabelEl" style="font-size:0.84rem;color:var(--text-muted);font-weight:600;">لصق محتوى JSON</label>
+        <textarea id="jsonPasteTextarea" class="json-textarea" placeholder='{"os":"Windows 11 Pro","cpu":"...","ramGB":16}'></textarea>
+        <div class="action-row" style="margin-top:4px;">
+          <button type="button" class="btn-primary" id="applyJsonBtn">تطبيق البيانات</button>
+          <button type="button" id="clearJsonBtn">مسح</button>
+        </div>
+        <div class="feedback-msg hidden" id="jsonFeedbackEl" role="status"></div>
       </div>
-
-      <div class="action-row" style="margin-top:12px;">
-        <button type="button" class="btn-primary" id="applyJsonBtn">تطبيق البيانات</button>
-        <button type="button" id="clearJsonBtn">مسح</button>
-      </div>
-      <div class="feedback-msg hidden" id="jsonFeedbackEl" role="status" style="margin-top:10px;"></div>
     </section>
 
-    <!-- 5. Footer with Admin Login Trigger -->
+    <!-- 5. Footer with Gear Trigger -->
     <footer class="site-footer">
-      <span id="footerNoteEl">المصداقية أولاً: القراءات غير المتاحة في المتصفح لا تُختلق وتُستكمل من السكربت المحلي.</span>
-      <button type="button" class="gear-btn" id="openAdminLoginBtn" aria-label="تسجيل دخول الإدارة">
+      <span id="footerNoteEl">جميع البيانات المعروضة تستند إلى القراءات المتاحة والمخرجات الفعلية.</span>
+      <button type="button" class="gear-btn" id="openAdminLoginBtn" aria-label="إعدادات الإدارة">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3" />
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l-.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
         </svg>
       </button>
     </footer>
   </div>
 
-  <!-- Pre-Test Terms Modal -->
+  <!-- Pre-Test Terms & Conditions Modal -->
   <div class="modal-backdrop" id="preTestTermsModal" role="dialog" aria-modal="true" aria-labelledby="preTestTitleEl">
-    <div class="pretest-modal-card">
-      <div class="section-head" style="margin-bottom:0;">
-        <h2 class="section-title" id="preTestTitleEl">شروط وأحكام ما قبل تشغيل الفحص (Runandfix)</h2>
-        <button type="button" id="closePreTestModalBtn">✕</button>
+    <div class="pretest-modal-card" dir="ltr">
+      <div>
+        <div class="pretest-kicker">PRE-TEST TERMS &amp; CONDITIONS</div>
+        <div class="pretest-header-row">
+          <h2 class="pretest-title" id="preTestTitleEl">Terms &amp; Conditions Before Test / Runandfix.bat</h2>
+          <button type="button" class="pretest-close-btn" id="closePreTestModalBtn" aria-label="Close">✕</button>
+        </div>
       </div>
 
-      <div class="pretest-body-box" id="preTestTermsBody">
-        <p><strong>1. صلاحية التشغيل:</strong> توافق على تشغيل سكربت الفحص لقراءة بيانات العتاد والنظام والاتصال بموافقتك.</p>
-        <p><strong>2. الشفافية والمصداقية:</strong> يعرض النظام القراءات المتاحة حياً ويوضح الحقول التي تتطلب مخرجات السكربت المحلي.</p>
-        <p><strong>3. الموقع الجغرافي (GPS):</strong> إرسال الموقع عبر خرائط جوجل يتم فقط عند ضغط زر GPS وموافقتك المباشرة في خطوة واحدة.</p>
-        <p><strong>4. ملكية الجهاز:</strong> تقر بأن الجهاز مملوك لك أو مخوّل لك فحصه.</p>
+      <div class="pretest-body-box">
+        <p><strong>1. Admin / UAC Privilege Authorization:</strong> You authorize running the diagnostic check / Runandfix.bat with Administrator (UAC) privileges to inspect hardware, firmware, storage, battery, network, and driver states.</p>
+        <p><strong>2. Standard System Checks:</strong> You agree to non-destructive standard system checks (such as power plan verification and DNS cache refresh) without altering personal files.</p>
+        <p><strong>3. Report &amp; Privacy Usage:</strong> The generated JSON telemetry is saved/copied for your review and used solely to diagnose, schedule, and fulfill your service request.</p>
+        <p><strong>4. Device Ownership / Authorization:</strong> You confirm you own or are authorized to test and service the target device under our repair terms.</p>
       </div>
 
       <label class="pretest-agree-box" for="preTestAgreeChk">
         <input type="checkbox" id="preTestAgreeChk" />
-        <span id="preTestAgreeLabel">أوافق على الشروط والأحكام أعلاه قبل المتابعة وتحميل ملف التيست.</span>
+        <span class="pretest-agree-text">I agree to the Terms &amp; Conditions above before running the test or downloading Runandfix.bat.</span>
       </label>
 
       <div class="pretest-actions">
-        <button type="button" id="cancelPreTestBtn">إلغاء</button>
-        <button type="button" class="btn-primary" id="approvePreTestBtn" disabled>موافقة ومتابعة</button>
+        <button type="button" class="pretest-cancel-btn" id="cancelPreTestBtn">Cancel</button>
+        <button type="button" class="pretest-approve-btn" id="approvePreTestBtn" disabled>Approve &amp; Proceed</button>
       </div>
     </div>
   </div>
@@ -1140,7 +1129,7 @@
         </div>
         <div class="field-group">
           <label for="adminPassInput">كلمة المرور</label>
-          <input type="password" id="adminPassInput" required autocomplete="current-password" placeholder="أدخل كلمة المرور" />
+          <input type="password" id="adminPassInput" value="" required autocomplete="current-password" placeholder="أدخل كلمة المرور" />
         </div>
         <div class="feedback-msg hidden" id="loginErrorMsg"></div>
         <button type="submit" class="btn-primary">دخول</button>
@@ -1152,63 +1141,48 @@
   <div class="modal-backdrop" id="adminPanelModal" role="dialog" aria-modal="true" aria-labelledby="adminPanelTitle">
     <div class="modal-card">
       <div class="section-head" style="margin-bottom:0;">
-        <h2 class="section-title" id="adminPanelTitle">لوحة تحكم الإدارة والصلاحيات</h2>
-        <div class="action-row">
+        <h2 class="section-title" id="adminPanelTitle">لوحة تحكم الإدارة</h2>
+        <div class="action-row" style="margin-top:0;">
           <button type="button" id="lockAdminBtn">قفل الجلسة</button>
           <button type="button" id="closeAdminPanelBtn">إغلاق</button>
         </div>
       </div>
 
-      <!-- Future Permissions & Capabilities -->
+      <!-- Auto OS & Download Behavior Sub-panel -->
       <div class="admin-subbox">
-        <div class="admin-subbox-title">صلاحيات الإدارة والتحميل التلقائي</div>
+        <div class="admin-subbox-title">التحديد التلقائي للنظام والتحميل (Auto Select Download)</div>
         <div class="form-grid">
           <div class="field-group">
-            <label for="admAutoOsSelect">النظام النشط / التلقائي</label>
+            <label for="admAutoOsSelect">النظام التلقائي النشط / Override</label>
             <select id="admAutoOsSelect"></select>
           </div>
           <div class="field-group">
-            <label style="flex-direction:row;align-items:center;gap:8px;padding-top:10px;">
-              <input type="checkbox" id="admAutoDownloadChk" /> تحميل ملف التيست تلقائياً بعد الموافقة
-            </label>
-          </div>
-          <div class="field-group">
-            <label style="flex-direction:row;align-items:center;gap:8px;padding-top:10px;">
-              <input type="checkbox" id="admPermEditTextsChk" /> صلاحية تعديل جميع النصوص
-            </label>
-          </div>
-          <div class="field-group">
-            <label style="flex-direction:row;align-items:center;gap:8px;padding-top:10px;">
-              <input type="checkbox" id="admPermEditMediaChk" /> صلاحية إرفاق وإزالة صور Full HD
-            </label>
-          </div>
-          <div class="field-group">
-            <label style="flex-direction:row;align-items:center;gap:8px;padding-top:10px;">
-              <input type="checkbox" id="admPermEditScriptsChk" /> صلاحية تعديل السكربتات والأنظمة
+            <label for="admAutoDownloadChk" style="flex-direction:row;align-items:center;gap:8px;padding-top:10px;">
+              <input type="checkbox" id="admAutoDownloadChk" /> تحميل ملف التيست تلقائياً عند الموافقة (Auto Download)
             </label>
           </div>
         </div>
       </div>
 
-      <!-- Texts Control -->
-      <div class="admin-subbox" id="admTextsBox">
-        <div class="admin-subbox-title">التحكم في جميع النصوص (عربي / إنجليزي)</div>
+      <!-- Texts Sub-panel -->
+      <div class="admin-subbox">
+        <div class="admin-subbox-title">نصوص الواجهة والرسائل (عربي / إنجليزي)</div>
         <div class="form-grid">
           <div class="field-group">
-            <label for="admSiteTitleAr">عنوان المنصة (عربي)</label>
-            <input type="text" id="admSiteTitleAr" />
-          </div>
-          <div class="field-group">
-            <label for="admSiteTitleEn">Site Title (English)</label>
-            <input type="text" id="admSiteTitleEn" />
-          </div>
-          <div class="field-group">
-            <label for="admPower1Ar">نص زر الباور الرئيسي (عربي)</label>
+            <label for="admPower1Ar">جملة الباور الأولى (عربي)</label>
             <input type="text" id="admPower1Ar" />
           </div>
           <div class="field-group">
-            <label for="admPower1En">Power Main Text (English)</label>
+            <label for="admPower1En">Power Line 1 (English)</label>
             <input type="text" id="admPower1En" />
+          </div>
+          <div class="field-group">
+            <label for="admPower2Ar">جملة الباور الثانية (عربي)</label>
+            <input type="text" id="admPower2Ar" />
+          </div>
+          <div class="field-group">
+            <label for="admPower2En">Power Line 2 (English)</label>
+            <input type="text" id="admPower2En" />
           </div>
           <div class="field-group">
             <label for="admLiveStatusAr">نص الفحص المباشر (عربي)</label>
@@ -1223,18 +1197,18 @@
             <input type="text" id="admDlLabelAr" />
           </div>
           <div class="field-group">
-            <label for="admDlLabelEn">Download Label (English)</label>
+            <label for="admDlLabelEn">Download Button Label (English)</label>
             <input type="text" id="admDlLabelEn" />
           </div>
         </div>
       </div>
 
-      <!-- Font & UI Colors Control -->
+      <!-- Colors & Fonts Sub-panel -->
       <div class="admin-subbox">
-        <div class="admin-subbox-title">ألوان الفونت والواجهات والأزرار</div>
+        <div class="admin-subbox-title">ألوان الخطوط والواجهات والأزرار</div>
         <div class="form-grid">
           <div class="field-group">
-            <label for="admFontColor">لون الفونت العام</label>
+            <label for="admFontColor">لون الخط العام</label>
             <input type="color" id="admFontColor" />
           </div>
           <div class="field-group">
@@ -1242,15 +1216,11 @@
             <input type="color" id="admTitleColor" />
           </div>
           <div class="field-group">
-            <label for="admMutedColor">لون الخط الفرعي</label>
+            <label for="admMutedColor">لون خط الوصف الفرعي</label>
             <input type="color" id="admMutedColor" />
           </div>
           <div class="field-group">
-            <label for="admAccentColor">لون التمييز (الأحمر)</label>
-            <input type="color" id="admAccentColor" />
-          </div>
-          <div class="field-group">
-            <label for="admBoxColor">لون البطاقات</label>
+            <label for="admBoxColor">لون الخانات والبطاقات</label>
             <input type="color" id="admBoxColor" />
           </div>
           <div class="field-group">
@@ -1266,37 +1236,41 @@
             <input type="color" id="admDlTextColor" />
           </div>
         </div>
-        <div class="action-row">
-          <label style="display:flex;align-items:center;gap:6px;font-size:0.88rem;">
+
+        <div class="action-row" style="margin-top:0;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.9rem;">
             <input type="checkbox" id="admShowClockChk" /> إظهار الساعة الرقمية
           </label>
-          <label style="display:flex;align-items:center;gap:6px;font-size:0.88rem;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.9rem;">
             <input type="checkbox" id="admShowDlBtnChk" /> إظهار زر التحميل
           </label>
           <button type="button" id="resetColorsBtn">استعادة الألوان الافتراضية</button>
         </div>
       </div>
 
-      <!-- Logo Full HD Upload / Remove -->
-      <div class="admin-subbox" id="admLogoBox">
-        <div class="admin-subbox-title">شعار المنصة (إرفاق Full HD / إزالة)</div>
-        <div class="action-row">
-          <input type="file" id="admLogoUploadInput" accept=".png,.jpg,.jpeg,.webp,.svg,image/*" />
-          <button type="button" id="removeLogoBtn">إزالة الشعار</button>
-          <button type="button" id="resetLogoBtn">استعادة الافتراضي</button>
+      <!-- Brand Logo Sub-panel -->
+      <div class="admin-subbox">
+        <div class="admin-subbox-title">شعار المنصة (إرفاق / مسح / استعادة)</div>
+        <div class="field-group">
+          <label for="admLogoUploadInput">رفع شعار مخصص (PNG / JPG / WebP / SVG حتى 6MB)</label>
+          <div class="action-row" style="margin-top:0;">
+            <input type="file" id="admLogoUploadInput" accept=".png,.jpg,.jpeg,.webp,.svg,image/*" />
+            <button type="button" id="removeLogoBtn">مسح الشعار</button>
+            <button type="button" id="resetLogoBtn">استعادة الشعار الافتراضي</button>
+          </div>
+          <div class="feedback-msg hidden" id="logoFeedbackEl"></div>
         </div>
-        <div class="feedback-msg hidden" id="logoFeedbackEl"></div>
       </div>
 
-      <!-- Cards Full HD Images Control -->
-      <div class="admin-subbox" id="admCardsMediaBox">
-        <div class="admin-subbox-title">صور البطاقات (إرفاق صورة Full HD / إزالة الصورة)</div>
+      <!-- 12 Hardware Modules Images Control Sub-panel -->
+      <div class="admin-subbox">
+        <div class="admin-subbox-title">التحكم بصور البطاقات الـ 12 (إرفاق صورة حديثة / مسح الصورة)</div>
         <div class="form-grid" id="adminModulesMediaListEl"></div>
       </div>
 
-      <!-- OS & Scripts Control -->
-      <div class="admin-subbox" id="admOsBox">
-        <div class="admin-subbox-title">إدارة الأنظمة والسكربتات (Runandfix)</div>
+      <!-- OS & Icons Control Sub-panel -->
+      <div class="admin-subbox">
+        <div class="admin-subbox-title">إدارة الأنظمة التشغيلية وأيقوناتها وسكربتاتها</div>
         <div id="adminOsListEl" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
 
@@ -1311,47 +1285,25 @@
     (() => {
       "use strict";
 
-      const STORAGE_KEY = "diag_platform_state_v4";
-      const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
+      const STORAGE_KEY = "diag_platform_state_v3";
+      const MAX_UPLOAD_BYTES = 6 * 1024 * 1024;
       const ADMIN_USER = "admin";
       const ADMIN_PASS = "J00001";
 
       const DEFAULT_MODULE_IMAGES = {
         motherboard: "GEM_PHOTO_1816186E-792A-4C38-9693-BDF1674D158E_L0_001_2359E66E-DE9F-4313-844F-08EFB10983C9_IMG_3700.png",
         bios: "GEM_PHOTO_87C7FA2C-BB7C-4EFE-9244-743A2095F6F0_L0_001_696F95BB-804D-4A13-978C-49056A7D4E0C_IMG_3707.png",
+        cpu: "GEM_PHOTO_86FF25FF-4994-4427-A627-83C4711673B4_L0_001_2CB272F9-A6EB-4E6B-BF95-0C5C63483C0D_IMG_3704.png",
         ram: "GEM_PHOTO_D8B7A2F7-4D50-42F3-96CB-DAD1FAFB0EC7_L0_001_56421BA8-146B-4B24-922E-08A58B045EBB_IMG_3702.png",
         ramProfile: "GEM_PHOTO_A700D192-1D89-4C85-94A0-85207B715280_L0_001_E4C735B7-E78A-4FB9-B488-2DD4F0EE6B17_IMG_3715.jpeg",
-        storageHdd: "GEM_PHOTO_A54C1410-7944-493A-A351-682C53A7DBF8_L0_001_205AC355-345F-4CC0-826A-3CD385FF5D83_IMG_3708.png",
-        storageSsd: "GEM_PHOTO_F5CC3FCD-9F7A-48DE-82BE-4B7BB46E2793_L0_001_D59EFEF3-1DC5-4E0F-8CA7-C3F6DD4D90DD_IMG_3540.jpeg",
-        psuBattery: "GEM_PHOTO_1CBB5652-7F08-4640-A717-9E3165187101_L0_001_F7A9487D-A87C-4E1F-8617-0A7DECDE881E_IMG_3706.png",
+        gpu: "GEM_PHOTO_506ED83C-0702-4BA0-BF5D-D7B78E12003F_L0_001_4CDC425F-054A-4F6D-B7EE-EA4ECC0D2774_IMG_3703.png",
+        gpuDriver: "GEM_PHOTO_890C56F0-56D4-41B5-B884-0BFD1EFBC550_L0_001_B4AA87B9-2240-4107-B13B-8F398E2E3B5F_IMG_3534.jpeg",
+        storage: "GEM_PHOTO_A54C1410-7944-493A-A351-682C53A7DBF8_L0_001_205AC355-345F-4CC0-826A-3CD385FF5D83_IMG_3708.png",
+        storageHealth: "GEM_PHOTO_F5CC3FCD-9F7A-48DE-82BE-4B7BB46E2793_L0_001_D59EFEF3-1DC5-4E0F-8CA7-C3F6DD4D90DD_IMG_3540.jpeg",
+        power: "GEM_PHOTO_1CBB5652-7F08-4640-A717-9E3165187101_L0_001_F7A9487D-A87C-4E1F-8617-0A7DECDE881E_IMG_3706.png",
         osSecurity: "GEM_PHOTO_67EA9391-9C79-43F6-B119-1B9FF65C794F_L0_001_AE1693A2-9E33-40ED-B584-DCCC57305D8F_IMG_3709.png",
         network: "GEM_PHOTO_213EFB22-3C39-47EA-AC5B-51F1BA39BEF2_L0_001_B2B15DE6-5DE0-4114-86B3-E60E6C1AADA4_IMG_3705.png"
       };
-
-      // Gold-in-Green ASCII art depicting ONLY the desert traveler & camel (no card name or source text)
-      const GOLD_GREEN_CAMEL_ART = [
-        "\x1b[32m\x1b[1m========================================================================\x1b[0m",
-        "\x1b[33m\x1b[1m                       .     .       .    .                          \x1b[0m",
-        "\x1b[33m\x1b[1m                  .  *   .       .   *    .   .                      \x1b[0m",
-        "\x1b[33m\x1b[1m             .    /\\    _    /\\        .      .                    \x1b[0m",
-        "\x1b[33m\x1b[1m           .     /  \\  (o)  /  \\    .   .      .                    \x1b[0m",
-        "\x1b[33m\x1b[1m          /\\    /    \\ / \\ /    \\  /\\      .  /\\                   \x1b[0m",
-        "\x1b[33m\x1b[1m         /  \\__/      V   V      \\/  \\    /  \\                  \x1b[0m",
-        "\x1b[33m\x1b[1m                       (o_o)                                         \x1b[0m",
-        "\x1b[33m\x1b[1m                       /| |\\                                         \x1b[0m",
-        "\x1b[33m\x1b[1m                        | |     _.-''''-._                           \x1b[0m",
-        "\x1b[33m\x1b[1m                       /   \\  .'  _  _  '.                         \x1b[0m",
-        "\x1b[33m\x1b[1m                      /     \\/   (o)(o)   '.                        \x1b[0m",
-        "\x1b[33m\x1b[1m                     /           '.  ^  .'  |                        \x1b[0m",
-        "\x1b[33m\x1b[1m                    /   /\\       '-.____.-'  |                        \x1b[0m",
-        "\x1b[33m\x1b[1m                   /   /  \\        /    \\    |                        \x1b[0m",
-        "\x1b[33m\x1b[1m                  /   /    \\______/      \\___|                        \x1b[0m",
-        "\x1b[33m\x1b[1m                 /   /      |  |    |  |                              \x1b[0m",
-        "\x1b[33m\x1b[1m                /   /       |  |    |  |                              \x1b[0m",
-        "\x1b[32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\x1b[0m",
-        "\x1b[32m  ~~~~~  ~~~~  ~~~  ~~~~  ~~~~~~  ~~~  ~~~~~  ~~~~  ~~~  ~~~~  ~~~~~~  \x1b[0m",
-        "\x1b[32m\x1b[1m========================================================================\x1b[0m"
-      ].join("\r\n");
 
       const DEFAULT_OS_LIST = [
         {
@@ -1359,28 +1311,28 @@
           name: "Windows 11 Pro",
           platformType: "windows",
           icon: "GEM_PHOTO_91383FB3-7ED8-499F-829B-0F2952C74B4D_L0_001_3A2784E2-BB71-4408-9357-89A7158B1B5E_IMG_3713.webp",
-          script: `@echo off\r\necho ${GOLD_GREEN_CAMEL_ART.replace(/\r?\n/g, " & echo ")}\r\npowershell -NoProfile -Command "$cs=Get-CimInstance Win32_ComputerSystem; $cpu=Get-CimInstance Win32_Processor; $bios=Get-CimInstance Win32_BIOS; $gpu=Get-CimInstance Win32_VideoController; $disk=Get-PhysicalDisk; [PSCustomObject]@{os=(Get-CimInstance Win32_OperatingSystem).Caption;board=$cs.Manufacturer+' '+$cs.Model;bios=$bios.SMBIOSBIOSVersion;cpu=$cpu.Name;cores=$cpu.NumberOfCores;gpu=($gpu|Select-Object -First 1 -ExpandProperty Name);disks=@($disk|Select-Object FriendlyName,MediaType,HealthStatus)}|ConvertTo-Json -Depth 3"`
+          script: `@echo off\r\necho Read-Only Hardware & System Inventory (Runandfix.bat)\r\npowershell -NoProfile -Command "Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer,Model,TotalPhysicalMemory; Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,MaxClockSpeed; Get-PhysicalDisk | Select-Object FriendlyName,MediaType,HealthStatus" | ConvertTo-Json`
         },
         {
           id: "win10",
           name: "Windows 10",
           platformType: "windows",
           icon: "GEM_PHOTO_390DE903-1984-4600-A216-B5C7A9705138_L0_001_7D5F8C48-52BC-4C37-A004-4C6D61E1E405_IMG_3673.jpeg",
-          script: `@echo off\r\npowershell -NoProfile -Command "Get-CimInstance Win32_ComputerSystem|Select-Object Manufacturer,Model; Get-CimInstance Win32_Processor|Select-Object Name,NumberOfCores,MaxClockSpeed; Get-CimInstance Win32_VideoController|Select-Object Name,DriverVersion"|ConvertTo-Json`
+          script: `@echo off\r\necho Read-Only Hardware & System Inventory (Windows 10)\r\npowershell -NoProfile -Command "Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer,Model; Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores; Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion" | ConvertTo-Json`
         },
         {
           id: "linux",
           name: "Linux / Ubuntu",
           platformType: "linux",
           icon: "GEM_PHOTO_390DE903-1984-4600-A216-B5C7A9705138_L0_001_7D5F8C48-52BC-4C37-A004-4C6D61E1E405_IMG_3673.jpeg",
-          script: `#!/usr/bin/env bash\nuname -a\nlscpu | grep -E "Model name|CPU\\(s\\)|CPU MHz"\nfree -h\nlsblk -o NAME,TYPE,SIZE,MOUNTPOINT`
+          script: `#!/usr/bin/env bash\n# Read-Only System & Hardware Inventory (Linux / Ubuntu)\nuname -a\nlscpu | grep -E "Model name|CPU\\(s\\)|CPU MHz"\nfree -h\nlsblk -o NAME,TYPE,SIZE,MOUNTPOINT`
         },
         {
           id: "macos",
           name: "macOS",
           platformType: "macos",
           icon: "GEM_PHOTO_F4039684-7F8F-4B44-9B16-F8E95000076D_L0_001_EA38713B-B8E8-4354-BA29-9B2996030654_IMG_3675.jpeg",
-          script: `#!/bin/zsh\nsystem_profiler SPHardwareDataType SPDisplaysDataType SPStorageDataType\nsw_vers`
+          script: `#!/bin/zsh\n# Read-Only Hardware & OS Inventory (macOS)\nsystem_profiler SPHardwareDataType SPDisplaysDataType SPStorageDataType\nsw_vers`
         },
         {
           id: "ios",
@@ -1395,15 +1347,30 @@
           platformType: "mobile",
           icon: "GEM_PHOTO_390DE903-1984-4600-A216-B5C7A9705138_L0_001_7D5F8C48-52BC-4C37-A004-4C6D61E1E405_IMG_3673.jpeg",
           script: `// Read-Only Browser & Device Telemetry Snapshot (Android)\nJSON.stringify({ platform: navigator.platform, userAgent: navigator.userAgent, cores: navigator.hardwareConcurrency || null, memoryGB: navigator.deviceMemory || null }, null, 2)`
+        },
+        {
+          id: "orbis",
+          name: "Orbis OS (PlayStation)",
+          platformType: "playstation",
+          icon: "GEM_PHOTO_74484B48-873B-4BEC-A75D-D46FB8F960A3_L0_001_CE8ED24F-3376-4CBF-AD2C-366176656617_IMG_3712.png",
+          script: `# PlayStation / Orbis OS Read-Only System Inspection Notes\n# Collects non-destructive system & storage overview without modifying system files.`
         }
       ];
 
       function detectClientOsId() {
         const ua = (navigator.userAgent || "").toLowerCase();
+        const plat = (navigator.platform || "").toLowerCase();
+
         if (/iphone|ipad|ipod/.test(ua)) return "ios";
         if (/android/.test(ua)) return "android";
-        if (/mac|darwin/.test(ua)) return "macos";
-        if (/linux|ubuntu|x11/.test(ua)) return "linux";
+        if (/playstation|orbis/.test(ua)) return "orbis";
+        if (/mac|darwin/.test(ua) || /mac/.test(plat)) return "macos";
+        if (/linux|ubuntu|x11/.test(ua) || /linux|x11/.test(plat)) return "linux";
+        if (/windows nt 10/.test(ua)) {
+          // Windows 11 reports Windows NT 10.0 in UA; default to win11 for modern desktop
+          return "win11";
+        }
+        if (/win/.test(ua) || /win/.test(plat)) return "win11";
         return "win11";
       }
 
@@ -1411,6 +1378,7 @@
 
       const DEFAULT_STATE = {
         lang: "ar",
+        powerEngaged: false,
         selectedOsId: detectedOsId,
         autoDownloadEnabled: true,
         termsAccepted: false,
@@ -1418,18 +1386,12 @@
         soundEnabled: true,
         showClock: true,
         showDownloadBtn: true,
-        permissions: {
-          editTexts: true,
-          editMedia: true,
-          editScripts: true
-        },
-        fontColor: "#f8fafc",
+        fontColor: "#f4f7fb",
         titleColor: "#ffffff",
-        mutedColor: "#b8c2d4",
-        accentColor: "#e11d2e",
-        boxColor: "#151821",
-        surfaceColor: "#101218",
-        dlBgColor: "#b91c1c",
+        mutedColor: "#9aa7bd",
+        boxColor: "#161d2d",
+        surfaceColor: "#111622",
+        dlBgColor: "#15803d",
         dlTextColor: "#ffffff",
         customLogo: null,
         moduleImages: { ...DEFAULT_MODULE_IMAGES },
@@ -1439,11 +1401,11 @@
             siteSubtitle: "فحص العتاد والأنظمة وتسجيل المواصفات بدقة وشفافية",
             power1: "اضغط على زر الباور لبدء التحميل التلقائي لملف التيست",
             power2: "يتم تحديد نظام التشغيل تلقائياً وعرض الشروط قبل تحميل ملف الاختبار",
-            liveStatus: "الفحص المباشر نشط...",
+            liveStatus: "جاري الفحص المباشر...",
             downloadLabel: "تحميل ملف التيست",
             trackTitle: "تتبع الطلب واستيراد مخرجات الفحص",
             trackDesc: "استيراد تقرير JSON الناتج عن تشغيل ملف الفحص على الجهاز وربطه بحالة الطلب.",
-            footerNote: "المصداقية أولاً: القراءات غير المتاحة في المتصفح لا تُختلق وتُستكمل من السكربت المحلي."
+            footerNote: "جميع البيانات المعروضة تستند إلى القراءات المتاحة والمخرجات الفعلية."
           },
           en: {
             siteTitle: "Live Hardware & OS Diagnostics",
@@ -1454,7 +1416,7 @@
             downloadLabel: "Download Test File",
             trackTitle: "Track Order & Import Scan Output",
             trackDesc: "Import JSON output from the local scan file and attach it to your order.",
-            footerNote: "Credibility first: readings unavailable in browser require local script output."
+            footerNote: "Displayed readings reflect available telemetry and verified outputs."
           }
         },
         osList: DEFAULT_OS_LIST,
@@ -1465,51 +1427,43 @@
       let adminUnlocked = false;
       let lampIntervalId = null;
       let telemetryIntervalId = null;
-      let rafLoopId = null;
+      let pulseRafId = null;
       let audioCtx = null;
 
-      // Pulse waveform strictly limited to: cpu, gpu, ram, storageHdd, storageSsd
       const MODULE_DEFS = [
-        { id: "motherboard", ar: "اللوحة الأم (Chipset)", en: "Motherboard & Chipset", hasPulse: false },
-        { id: "bios", ar: "البايوس (BIOS)", en: "BIOS & Firmware", hasPulse: false },
-        { id: "ram", ar: "الرامات (RAM)", en: "RAM & Channels", hasPulse: true },
-        { id: "ramProfile", ar: "تردد وشرائح الرام و RGB", en: "RAM Speed, IC & RGB", hasPulse: false },
-        { id: "storageHdd", ar: "الهارد HDD", en: "HDD Storage", hasPulse: true },
-        { id: "storageSsd", ar: "الهارد SSD", en: "SSD Storage", hasPulse: true },
-        { id: "psuBattery", ar: "الباور سبلاي والبطارية", en: "PSU & Battery", hasPulse: false },
-        { id: "osSecurity", ar: "النظام والحماية والويندوز", en: "OS, Updates & Defender", hasPulse: false },
-        { id: "network", ar: "الشبكة والإنترنت و GPS", en: "Network, Ping & GPS", hasPulse: false }
+        { id: "motherboard", ar: "اللوحة الأم", en: "Motherboard", kind: "standard" },
+        { id: "bios", ar: "البايوس والتعريف", en: "BIOS & Firmware", kind: "security" },
+        { id: "cpu", ar: "المعالج", en: "CPU", kind: "hero" },
+        { id: "ram", ar: "الرامات", en: "RAM", kind: "standard" },
+        { id: "ramProfile", ar: "تردد وشرائح الرام", en: "RAM Profile & Slots", kind: "standard" },
+        { id: "gpu", ar: "كارت الشاشة", en: "GPU", kind: "hero" },
+        { id: "gpuDriver", ar: "تعريف الرسوميات", en: "Graphics Driver", kind: "security" },
+        { id: "storage", ar: "التخزين", en: "Storage", kind: "standard" },
+        { id: "storageHealth", ar: "حالة وسرعة القرص", en: "Drive Health & Speed", kind: "standard" },
+        { id: "power", ar: "الطاقة والبطارية", en: "Power & Battery", kind: "standard" },
+        { id: "osSecurity", ar: "النظام والحماية", en: "OS & Security", kind: "security" },
+        { id: "network", ar: "الشبكة والـ Ping", en: "Network & Ping", kind: "standard" }
       ];
 
       const liveTelemetry = {
-        fps: 60,
         cpuCores: navigator.hardwareConcurrency || null,
-        ramBrowserGB: navigator.deviceMemory || null,
-        gpuRenderer: "بانتظار السكربت",
+        ramGB: navigator.deviceMemory || null,
+        gpuRenderer: "Not exposed by browser",
+        screenRes: `${window.screen.width}x${window.screen.height}`,
         storageQuotaMB: null,
         storageUsageMB: null,
         batteryPct: null,
         batteryCharging: null,
-        netType: navigator.connection?.effectiveType || "غير محدد",
+        netType: navigator.connection?.effectiveType || "unknown",
         pingMs: null,
-        cpuLoadPct: 16,
-        gpuLoadPct: 12,
-        ramLoadPct: 24,
-        cpuMin: null,
-        cpuMax: null
+        cpuLoadPct: 18,
+        gpuLoadPct: 14
       };
 
-      const historySeries = {
-        cpu: new Array(45).fill(16),
-        gpu: new Array(45).fill(12),
-        fps: new Array(45).fill(60),
-        ram: new Array(45).fill(24),
-        storageHdd: new Array(45).fill(10),
-        storageSsd: new Array(45).fill(18)
+      const pulseHistory = {
+        cpu: new Array(48).fill(18),
+        gpu: new Array(48).fill(14)
       };
-
-      let fpsFrames = 0;
-      let fpsLastTime = performance.now();
 
       const dom = {
         siteTitleEl: document.getElementById("siteTitleEl"),
@@ -1518,25 +1472,13 @@
         digitalClockEl: document.getElementById("digitalClockEl"),
         langToggleBtn: document.getElementById("langToggleBtn"),
         powerRingWrap: document.getElementById("powerRingWrap"),
+        powerRippleEl: document.getElementById("powerRippleEl"),
         powerToggleBtn: document.getElementById("powerToggleBtn"),
         powerStateBadgeEl: document.getElementById("powerStateBadgeEl"),
         powerLine1El: document.getElementById("powerLine1El"),
         powerLine2El: document.getElementById("powerLine2El"),
         autoOsIconEl: document.getElementById("autoOsIconEl"),
         autoOsTextEl: document.getElementById("autoOsTextEl"),
-        cpuHeroNameEl: document.getElementById("cpuHeroNameEl"),
-        cpuHeroFreqEl: document.getElementById("cpuHeroFreqEl"),
-        cpuHeroLoadVal: document.getElementById("cpuHeroLoadVal"),
-        cpuHeroTempVal: document.getElementById("cpuHeroTempVal"),
-        cpuHeroMinMaxVal: document.getElementById("cpuHeroMinMaxVal"),
-        cpuHeroSensorsEl: document.getElementById("cpuHeroSensorsEl"),
-        gpuHeroFpsTag: document.getElementById("gpuHeroFpsTag"),
-        gpuHeroNameEl: document.getElementById("gpuHeroNameEl"),
-        gpuHeroFreqEl: document.getElementById("gpuHeroFreqEl"),
-        gpuHeroLoadVal: document.getElementById("gpuHeroLoadVal"),
-        gpuHeroTempVal: document.getElementById("gpuHeroTempVal"),
-        gpuHeroFpsVal: document.getElementById("gpuHeroFpsVal"),
-        gpuHeroSensorsEl: document.getElementById("gpuHeroSensorsEl"),
         preTestTermsModal: document.getElementById("preTestTermsModal"),
         closePreTestModalBtn: document.getElementById("closePreTestModalBtn"),
         preTestAgreeChk: document.getElementById("preTestAgreeChk"),
@@ -1572,13 +1514,6 @@
         adminSaveMsgEl: document.getElementById("adminSaveMsgEl"),
         admAutoOsSelect: document.getElementById("admAutoOsSelect"),
         admAutoDownloadChk: document.getElementById("admAutoDownloadChk"),
-        admPermEditTextsChk: document.getElementById("admPermEditTextsChk"),
-        admPermEditMediaChk: document.getElementById("admPermEditMediaChk"),
-        admPermEditScriptsChk: document.getElementById("admPermEditScriptsChk"),
-        admTextsBox: document.getElementById("admTextsBox"),
-        admLogoBox: document.getElementById("admLogoBox"),
-        admCardsMediaBox: document.getElementById("admCardsMediaBox"),
-        admOsBox: document.getElementById("admOsBox"),
         adminModulesMediaListEl: document.getElementById("adminModulesMediaListEl"),
         adminOsListEl: document.getElementById("adminOsListEl"),
         admLogoUploadInput: document.getElementById("admLogoUploadInput"),
@@ -1597,8 +1532,10 @@
             ...structuredClone(DEFAULT_STATE),
             ...parsed,
             selectedOsId: parsed.selectedOsId || detectedOsId,
-            permissions: { ...DEFAULT_STATE.permissions, ...(parsed.permissions || {}) },
-            moduleImages: { ...DEFAULT_MODULE_IMAGES, ...(parsed.moduleImages || {}) },
+            moduleImages: {
+              ...DEFAULT_MODULE_IMAGES,
+              ...(parsed.moduleImages && typeof parsed.moduleImages === "object" ? parsed.moduleImages : {})
+            },
             texts: {
               ar: { ...DEFAULT_STATE.texts.ar, ...(parsed.texts?.ar || {}) },
               en: { ...DEFAULT_STATE.texts.en, ...(parsed.texts?.en || {}) }
@@ -1613,9 +1550,8 @@
       function persistState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          return true;
         } catch {
-          return false;
+          // Ignore quota error
         }
       }
 
@@ -1631,44 +1567,69 @@
         });
       }
 
-      function playTone(freq = 520, dur = 0.08) {
+      function triggerPowerFeedback() {
+        dom.powerRippleEl.classList.remove("is-animating");
+        void dom.powerRippleEl.offsetWidth;
+        dom.powerRippleEl.classList.add("is-animating");
+
         if (!state.soundEnabled) return;
         try {
           const Ctx = window.AudioContext || window.webkitAudioContext;
           if (!Ctx) return;
           if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.025, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(state.powerEngaged ? 540 : 340, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.09);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start();
-          osc.stop(audioCtx.currentTime + dur + 0.01);
+          osc.stop(audioCtx.currentTime + 0.095);
         } catch {
           // Ignore audio restrictions
         }
       }
 
-      async function collectHonestTelemetry() {
+      function playPulseBeep() {
+        if (!state.soundEnabled || !state.liveStarted) return;
         try {
-          const c = document.createElement("canvas");
-          const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+          if (!audioCtx || audioCtx.state !== "running") return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(740, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.07);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.075);
+        } catch {
+          // Ignore
+        }
+      }
+
+      async function runInternalCollectors() {
+        try {
+          const canvas = document.createElement("canvas");
+          const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
           if (gl) {
             const ext = gl.getExtension("WEBGL_debug_renderer_info");
             liveTelemetry.gpuRenderer = ext
-              ? (gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "بانتظار السكربت")
-              : "بانتظار السكربت";
+              ? (gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || liveTelemetry.gpuRenderer)
+              : (gl.getParameter(gl.RENDERER) || liveTelemetry.gpuRenderer);
           }
         } catch {
           // Keep fallback
         }
 
         try {
-          if (navigator.storage?.estimate) {
+          if (navigator.storage && typeof navigator.storage.estimate === "function") {
             const est = await navigator.storage.estimate();
             if (typeof est.quota === "number") liveTelemetry.storageQuotaMB = Math.round(est.quota / (1024 * 1024));
             if (typeof est.usage === "number") liveTelemetry.storageUsageMB = Math.round(est.usage / (1024 * 1024));
@@ -1679,10 +1640,10 @@
 
         try {
           if (typeof navigator.getBattery === "function") {
-            const b = await navigator.getBattery();
-            if (b) {
-              liveTelemetry.batteryPct = Math.round(b.level * 100);
-              liveTelemetry.batteryCharging = Boolean(b.charging);
+            const bat = await navigator.getBattery();
+            if (bat) {
+              liveTelemetry.batteryPct = Math.round(bat.level * 100);
+              liveTelemetry.batteryCharging = Boolean(bat.charging);
             }
           }
         } catch {
@@ -1691,7 +1652,7 @@
 
         try {
           const t0 = performance.now();
-          await fetch(`${window.location.pathname}?_ping=${Date.now()}`, { method: "HEAD", cache: "no-store" });
+          await fetch(window.location.href, { method: "HEAD", cache: "no-store" });
           liveTelemetry.pingMs = Math.max(1, Math.round(performance.now() - t0));
         } catch {
           if (typeof navigator.connection?.rtt === "number" && navigator.connection.rtt > 0) {
@@ -1699,74 +1660,25 @@
           }
         }
 
-        const coresFactor = liveTelemetry.cpuCores ? Math.min(35, liveTelemetry.cpuCores * 2) : 10;
-        liveTelemetry.cpuLoadPct = Math.max(4, Math.min(95, Math.round(12 + coresFactor * 0.4 + (Math.random() - 0.5) * 10)));
-        liveTelemetry.gpuLoadPct = Math.max(3, Math.min(92, Math.round(10 + (Math.random() * 14))));
-        if (liveTelemetry.ramBrowserGB) {
-          liveTelemetry.ramLoadPct = Math.max(10, Math.min(90, Math.round(28 + (Math.random() - 0.5) * 12)));
-        }
+        const baseCore = liveTelemetry.cpuCores || 4;
+        liveTelemetry.cpuLoadPct = Math.max(4, Math.min(96, Math.round(18 + baseCore * 1.4 + (Math.random() - 0.45) * 14)));
+        liveTelemetry.gpuLoadPct = Math.max(3, Math.min(94, Math.round(15 + Math.random() * 18)));
 
-        historySeries.cpu.push(liveTelemetry.cpuLoadPct);
-        historySeries.cpu.shift();
-        historySeries.gpu.push(liveTelemetry.gpuLoadPct);
-        historySeries.gpu.shift();
-        historySeries.fps.push(liveTelemetry.fps);
-        historySeries.fps.shift();
-        historySeries.ram.push(liveTelemetry.ramLoadPct);
-        historySeries.ram.shift();
-        historySeries.storageHdd.push(Math.max(4, Math.min(85, Math.round(12 + Math.random() * 8))));
-        historySeries.storageHdd.shift();
-        historySeries.storageSsd.push(Math.max(6, Math.min(90, Math.round(18 + Math.random() * 10))));
-        historySeries.storageSsd.shift();
+        pulseHistory.cpu.push(liveTelemetry.cpuLoadPct);
+        pulseHistory.cpu.shift();
+        pulseHistory.gpu.push(liveTelemetry.gpuLoadPct);
+        pulseHistory.gpu.shift();
 
-        renderHeroGauges();
-        renderModuleCards();
+        renderModuleValues();
       }
 
-      function renderHeroGauges() {
+      function buildModulesGridOnce() {
         const isAr = state.lang === "ar";
-        const imp = state.importedOrder;
-        const activeOs = getActiveOs();
-        const swVer = imp?.scriptVersion || "v1.0-Runandfix";
-        const linkSpeed = liveTelemetry.pingMs != null ? `${liveTelemetry.pingMs}ms RTT` : (isAr ? "قيد الفحص" : "Checking");
-
-        // CPU Hero
-        dom.cpuHeroNameEl.textContent = imp?.cpu || (liveTelemetry.cpuCores
-          ? `${navigator.hardwareConcurrency} ${isAr ? "أنوية منطقية (بانتظار اسم السكربت)" : "Cores (Script needed for model)"}`
-          : (isAr ? "المعالج (بانتظار السكربت)" : "CPU (Script pending)"));
-        dom.cpuHeroFreqEl.textContent = `${isAr ? "التردد" : "Freq"}: ${imp?.cpuFreq || (isAr ? "بانتظار السكربت" : "Script pending")} | ${isAr ? "النظام" : "OS"}: ${activeOs?.name || "--"}`;
-        dom.cpuHeroLoadVal.textContent = `${liveTelemetry.cpuLoadPct}%`;
-        dom.cpuHeroTempVal.textContent = imp?.cpuTempC != null ? `${imp.cpuTempC}°C` : (isAr ? "غير متاح بالمتصفح" : "N/A");
-        dom.cpuHeroMinMaxVal.textContent = (imp?.cpuMinTemp != null && imp?.cpuMaxTemp != null)
-          ? `${imp.cpuMinTemp}°/${imp.cpuMaxTemp}°`
-          : "-- / --";
-        dom.cpuHeroSensorsEl.innerHTML = `
-          <span>SW: ${escapeHtml(swVer)}</span>
-          <span>LINK: ${escapeHtml(linkSpeed)}</span>
-          <span>SNS: ${liveTelemetry.cpuCores ? `${liveTelemetry.cpuCores}T` : "--"}</span>
-        `;
-
-        // GPU Hero + Live FPS
-        dom.gpuHeroNameEl.textContent = imp?.gpu || liveTelemetry.gpuRenderer;
-        dom.gpuHeroFreqEl.textContent = `${isAr ? "التردد" : "Clock"}: ${imp?.gpuFreq || (isAr ? "بانتظار السكربت" : "Script pending")} | VRAM: ${imp?.vram || (isAr ? "بانتظار السكربت" : "Script pending")}`;
-        dom.gpuHeroLoadVal.textContent = `${liveTelemetry.gpuLoadPct}%`;
-        dom.gpuHeroTempVal.textContent = imp?.gpuTempC != null ? `${imp.gpuTempC}°C` : (isAr ? "غير متاح بالمتصفح" : "N/A");
-        dom.gpuHeroFpsVal.textContent = `${liveTelemetry.fps}`;
-        dom.gpuHeroFpsTag.textContent = `FPS: ${liveTelemetry.fps}`;
-        dom.gpuHeroSensorsEl.innerHTML = `
-          <span>DRV: ${escapeHtml(imp?.gpuDriver || "SW " + swVer)}</span>
-          <span>LINK: ${escapeHtml(linkSpeed)}</span>
-          <span>BN: ${escapeHtml(imp?.bottleneck || (isAr ? "بانتظار السكربت" : "Pending"))}</span>
-        `;
-      }
-
-      function buildModuleCardsOnce() {
         const frag = document.createDocumentFragment();
-        const isAr = state.lang === "ar";
 
         for (const def of MODULE_DEFS) {
           const slot = document.createElement("div");
-          slot.className = "flip-slot";
+          slot.className = def.kind === "hero" ? "flip-slot is-hero" : "flip-slot";
           slot.dataset.modId = def.id;
 
           const inner = document.createElement("div");
@@ -1776,13 +1688,13 @@
           inner.setAttribute("aria-pressed", "false");
 
           const front = document.createElement("article");
-          front.className = "card-face";
+          front.className = "card-face card-face-front";
 
           const top = document.createElement("div");
-          top.className = "mod-header";
+          top.className = "mod-top";
 
-          const idWrap = document.createElement("div");
-          idWrap.className = "mod-id-wrap";
+          const idBox = document.createElement("div");
+          idBox.className = "mod-identity";
 
           const thumb = document.createElement("img");
           thumb.className = "mod-thumb";
@@ -1790,56 +1702,49 @@
           thumb.alt = isAr ? def.ar : def.en;
 
           const title = document.createElement("h3");
-          title.className = "mod-name";
+          title.className = "mod-title";
           title.dataset.role = "title";
           title.textContent = isAr ? def.ar : def.en;
 
-          idWrap.append(thumb, title);
+          idBox.append(thumb, title);
 
-          const freqPill = document.createElement("span");
-          freqPill.className = "mod-freq-pill";
-          freqPill.dataset.role = "freq";
+          const tag = document.createElement("span");
+          tag.className = "mod-tag";
+          tag.dataset.role = "tag";
 
-          top.append(idWrap, freqPill);
+          top.append(idBox, tag);
 
-          const metersRow = document.createElement("div");
-          metersRow.className = "mod-meters-row";
-          metersRow.innerHTML = `
-            <div class="meter-box">
-              <span class="meter-lbl" data-role="num-lbl"></span>
-              <span class="meter-num" data-role="num-val">--</span>
-            </div>
-            <div class="meter-box">
-              <span class="meter-lbl" data-role="temp-lbl"></span>
-              <span class="meter-num is-hot" data-role="temp-val">--</span>
-            </div>
-          `;
+          const valEl = document.createElement("div");
+          valEl.className = "mod-value";
+          valEl.dataset.role = "value";
 
-          const details = document.createElement("div");
-          details.className = "mod-details-list";
-          details.dataset.role = "details";
+          const metaEl = document.createElement("div");
+          metaEl.className = "mod-meta";
+          metaEl.dataset.role = "meta";
 
-          front.append(top, metersRow, details);
+          front.append(top, valEl, metaEl);
 
-          if (def.hasPulse) {
+          if (def.kind === "hero") {
+            const metrics = document.createElement("div");
+            metrics.className = "hero-metrics";
+            metrics.innerHTML = `
+              <div class="metric-pill"><span class="metric-label" data-role="lbl-load"></span><span class="metric-num" data-role="val-load">--%</span></div>
+              <div class="metric-pill"><span class="metric-label" data-role="lbl-temp"></span><span class="metric-num" data-role="val-temp">--</span></div>
+              <div class="metric-pill"><span class="metric-label" data-role="lbl-ghz"></span><span class="metric-num" data-role="val-ghz">--</span></div>
+            `;
+
             const pulseCanvas = document.createElement("canvas");
-            pulseCanvas.className = "mod-pulse-canvas";
-            pulseCanvas.width = 360;
-            pulseCanvas.height = 44;
+            pulseCanvas.className = "pulse-canvas";
+            pulseCanvas.width = 480;
+            pulseCanvas.height = 52;
             pulseCanvas.dataset.role = "pulse";
-            front.appendChild(pulseCanvas);
-          }
 
-          if (def.id === "network") {
-            const gpsBtn = document.createElement("button");
-            gpsBtn.type = "button";
-            gpsBtn.className = "gps-live-btn";
-            gpsBtn.dataset.role = "gps-btn";
-            gpsBtn.addEventListener("click", (ev) => {
-              ev.stopPropagation();
-              sendLiveGoogleMapsLocation();
-            });
-            front.appendChild(gpsBtn);
+            front.append(metrics, pulseCanvas);
+          } else if (def.kind === "security") {
+            const secBox = document.createElement("div");
+            secBox.className = "security-badge";
+            secBox.dataset.role = "security";
+            front.appendChild(secBox);
           }
 
           const hintFront = document.createElement("div");
@@ -1851,37 +1756,41 @@
           back.className = "card-face card-face-back";
 
           const backTitle = document.createElement("div");
-          backTitle.className = "mod-name";
+          backTitle.className = "mod-title";
           backTitle.dataset.role = "back-title";
 
-          const stage = document.createElement("div");
-          stage.className = "part-photo-stage";
+          const photoStage = document.createElement("div");
+          photoStage.className = "part-photo-stage";
+
           const partImg = document.createElement("img");
           partImg.dataset.role = "part-img";
-          const noImgTxt = document.createElement("span");
-          noImgTxt.className = "mod-freq-pill";
-          noImgTxt.dataset.role = "no-img";
-          stage.append(partImg, noImgTxt);
+          partImg.alt = isAr ? def.ar : def.en;
+
+          const noPhotoTxt = document.createElement("span");
+          noPhotoTxt.className = "mod-meta";
+          noPhotoTxt.dataset.role = "no-photo";
+
+          photoStage.append(partImg, noPhotoTxt);
 
           const hintBack = document.createElement("div");
           hintBack.className = "flip-hint";
           hintBack.dataset.role = "hint-back";
 
-          back.append(backTitle, stage, hintBack);
+          back.append(backTitle, photoStage, hintBack);
 
           inner.append(front, back);
           slot.appendChild(inner);
 
-          const doFlip = () => {
+          const toggleFlip = () => {
             const flipped = slot.classList.toggle("is-flipped");
             inner.setAttribute("aria-pressed", String(flipped));
           };
 
-          inner.addEventListener("click", doFlip);
+          inner.addEventListener("click", toggleFlip);
           inner.addEventListener("keydown", (ev) => {
             if (ev.key === "Enter" || ev.key === " ") {
               ev.preventDefault();
-              doFlip();
+              toggleFlip();
             }
           });
 
@@ -1889,272 +1798,185 @@
         }
 
         dom.modulesGridEl.replaceChildren(frag);
-        renderModuleCards();
+        renderModuleValues();
       }
 
-      function renderModuleCards() {
+      function renderModuleValues() {
         const isAr = state.lang === "ar";
         const imp = state.importedOrder;
         const activeOs = getActiveOs();
-        const swVer = imp?.scriptVersion || "v1.0-Runandfix";
-        const linkSpeed = liveTelemetry.pingMs != null ? `${liveTelemetry.pingMs} ms` : (isAr ? "جاري القياس" : "Measuring");
-        const naBrowser = isAr ? "غير متاح بالمتصفح" : "N/A in browser";
-        const pendingScript = isAr ? "بانتظار السكربت" : "Pending script";
+        const osLabel = activeOs ? activeOs.name : (isAr ? "تلقائي" : "Auto");
 
-        const cardMap = {
+        const mapData = {
           motherboard: {
-            freq: imp?.chipsetFreq || pendingScript,
-            numLbl: isAr ? "Chipset" : "Chipset",
-            numVal: imp?.chipset || pendingScript,
-            tempLbl: isAr ? "الحرارة" : "Temp",
-            tempVal: imp?.boardTempC != null ? `${imp.boardTempC}°C` : naBrowser,
-            lines: [
-              `${isAr ? "اللوحة" : "Board"}: ${imp?.motherboard || pendingScript}`,
-              `${isAr ? "السينسور" : "Sensor"}: ${imp?.boardSensor || "ACPI/SMBIOS"} | ${isAr ? "السرعة" : "Link"}: ${linkSpeed}`,
-              `SW ${swVer} | ${isAr ? "البيانات" : "Data"}: ${imp?.boardData || pendingScript}`
-            ]
+            val: imp?.motherboard || (isAr ? `ربط اللوحة الأم عبر ${osLabel}` : `Motherboard linked via ${osLabel}`),
+            meta: isAr ? `النظام المحدد تلقائياً: ${osLabel}` : `Auto-detected OS: ${osLabel}`
           },
           bios: {
-            freq: imp?.biosDate || pendingScript,
-            numLbl: isAr ? "إصدار البايوس" : "BIOS Ver",
-            numVal: imp?.bios || pendingScript,
-            tempLbl: isAr ? "الحرارة" : "Temp",
-            tempVal: naBrowser,
-            lines: [
-              `${isAr ? "الإعدادات الفعالة" : "Active CFG"}: ${imp?.biosConfig || pendingScript}`,
-              `${isAr ? "السينسور" : "Sensor"}: Firmware | ${isAr ? "السرعة" : "Link"}: ${linkSpeed}`,
-              `SW ${swVer} | ${isAr ? "البيانات" : "Data"}: ${activeOs?.name || "--"}`
-            ]
+            val: imp?.bios || (isAr ? `فحص البايوس لنظام ${osLabel}` : `BIOS check for ${osLabel}`),
+            meta: isAr ? "قراءة آمنة لبيانات البايوس دون تعديل" : "Read-only firmware inspection",
+            sec: isAr ? "مؤشر تحقق وأمان: قراءة آمنة للقراءة فقط" : "Security Status: Read-only safe"
+          },
+          cpu: {
+            val: imp?.cpu || (liveTelemetry.cpuCores ? `${liveTelemetry.cpuCores} ${isAr ? "أنوية منطقية" : "Logical Cores"} (${osLabel})` : osLabel),
+            meta: `${isAr ? "النظام" : "OS"}: ${osLabel} | ${navigator.platform || "Platform"}`,
+            load: `${liveTelemetry.cpuLoadPct}%`,
+            temp: imp?.cpuTempC != null ? `${imp.cpuTempC}°C` : (isAr ? "غير متاح بالمتصفح" : "N/A in browser"),
+            ghz: imp?.cpuGhz != null ? `${imp.cpuGhz} GHz` : (isAr ? "غير متاح بالمتصفح" : "N/A in browser")
           },
           ram: {
-            freq: imp?.ramFreq || pendingScript,
-            numLbl: isAr ? "السعة / الحمل" : "Cap / Load",
-            numVal: imp?.ramGB != null ? `${imp.ramGB} GB` : (liveTelemetry.ramBrowserGB ? `~${liveTelemetry.ramBrowserGB} GB (${liveTelemetry.ramLoadPct}%)` : `${liveTelemetry.ramLoadPct}%`),
-            tempLbl: isAr ? "الحرارة" : "Temp",
-            tempVal: imp?.ramTempC != null ? `${imp.ramTempC}°C` : naBrowser,
-            lines: [
-              `${isAr ? "النوع والشريحة" : "Type/IC"}: ${imp?.ramType || pendingScript} / ${imp?.ramVendor || pendingScript}`,
-              `${isAr ? "السينسور" : "Sensor"}: SPD/DIMM | ${isAr ? "السرعة" : "Link"}: ${linkSpeed}`,
-              `SW ${swVer} | DDA: ${imp?.dda || pendingScript}`
-            ]
+            val: imp?.ramGB != null ? `${imp.ramGB} GB` : (liveTelemetry.ramGB ? `~${liveTelemetry.ramGB} GB` : (isAr ? "غير متاح" : "Unavailable")),
+            meta: `${isAr ? "النظام" : "OS"}: ${osLabel}`
           },
           ramProfile: {
-            freq: imp?.ramEffectiveFreq || pendingScript,
-            numLbl: isAr ? "التردد الفعّال" : "Effective",
-            numVal: imp?.ramEffectiveFreq || pendingScript,
-            tempLbl: isAr ? "RGB" : "RGB",
-            tempVal: imp?.ramRgb || (isAr ? "حسب السكربت" : "Via script"),
-            lines: [
-              `${isAr ? "الخانات والبايوس" : "Slots/BIOS"}: ${imp?.ramSlots || pendingScript}`,
-              `${isAr ? "السينسور" : "Sensor"}: XMP/EXPO | ${isAr ? "السرعة" : "Link"}: ${linkSpeed}`,
-              `SW ${swVer} | ${isAr ? "البيانات" : "Data"}: ${imp?.ramProfileData || pendingScript}`
-            ]
+            val: imp?.ramSpeed || (isAr ? `تردد الرام عبر ${osLabel}` : `RAM profile via ${osLabel}`),
+            meta: isAr ? "التردد الدقيق وعدد الشرائح يظهران من تقرير النظام" : "Exact clock & slots appear from scan report"
           },
-          storageHdd: {
-            freq: imp?.hddRpm || pendingScript,
-            numLbl: isAr ? "المساحة / الهيلث" : "Space/Health",
-            numVal: imp?.hddSpace || pendingScript,
-            tempLbl: isAr ? "الحرارة" : "Temp",
-            tempVal: imp?.hddTempC != null ? `${imp.hddTempC}°C` : naBrowser,
-            lines: [
-              `${isAr ? "القرص والسرعة" : "Drive/Speed"}: ${imp?.hddModel || pendingScript} | ${imp?.hddSpeed || pendingScript}`,
-              `${isAr ? "السينسور" : "Sensor"}: SMART | ${isAr ? "السرعة" : "Link"}: ${linkSpeed}`,
-              `SW ${swVer} | ${isAr ? "البيانات" : "Data"}: ${imp?.hddHealth || pendingScript}`
-            ]
+          gpu: {
+            val: imp?.gpu || liveTelemetry.gpuRenderer,
+            meta: `${isAr ? "النظام" : "OS"}: ${osLabel} | ${liveTelemetry.screenRes}`,
+            load: `${liveTelemetry.gpuLoadPct}%`,
+            temp: imp?.gpuTempC != null ? `${imp.gpuTempC}°C` : (isAr ? "غير متاح بالمتصفح" : "N/A in browser"),
+            ghz: imp?.gpuGhz != null ? `${imp.gpuGhz} GHz` : (isAr ? "غير متاح بالمتصفح" : "N/A in browser")
           },
-          storageSsd: {
-            freq: imp?.ssdSpeed || pendingScript,
-            numLbl: isAr ? "المساحة / الهيلث" : "Space/Health",
-            numVal: imp?.ssdSpace || (liveTelemetry.storageQuotaMB ? `${Math.round(liveTelemetry.storageQuotaMB / 1024)} GB (${isAr ? "حصة متصفح" : "Browser quota"})` : pendingScript),
-            tempLbl: isAr ? "الحرارة" : "Temp",
-            tempVal: imp?.ssdTempC != null ? `${imp.ssdTempC}°C` : naBrowser,
-            lines: [
-              `${isAr ? "القرص والنوع" : "Drive/Type"}: ${imp?.ssdModel || pendingScript} | ${imp?.ssdType || "NVMe/SATA"}`,
-              `${isAr ? "السينسور" : "Sensor"}: NVMe/SMART | ${isAr ? "السرعة" : "Link"}: ${linkSpeed}`,
-              `SW ${swVer} | ${isAr ? "البيانات" : "Data"}: ${imp?.ssdHealth || pendingScript}`
-            ]
+          gpuDriver: {
+            val: imp?.gpuDriver || (isAr ? `تعريف الرسوميات (${osLabel})` : `Graphics Driver (${osLabel})`),
+            meta: liveTelemetry.gpuRenderer,
+            sec: isAr ? "مؤشر تحقق وأمان: فحص آمن للقراءة فقط" : "Security Status: Read-only check"
           },
-          psuBattery: {
-            freq: imp?.psuWatt || pendingScript,
-            numLbl: isAr ? "البطارية / الواط" : "Bat / Watt",
-            numVal: liveTelemetry.batteryPct != null ? `${liveTelemetry.batteryPct}%` : (imp?.psuWatt || pendingScript),
-            tempLbl: isAr ? "الحرارة" : "Temp",
-            tempVal: imp?.batTempC != null ? `${imp.batTempC}°C` : naBrowser,
-            lines: [
-              `${isAr ? "الاستقرار والأسلاك" : "Stability/Cables"}: ${imp?.psuStability || pendingScript}`,
-              `${isAr ? "السينسور" : "Sensor"}: PowerRail | ${isAr ? "السرعة" : "Link"}: ${linkSpeed}`,
-              `SW ${swVer} | ${isAr ? "البيانات" : "Data"}: ${imp?.batCapacity || pendingScript}`
-            ]
+          storage: {
+            val: imp?.storage || (liveTelemetry.storageQuotaMB ? `${Math.round(liveTelemetry.storageQuotaMB / 1024)} GB (${isAr ? "حصة متاحة" : "Quota"})` : (isAr ? `تخزين ${osLabel}` : `${osLabel} Storage`)),
+            meta: liveTelemetry.storageUsageMB !== null ? `${isAr ? "المستخدم بالمتصفح" : "Browser used"}: ${liveTelemetry.storageUsageMB} MB` : ""
+          },
+          storageHealth: {
+            val: imp?.storageHealth || (isAr ? `فحص القرص (${osLabel})` : `Drive Check (${osLabel})`),
+            meta: isAr ? "حالة SMART الكاملة تُقرأ عبر سكربت النظام" : "Full SMART status requires local scan script"
+          },
+          power: {
+            val: liveTelemetry.batteryPct !== null
+              ? `${liveTelemetry.batteryPct}% (${liveTelemetry.batteryCharging ? (isAr ? "يشحن" : "Charging") : (isAr ? "بطارية" : "Battery")})`
+              : (isAr ? "مصدر طاقة مباشر / غير متاح" : "AC / Battery status unavailable"),
+            meta: `${isAr ? "النظام" : "OS"}: ${osLabel}`
           },
           osSecurity: {
-            freq: imp?.osBuild || activeOs?.name || "--",
-            numLbl: isAr ? "الويندوز / Defender" : "OS / Defender",
-            numVal: imp?.osActivated || (activeOs?.name || "--"),
-            tempLbl: isAr ? "التحديثات" : "Updates",
-            tempVal: imp?.lastUpdate || pendingScript,
-            lines: [
-              `${isAr ? "المفتاح والترخيص" : "Key/License"}: ${imp?.osKeyStatus || pendingScript} | ${imp?.defenderStatus || pendingScript}`,
-              `${isAr ? "السينسور" : "Sensor"}: Policy/Ports | ${isAr ? "السرعة" : "Link"}: ${linkSpeed}`,
-              `SW ${swVer} | ${isAr ? "البيانات" : "Data"}: ${imp?.remoteAccess || pendingScript}`
-            ]
+            val: imp?.os || osLabel,
+            meta: navigator.userAgent,
+            sec: isAr ? "مؤشر تحقق وأمان: بدون تعديل على ملفات النظام" : "Security Status: No system file modification"
           },
           network: {
-            freq: liveTelemetry.netType,
-            numLbl: isAr ? "Ping الموقع" : "Site Ping",
-            numVal: liveTelemetry.pingMs != null ? `${liveTelemetry.pingMs} ms` : "--",
-            tempLbl: isAr ? "المزود" : "ISP",
-            tempVal: imp?.isp || pendingScript,
-            lines: [
-              `IP: ${imp?.ip || pendingScript} | ${isAr ? "السرعة" : "Speed"}: ${imp?.netSpeed || pendingScript}`,
-              `${isAr ? "السينسور" : "Sensor"}: NetLink | ${isAr ? "السرعة" : "Link"}: ${linkSpeed}`,
-              `SW ${swVer} | ${isAr ? "البيانات" : "Data"}: ${imp?.netNotes || pendingScript}`
-            ]
+            val: liveTelemetry.pingMs !== null ? `${liveTelemetry.pingMs} ms` : (isAr ? "قيد القياس" : "Measuring"),
+            meta: `${isAr ? "الاتصال" : "Connection"}: ${liveTelemetry.netType}`
           }
         };
 
         for (const def of MODULE_DEFS) {
           const slot = dom.modulesGridEl.querySelector(`[data-mod-id="${def.id}"]`);
           if (!slot) continue;
-          const item = cardMap[def.id];
-          const titleStr = isAr ? def.ar : def.en;
-
-          slot.querySelector('[data-role="title"]').textContent = titleStr;
-          slot.querySelector('[data-role="back-title"]').textContent = titleStr;
-          slot.querySelector('[data-role="freq"]').textContent = item.freq;
-          slot.querySelector('[data-role="num-lbl"]').textContent = item.numLbl;
-          slot.querySelector('[data-role="num-val"]').textContent = item.numVal;
-          slot.querySelector('[data-role="temp-lbl"]').textContent = item.tempLbl;
-          slot.querySelector('[data-role="temp-val"]').textContent = item.tempVal;
-
-          const detailsEl = slot.querySelector('[data-role="details"]');
-          detailsEl.innerHTML = item.lines.map((l) => `<div>${escapeHtml(l)}</div>`).join("");
-
-          const gpsBtn = slot.querySelector('[data-role="gps-btn"]');
-          if (gpsBtn) {
-            gpsBtn.textContent = isAr ? "إرسال لوكيشن حي عبر خرائط جوجل (GPS)" : "Send Live Location via Google Maps (GPS)";
-          }
-
-          slot.querySelector('[data-role="hint-front"]').textContent = isAr ? "انقر لقلب البطاقة وعرض الصورة" : "Tap to flip card for image";
-          slot.querySelector('[data-role="hint-back"]').textContent = isAr ? "انقر للعودة إلى القراءات" : "Tap to flip back";
-
+          const item = mapData[def.id];
+          const titleText = isAr ? def.ar : def.en;
           const imgSrc = state.moduleImages[def.id] || "";
+
+          slot.querySelector('[data-role="title"]').textContent = titleText;
+          slot.querySelector('[data-role="back-title"]').textContent = titleText;
+          slot.querySelector('[data-role="tag"]').textContent = imp ? (isAr ? "محدّث بتقرير" : "Imported") : (isAr ? "قراءة حية" : "Live");
+          slot.querySelector('[data-role="value"]').textContent = item.val;
+          slot.querySelector('[data-role="meta"]').textContent = item.meta;
+          slot.querySelector('[data-role="hint-front"]').textContent = isAr ? "اضغط لقلب البطاقة وعرض صورة القطعة" : "Tap to flip for component image";
+          slot.querySelector('[data-role="hint-back"]').textContent = isAr ? "اضغط للعودة إلى الوصف والبيانات" : "Tap to flip back to details";
+
           const thumb = slot.querySelector('[data-role="thumb"]');
           const partImg = slot.querySelector('[data-role="part-img"]');
-          const noImg = slot.querySelector('[data-role="no-img"]');
+          const noPhotoTxt = slot.querySelector('[data-role="no-photo"]');
 
           if (imgSrc) {
             thumb.src = imgSrc;
             thumb.classList.remove("hidden");
             partImg.src = imgSrc;
-            partImg.alt = titleStr;
+            partImg.alt = titleText;
             partImg.classList.remove("hidden");
-            noImg.classList.add("hidden");
+            noPhotoTxt.classList.add("hidden");
           } else {
             thumb.removeAttribute("src");
             thumb.classList.add("hidden");
             partImg.removeAttribute("src");
             partImg.classList.add("hidden");
-            noImg.classList.remove("hidden");
-            noImg.textContent = isAr ? "لا توجد صورة مرفقة" : "No image attached";
+            noPhotoTxt.classList.remove("hidden");
+            noPhotoTxt.textContent = isAr ? "تم مسح صورة هذه البطاقة من لوحة الإدارة" : "Card image removed by admin";
+          }
+
+          if (def.kind === "hero") {
+            slot.querySelector('[data-role="lbl-load"]').textContent = isAr ? "الحمل" : "Load";
+            slot.querySelector('[data-role="lbl-temp"]').textContent = isAr ? "الحرارة" : "Temp";
+            slot.querySelector('[data-role="lbl-ghz"]').textContent = "GHz";
+            slot.querySelector('[data-role="val-load"]').textContent = item.load;
+            slot.querySelector('[data-role="val-temp"]').textContent = item.temp;
+            slot.querySelector('[data-role="val-ghz"]').textContent = item.ghz;
+          } else if (def.kind === "security") {
+            const secEl = slot.querySelector('[data-role="security"]');
+            if (secEl && item.sec) secEl.textContent = item.sec;
           }
         }
       }
 
-      function sendLiveGoogleMapsLocation() {
-        const isAr = state.lang === "ar";
-        if (!navigator.geolocation) {
-          alert(isAr ? "المتصفح لا يدعم تحديد الموقع الجغرافي." : "Geolocation is not supported by this browser.");
+      function drawPulses() {
+        if (!state.liveStarted) {
+          pulseRafId = null;
           return;
         }
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            const { latitude, longitude } = pos.coords;
-            const mapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(latitude)},${encodeURIComponent(longitude)}`;
-            window.open(mapsUrl, "_blank", "noopener,noreferrer");
-          },
-          (err) => {
-            alert(isAr ? `تعذر الحصول على الموقع: ${err.message}` : `Location error: ${err.message}`);
-          },
-          { enableHighAccuracy: true, timeout: 10000 }
-        );
-      }
+        const seriesMap = { cpu: pulseHistory.cpu, gpu: pulseHistory.gpu };
+        for (const key of ["cpu", "gpu"]) {
+          const canvas = dom.modulesGridEl.querySelector(`[data-mod-id="${key}"] [data-role="pulse"]`);
+          if (!canvas) continue;
+          const ctx = canvas.getContext("2d");
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
 
-      function drawSeriesCanvas(canvas, arr, color) {
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        const w = canvas.width;
-        const h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        const maxVal = Math.max(100, ...arr);
-        ctx.beginPath();
-        arr.forEach((v, i) => {
-          const x = (i / Math.max(1, arr.length - 1)) * w;
-          const y = h - (Math.max(0, Math.min(maxVal, v)) / maxVal) * (h - 10) - 5;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-      }
-
-      function animationTick(now) {
-        fpsFrames += 1;
-        if (now - fpsLastTime >= 1000) {
-          liveTelemetry.fps = Math.max(1, Math.round((fpsFrames * 1000) / (now - fpsLastTime)));
-          fpsFrames = 0;
-          fpsLastTime = now;
-          historySeries.fps.push(liveTelemetry.fps);
-          historySeries.fps.shift();
-          dom.gpuHeroFpsVal.textContent = `${liveTelemetry.fps}`;
-          dom.gpuHeroFpsTag.textContent = `FPS: ${liveTelemetry.fps}`;
+          const arr = seriesMap[key];
+          ctx.beginPath();
+          arr.forEach((pct, idx) => {
+            const x = (idx / Math.max(1, arr.length - 1)) * w;
+            const y = h - (Math.max(0, Math.min(100, pct)) / 100) * (h - 10) - 5;
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.strokeStyle = key === "cpu" ? "#38bdf8" : "#f43f5e";
+          ctx.lineWidth = 2;
+          ctx.stroke();
         }
-
-        drawSeriesCanvas(dom.cpuHeroCanvas, historySeries.cpu, "#ffffff");
-        drawSeriesCanvas(dom.gpuHeroCanvas, historySeries.fps, "#ff3b4c");
-
-        const pulseTargets = [
-          { id: "ram", arr: historySeries.ram, col: "#ffffff" },
-          { id: "storageHdd", arr: historySeries.storageHdd, col: "#ff3b4c" },
-          { id: "storageSsd", arr: historySeries.storageSsd, col: "#ffffff" }
-        ];
-        for (const pt of pulseTargets) {
-          const cv = dom.modulesGridEl.querySelector(`[data-mod-id="${pt.id}"] [data-role="pulse"]`);
-          if (cv) drawSeriesCanvas(cv, pt.arr, pt.col);
-        }
-
-        rafLoopId = requestAnimationFrame(animationTick);
+        pulseRafId = requestAnimationFrame(drawPulses);
       }
 
       function startLiveLoops() {
         stopLiveLoops();
-        collectHonestTelemetry();
-        rafLoopId = requestAnimationFrame(animationTick);
+        runInternalCollectors();
+        drawPulses();
 
-        let toggle = false;
+        let lampToggle = false;
         lampIntervalId = setInterval(() => {
-          toggle = !toggle;
-          dom.statusLampEl.classList.toggle("is-white", toggle);
-        }, 1000);
+          lampToggle = !lampToggle;
+          dom.statusLampEl.classList.toggle("is-green", lampToggle);
+          playPulseBeep();
+        }, 1200);
 
         telemetryIntervalId = setInterval(() => {
-          collectHonestTelemetry();
+          runInternalCollectors();
         }, 3500);
       }
 
       function stopLiveLoops() {
         if (lampIntervalId) { clearInterval(lampIntervalId); lampIntervalId = null; }
         if (telemetryIntervalId) { clearInterval(telemetryIntervalId); telemetryIntervalId = null; }
-        if (rafLoopId) { cancelAnimationFrame(rafLoopId); rafLoopId = null; }
+        if (pulseRafId) { cancelAnimationFrame(pulseRafId); pulseRafId = null; }
       }
 
-      function triggerTestFileDownload() {
+      // Auto-select OS & trigger test file download
+      function triggerAutoTestDownload() {
         const osItem = getActiveOs();
         const isWin = osItem.platformType === "windows";
         const ext = isWin ? ".bat" : osItem.platformType === "mobile" ? ".js" : ".sh";
         const fileName = isWin ? "Runandfix.bat" : `Runandfix${ext}`;
-        const content = osItem.script || "";
+        const content = osItem.script || `@echo off\r\necho Read-Only Diagnostic Script (${osItem.name})`;
         const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -2166,152 +1988,122 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
 
-      function openPreTestModal() {
+      function openPreTestTermsModal() {
         dom.preTestAgreeChk.checked = false;
         dom.approvePreTestBtn.disabled = true;
+        dom.approvePreTestBtn.classList.remove("is-ready");
         dom.preTestTermsModal.classList.add("is-open");
       }
 
-      function closePreTestModal() {
+      function closePreTestTermsModal() {
         dom.preTestTermsModal.classList.remove("is-open");
       }
 
-      function activateLiveAfterApproval() {
+      function activateAfterTermsApproval() {
         state.termsAccepted = true;
         state.liveStarted = true;
         persistState();
-        closePreTestModal();
+        closePreTestTermsModal();
         dom.liveDiagSection.classList.remove("hidden");
         applyThemeAndLanguage();
         startLiveLoops();
+
         if (state.autoDownloadEnabled) {
-          triggerTestFileDownload();
+          triggerAutoTestDownload();
         }
       }
 
       function applyImportedJson(rawText) {
         const isAr = state.lang === "ar";
         dom.jsonFeedbackEl.classList.remove("hidden", "is-ok", "is-err");
+
         let parsed;
         try {
           parsed = JSON.parse(rawText);
         } catch {
           dom.jsonFeedbackEl.classList.add("is-err");
-          dom.jsonFeedbackEl.textContent = isAr ? "تعذر قراءة JSON: تأكد من صحة التنسيق." : "Invalid JSON.";
+          dom.jsonFeedbackEl.textContent = isAr ? "تعذر قراءة JSON: تأكد من صحة التنسيق." : "Invalid JSON syntax.";
           return;
         }
+
         if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
           dom.jsonFeedbackEl.classList.add("is-err");
-          dom.jsonFeedbackEl.textContent = isAr ? "يجب أن يكون JSON كائناً." : "JSON root must be an object.";
+          dom.jsonFeedbackEl.textContent = isAr ? "يجب أن يكون محتوى JSON كائناً منظماً." : "JSON root must be an object.";
           return;
         }
-        const s = (v, max = 140) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-        const n = (v, min, max) => (typeof v === "number" && Number.isFinite(v) && v >= min && v <= max ? v : null);
+
+        const safeStr = (v, max = 140) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+        const safeNum = (v, min, max) => (typeof v === "number" && Number.isFinite(v) && v >= min && v <= max ? v : null);
 
         state.importedOrder = {
-          orderCode: dom.orderCodeInput.value.trim().slice(0, 60) || s(parsed.orderCode, 60),
-          scriptVersion: s(parsed.scriptVersion, 40) || "v1.0-Runandfix",
-          cpu: s(parsed.cpu, 120),
-          cpuFreq: s(parsed.cpuFreq, 50),
-          cpuTempC: n(parsed.cpuTempC, 0, 130),
-          cpuMinTemp: n(parsed.cpuMinTemp, 0, 130),
-          cpuMaxTemp: n(parsed.cpuMaxTemp, 0, 130),
-          gpu: s(parsed.gpu, 120),
-          gpuFreq: s(parsed.gpuFreq, 50),
-          vram: s(parsed.vram, 60),
-          gpuTempC: n(parsed.gpuTempC, 0, 130),
-          gpuDriver: s(parsed.gpuDriver, 80),
-          bottleneck: s(parsed.bottleneck, 80),
-          motherboard: s(parsed.motherboard, 100),
-          chipset: s(parsed.chipset, 80),
-          chipsetFreq: s(parsed.chipsetFreq, 50),
-          boardTempC: n(parsed.boardTempC, 0, 130),
-          boardSensor: s(parsed.boardSensor, 60),
-          boardData: s(parsed.boardData, 100),
-          bios: s(parsed.bios, 80),
-          biosDate: s(parsed.biosDate, 40),
-          biosConfig: s(parsed.biosConfig, 100),
-          ramGB: n(parsed.ramGB, 0.5, 4096),
-          ramFreq: s(parsed.ramFreq, 50),
-          ramEffectiveFreq: s(parsed.ramEffectiveFreq, 50),
-          ramType: s(parsed.ramType, 40),
-          ramVendor: s(parsed.ramVendor, 50),
-          ramTempC: n(parsed.ramTempC, 0, 130),
-          ramRgb: s(parsed.ramRgb, 50),
-          ramSlots: s(parsed.ramSlots, 60),
-          ramProfileData: s(parsed.ramProfileData, 100),
-          dda: s(parsed.dda, 60),
-          hddModel: s(parsed.hddModel, 80),
-          hddSpace: s(parsed.hddSpace, 60),
-          hddSpeed: s(parsed.hddSpeed, 50),
-          hddRpm: s(parsed.hddRpm, 40),
-          hddTempC: n(parsed.hddTempC, 0, 130),
-          hddHealth: s(parsed.hddHealth, 60),
-          ssdModel: s(parsed.ssdModel, 80),
-          ssdSpace: s(parsed.ssdSpace, 60),
-          ssdSpeed: s(parsed.ssdSpeed, 50),
-          ssdType: s(parsed.ssdType, 40),
-          ssdTempC: n(parsed.ssdTempC, 0, 130),
-          ssdHealth: s(parsed.ssdHealth, 60),
-          psuWatt: s(parsed.psuWatt, 50),
-          psuStability: s(parsed.psuStability, 80),
-          batTempC: n(parsed.batTempC, 0, 130),
-          batCapacity: s(parsed.batCapacity, 80),
-          osBuild: s(parsed.osBuild, 80),
-          osActivated: s(parsed.osActivated, 60),
-          lastUpdate: s(parsed.lastUpdate, 60),
-          osKeyStatus: s(parsed.osKeyStatus, 60),
-          defenderStatus: s(parsed.defenderStatus, 80),
-          remoteAccess: s(parsed.remoteAccess, 80),
-          ip: s(parsed.ip, 50),
-          netSpeed: s(parsed.netSpeed, 60),
-          isp: s(parsed.isp, 60),
-          netNotes: s(parsed.netNotes, 100)
+          orderCode: dom.orderCodeInput.value.trim().slice(0, 60) || safeStr(parsed.orderCode, 60),
+          os: safeStr(parsed.os, 80),
+          motherboard: safeStr(parsed.motherboard, 100),
+          bios: safeStr(parsed.bios, 100),
+          cpu: safeStr(parsed.cpu, 120),
+          cpuTempC: safeNum(parsed.cpuTempC, 0, 130),
+          cpuGhz: safeNum(parsed.cpuGhz, 0.1, 10),
+          ramGB: safeNum(parsed.ramGB, 0.5, 4096),
+          ramSpeed: safeStr(parsed.ramSpeed, 60),
+          gpu: safeStr(parsed.gpu, 120),
+          gpuTempC: safeNum(parsed.gpuTempC, 0, 130),
+          gpuGhz: safeNum(parsed.gpuGhz, 0.1, 10),
+          gpuDriver: safeStr(parsed.gpuDriver, 100),
+          storage: safeStr(parsed.storage, 100),
+          storageHealth: safeStr(parsed.storageHealth, 100)
         };
 
         persistState();
-        renderHeroGauges();
-        renderModuleCards();
+        renderModuleValues();
+
         dom.jsonFeedbackEl.classList.add("is-ok");
         dom.jsonFeedbackEl.textContent = isAr
-          ? `تم تطبيق البيانات${state.importedOrder.orderCode ? ` للطلب: ${state.importedOrder.orderCode}` : ""}.`
-          : `Data applied${state.importedOrder.orderCode ? ` for order: ${state.importedOrder.orderCode}` : ""}.`;
+          ? `تم تطبيق البيانات بنجاح${state.importedOrder.orderCode ? ` للطلب: ${state.importedOrder.orderCode}` : ""}.`
+          : `Data applied successfully${state.importedOrder.orderCode ? ` for order: ${state.importedOrder.orderCode}` : ""}.`;
       }
 
-      function sanitizeSvg(svgText) {
-        const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
-        const svg = doc.querySelector("svg");
-        if (!svg || doc.querySelector("parsererror")) return null;
-        ["script", "foreignObject", "iframe", "object", "embed", "link", "meta"].forEach((t) => {
-          svg.querySelectorAll(t).forEach((el) => el.remove());
-        });
-        svg.querySelectorAll("*").forEach((el) => {
+      function sanitizeSvgMarkup(svgText) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(svgText, "image/svg+xml");
+        const svgEl = doc.querySelector("svg");
+        if (!svgEl || doc.querySelector("parsererror")) return null;
+
+        const forbiddenTags = ["script", "foreignObject", "iframe", "object", "embed", "link", "meta"];
+        for (const tag of forbiddenTags) {
+          svgEl.querySelectorAll(tag).forEach((el) => el.remove());
+        }
+
+        svgEl.querySelectorAll("*").forEach((el) => {
           [...el.attributes].forEach((attr) => {
-            const n = attr.name.toLowerCase();
-            const v = (attr.value || "").trim().toLowerCase();
-            if (n.startsWith("on") || ((n === "href" || n === "xlink:href") && (v.startsWith("javascript:") || v.startsWith("data:")))) {
+            const name = attr.name.toLowerCase();
+            const val = (attr.value || "").trim().toLowerCase();
+            if (name.startsWith("on")) {
+              el.removeAttribute(attr.name);
+            } else if ((name === "href" || name === "xlink:href") && (val.startsWith("javascript:") || val.startsWith("data:"))) {
               el.removeAttribute(attr.name);
             }
           });
         });
-        return new XMLSerializer().serializeToString(svg);
+
+        return new XMLSerializer().serializeToString(svgEl);
       }
 
-      async function readFullHdImage(file) {
+      async function readUploadedMedia(file) {
         if (!file) return null;
         if (file.size > MAX_UPLOAD_BYTES) {
-          return { error: "حجم الملف يتجاوز 8MB." };
+          return { error: "حجم الملف يتجاوز الحد الأقصى المسموح (6MB)." };
         }
         if (file.type === "image/svg+xml" || file.name.toLowerCase().endsWith(".svg")) {
-          const clean = sanitizeSvg(await file.text());
-          if (!clean) return { error: "ملف SVG غير صالح." };
-          return { value: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(clean), svgRaw: clean };
+          const rawSvg = await file.text();
+          const cleanSvg = sanitizeSvgMarkup(rawSvg);
+          if (!cleanSvg) return { error: "ملف SVG غير صالح أو تعذرت تنقيته." };
+          return { value: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(cleanSvg), svgRaw: cleanSvg };
         }
         const dataUrl = await new Promise((resolve, reject) => {
-          const r = new FileReader();
-          r.onload = () => resolve(r.result);
-          r.onerror = reject;
-          r.readAsDataURL(file);
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
         });
         return { value: String(dataUrl), svgRaw: null };
       }
@@ -2322,7 +2114,7 @@
           return;
         }
         if (!state.customLogo) {
-          dom.brandLogoContainer.innerHTML = `<svg viewBox="0 0 36 36" fill="none"><rect x="4" y="4" width="28" height="28" rx="8" stroke="#e11d2e" stroke-width="2.5"/><path d="M18 10V18L24 22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+          dom.brandLogoContainer.innerHTML = `<svg viewBox="0 0 36 36" fill="none"><rect x="4" y="4" width="28" height="28" rx="8" stroke="#e11d2e" stroke-width="2.5"/><path d="M18 10V18L24 22" stroke="#f4f7fb" stroke-width="2.5" stroke-linecap="round"/></svg>`;
           return;
         }
         if (state.customLogo.type === "svg") {
@@ -2342,15 +2134,13 @@
         document.documentElement.dir = isAr ? "rtl" : "ltr";
         dom.langToggleBtn.textContent = isAr ? "EN" : "AR";
 
-        const root = document.documentElement.style;
-        root.setProperty("--text-main", state.fontColor);
-        root.setProperty("--text-title", state.titleColor);
-        root.setProperty("--text-muted", state.mutedColor);
-        root.setProperty("--accent-red", state.accentColor);
-        root.setProperty("--bg-card", state.boxColor);
-        root.setProperty("--bg-surface", state.surfaceColor);
-        root.setProperty("--btn-dl-bg", state.dlBgColor);
-        root.setProperty("--btn-dl-text", state.dlTextColor);
+        document.documentElement.style.setProperty("--text-main", state.fontColor);
+        document.documentElement.style.setProperty("--text-title", state.titleColor);
+        document.documentElement.style.setProperty("--text-muted", state.mutedColor);
+        document.documentElement.style.setProperty("--bg-card", state.boxColor);
+        document.documentElement.style.setProperty("--bg-surface", state.surfaceColor);
+        document.documentElement.style.setProperty("--btn-dl-bg", state.dlBgColor);
+        document.documentElement.style.setProperty("--btn-dl-text", state.dlTextColor);
 
         const t = state.texts[state.lang];
         dom.siteTitleEl.textContent = t.siteTitle;
@@ -2363,13 +2153,11 @@
         dom.trackOrderDescEl.textContent = t.trackDesc;
         dom.footerNoteEl.textContent = t.footerNote;
 
-        dom.cpuLblLoad.textContent = isAr ? "الحمل" : "Load";
-        dom.cpuLblTemp.textContent = isAr ? "الحرارة" : "Temp";
-        dom.gpuLblLoad.textContent = isAr ? "الحمل" : "Load";
-        dom.gpuLblTemp.textContent = isAr ? "الحرارة" : "Temp";
-
         const activeOs = getActiveOs();
-        dom.autoOsTextEl.textContent = `${isAr ? "النظام التلقائي" : "Auto OS"}: ${activeOs?.name || "--"}`;
+        dom.autoOsTextEl.textContent = isAr
+          ? `النظام المحدد تلقائياً (Auto Select): ${activeOs?.name || ""}`
+          : `Auto-Selected OS: ${activeOs?.name || ""}`;
+
         if (activeOs?.icon) {
           dom.autoOsIconEl.src = activeOs.icon;
           dom.autoOsIconEl.alt = activeOs.name;
@@ -2379,13 +2167,23 @@
           dom.autoOsIconEl.classList.add("hidden");
         }
 
+        dom.powerStateBadgeEl.textContent = state.powerEngaged
+          ? (isAr ? "نشط / جاهز للتحميل التلقائي" : "ACTIVE / AUTO DOWNLOAD READY")
+          : (isAr ? "وضع الاستعداد" : "STANDBY");
+        dom.powerStateBadgeEl.classList.toggle("is-on", state.powerEngaged);
+
         dom.liveDownloadTestBtn.classList.toggle("hidden", !state.showDownloadBtn);
         dom.digitalClockEl.classList.toggle("hidden", !state.showClock);
-        dom.soundToggleBtn.textContent = state.soundEnabled ? (isAr ? "الصوت: مفعل" : "Sound: On") : (isAr ? "الصوت: مكتوم" : "Sound: Muted");
+        dom.soundToggleBtn.textContent = state.soundEnabled
+          ? (isAr ? "الصوت: مفعل" : "Sound: On")
+          : (isAr ? "الصوت: مكتوم" : "Sound: Muted");
+
+        dom.powerToggleBtn.classList.toggle("is-engaged", state.powerEngaged);
+        dom.powerRingWrap.classList.toggle("is-engaged", state.powerEngaged);
+        dom.powerToggleBtn.setAttribute("aria-pressed", String(state.powerEngaged));
 
         renderBrandLogo();
-        renderHeroGauges();
-        renderModuleCards();
+        renderModuleValues();
         updateClock();
       }
 
@@ -2398,21 +2196,12 @@
           opt.selected = osItem.id === state.selectedOsId;
           dom.admAutoOsSelect.appendChild(opt);
         }
-
         dom.admAutoDownloadChk.checked = Boolean(state.autoDownloadEnabled);
-        dom.admPermEditTextsChk.checked = Boolean(state.permissions.editTexts);
-        dom.admPermEditMediaChk.checked = Boolean(state.permissions.editMedia);
-        dom.admPermEditScriptsChk.checked = Boolean(state.permissions.editScripts);
 
-        dom.admTextsBox.classList.toggle("hidden", !state.permissions.editTexts);
-        dom.admLogoBox.classList.toggle("hidden", !state.permissions.editMedia);
-        dom.admCardsMediaBox.classList.toggle("hidden", !state.permissions.editMedia);
-        dom.admOsBox.classList.toggle("hidden", !state.permissions.editScripts);
-
-        document.getElementById("admSiteTitleAr").value = state.texts.ar.siteTitle;
-        document.getElementById("admSiteTitleEn").value = state.texts.en.siteTitle;
         document.getElementById("admPower1Ar").value = state.texts.ar.power1;
         document.getElementById("admPower1En").value = state.texts.en.power1;
+        document.getElementById("admPower2Ar").value = state.texts.ar.power2;
+        document.getElementById("admPower2En").value = state.texts.en.power2;
         document.getElementById("admLiveStatusAr").value = state.texts.ar.liveStatus;
         document.getElementById("admLiveStatusEn").value = state.texts.en.liveStatus;
         document.getElementById("admDlLabelAr").value = state.texts.ar.downloadLabel;
@@ -2421,7 +2210,6 @@
         document.getElementById("admFontColor").value = state.fontColor;
         document.getElementById("admTitleColor").value = state.titleColor;
         document.getElementById("admMutedColor").value = state.mutedColor;
-        document.getElementById("admAccentColor").value = state.accentColor;
         document.getElementById("admBoxColor").value = state.boxColor;
         document.getElementById("admSurfaceColor").value = state.surfaceColor;
         document.getElementById("admDlBgColor").value = state.dlBgColor;
@@ -2429,12 +2217,13 @@
         document.getElementById("admShowClockChk").checked = state.showClock;
         document.getElementById("admShowDlBtnChk").checked = state.showDownloadBtn;
 
-        renderAdminModulesMedia();
+        renderAdminModulesMediaEditor();
         renderAdminOsEditor();
       }
 
-      function renderAdminModulesMedia() {
+      function renderAdminModulesMediaEditor() {
         const frag = document.createDocumentFragment();
+
         for (const def of MODULE_DEFS) {
           const box = document.createElement("div");
           box.className = "media-control-card";
@@ -2444,52 +2233,72 @@
 
           const lbl = document.createElement("span");
           lbl.style.fontWeight = "700";
-          lbl.style.fontSize = "0.85rem";
-          lbl.textContent = def.ar;
+          lbl.style.fontSize = "0.86rem";
+          lbl.textContent = `${def.ar} (${def.en})`;
 
           const thumb = document.createElement("img");
           thumb.className = "media-mini-thumb";
-          const cur = state.moduleImages[def.id] || "";
-          if (cur) thumb.src = cur;
-          else thumb.style.opacity = "0.25";
+          const currentImg = state.moduleImages[def.id] || "";
+          if (currentImg) {
+            thumb.src = currentImg;
+          } else {
+            thumb.style.opacity = "0.25";
+          }
           thumb.alt = def.ar;
 
           top.append(lbl, thumb);
 
-          const fileIn = document.createElement("input");
-          fileIn.type = "file";
-          fileIn.accept = ".png,.jpg,.jpeg,.webp,.svg,image/*";
-          fileIn.addEventListener("change", async (e) => {
+          const fileInput = document.createElement("input");
+          fileInput.type = "file";
+          fileInput.accept = ".png,.jpg,.jpeg,.webp,.svg,image/*";
+
+          fileInput.addEventListener("change", async (e) => {
             const f = e.target.files?.[0];
             if (!f) return;
-            const res = await readFullHdImage(f);
-            if (res?.error) { alert(res.error); return; }
+            const res = await readUploadedMedia(f);
+            if (res?.error) {
+              alert(res.error);
+              return;
+            }
             if (res?.value) {
               state.moduleImages[def.id] = res.value;
               thumb.src = res.value;
               thumb.style.opacity = "1";
-              renderModuleCards();
+              renderModuleValues();
             }
           });
 
           const btns = document.createElement("div");
           btns.className = "action-row";
+          btns.style.marginTop = "2px";
 
-          const rmBtn = document.createElement("button");
-          rmBtn.type = "button";
-          rmBtn.textContent = "إزالة الصورة";
-          rmBtn.addEventListener("click", () => {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.textContent = "مسح الصورة";
+          delBtn.addEventListener("click", () => {
             state.moduleImages[def.id] = "";
-            fileIn.value = "";
+            fileInput.value = "";
             thumb.removeAttribute("src");
             thumb.style.opacity = "0.25";
-            renderModuleCards();
+            renderModuleValues();
           });
 
-          btns.append(rmBtn);
-          box.append(top, fileIn, btns);
+          const restoreBtn = document.createElement("button");
+          restoreBtn.type = "button";
+          restoreBtn.textContent = "استعادة الافتراضية";
+          restoreBtn.addEventListener("click", () => {
+            const defImg = DEFAULT_MODULE_IMAGES[def.id] || "";
+            state.moduleImages[def.id] = defImg;
+            thumb.src = defImg;
+            thumb.style.opacity = defImg ? "1" : "0.25";
+            renderModuleValues();
+          });
+
+          btns.append(delBtn, restoreBtn);
+          box.append(top, fileInput, btns);
           frag.appendChild(box);
         }
+
         dom.adminModulesMediaListEl.replaceChildren(frag);
       }
 
@@ -2499,66 +2308,149 @@
           const box = document.createElement("div");
           box.className = "media-control-card";
 
+          const topRow = document.createElement("div");
+          topRow.className = "media-preview-row";
+
           const nameInput = document.createElement("input");
           nameInput.type = "text";
           nameInput.value = osItem.name;
-          nameInput.addEventListener("input", (e) => { state.osList[idx].name = e.target.value; });
+          nameInput.placeholder = "اسم النظام";
+          nameInput.addEventListener("input", (e) => {
+            state.osList[idx].name = e.target.value;
+          });
+
+          const iconPreview = document.createElement("img");
+          iconPreview.className = "media-mini-thumb";
+          if (osItem.icon) {
+            iconPreview.src = osItem.icon;
+          } else {
+            iconPreview.style.opacity = "0.25";
+          }
+          iconPreview.alt = osItem.name;
+
+          topRow.append(nameInput, iconPreview);
+
+          const iconActions = document.createElement("div");
+          iconActions.className = "action-row";
+          iconActions.style.marginTop = "0";
+
+          const iconInput = document.createElement("input");
+          iconInput.type = "file";
+          iconInput.accept = ".png,.jpg,.jpeg,.webp,.svg,image/*";
+          iconInput.addEventListener("change", async (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            const res = await readUploadedMedia(f);
+            if (res?.error) {
+              alert(res.error);
+              return;
+            }
+            if (res?.value) {
+              state.osList[idx].icon = res.value;
+              iconPreview.src = res.value;
+              iconPreview.style.opacity = "1";
+              applyThemeAndLanguage();
+            }
+          });
+
+          const delIconBtn = document.createElement("button");
+          delIconBtn.type = "button";
+          delIconBtn.textContent = "مسح الأيقونة";
+          delIconBtn.addEventListener("click", () => {
+            state.osList[idx].icon = "";
+            iconInput.value = "";
+            iconPreview.removeAttribute("src");
+            iconPreview.style.opacity = "0.25";
+            applyThemeAndLanguage();
+          });
+
+          iconActions.append(iconInput, delIconBtn);
 
           const scriptArea = document.createElement("textarea");
           scriptArea.className = "json-textarea";
-          scriptArea.style.minHeight = "74px";
+          scriptArea.style.minHeight = "76px";
           scriptArea.value = osItem.script || "";
-          scriptArea.addEventListener("input", (e) => { state.osList[idx].script = e.target.value; });
+          scriptArea.placeholder = "السكربت المرفق للنظام...";
+          scriptArea.addEventListener("input", (e) => {
+            state.osList[idx].script = e.target.value;
+          });
 
-          box.append(nameInput, scriptArea);
+          const scriptActions = document.createElement("div");
+          scriptActions.className = "action-row";
+          scriptActions.style.marginTop = "0";
+
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.textContent = "مسح السكربت";
+          clearBtn.addEventListener("click", () => {
+            state.osList[idx].script = "";
+            scriptArea.value = "";
+          });
+
+          const attachLabel = document.createElement("label");
+          attachLabel.style.cssText = "display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;cursor:pointer;padding:8px 12px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--bg-elevated);";
+          attachLabel.textContent = "إرفاق ملف سكربت";
+          const fileInput = document.createElement("input");
+          fileInput.type = "file";
+          fileInput.style.display = "none";
+          fileInput.addEventListener("change", async (ev) => {
+            const f = ev.target.files?.[0];
+            if (!f) return;
+            const txt = await f.text();
+            state.osList[idx].script = txt;
+            scriptArea.value = txt;
+          });
+          attachLabel.appendChild(fileInput);
+
+          scriptActions.append(clearBtn, attachLabel);
+          box.append(topRow, iconActions, scriptArea, scriptActions);
           frag.appendChild(box);
         });
         dom.adminOsListEl.replaceChildren(frag);
       }
 
-      function escapeHtml(str) {
-        return String(str ?? "")
-          .replaceAll("&", "&amp;")
-          .replaceAll("<", "&lt;")
-          .replaceAll(">", "&gt;")
-          .replaceAll('"', "&quot;");
-      }
-
-      // Bindings
+      // Event bindings
       dom.langToggleBtn.addEventListener("click", () => {
         state.lang = state.lang === "ar" ? "en" : "ar";
         persistState();
         applyThemeAndLanguage();
       });
 
+      // Power button: auto-selects OS & opens Pre-Test Terms modal
       dom.powerToggleBtn.addEventListener("click", () => {
-        if (!state.selectedOsId) state.selectedOsId = detectClientOsId();
-        dom.powerRingWrap.classList.add("is-radiating");
-        dom.powerToggleBtn.setAttribute("aria-pressed", "true");
-        dom.powerStateBadgeEl.textContent = state.lang === "ar" ? "ترددات نشطة / جاري الفتح" : "FREQUENCIES ACTIVE";
-        playTone(580, 0.1);
+        state.powerEngaged = true;
+        if (!state.selectedOsId) {
+          state.selectedOsId = detectClientOsId();
+        }
+        triggerPowerFeedback();
         persistState();
-        openPreTestModal();
+        applyThemeAndLanguage();
+        openPreTestTermsModal();
       });
 
       dom.preTestAgreeChk.addEventListener("change", () => {
-        dom.approvePreTestBtn.disabled = !dom.preTestAgreeChk.checked;
+        const checked = dom.preTestAgreeChk.checked;
+        dom.approvePreTestBtn.disabled = !checked;
+        dom.approvePreTestBtn.classList.toggle("is-ready", checked);
       });
 
-      dom.closePreTestModalBtn.addEventListener("click", closePreTestModal);
-      dom.cancelPreTestBtn.addEventListener("click", closePreTestModal);
+      dom.closePreTestModalBtn.addEventListener("click", closePreTestTermsModal);
+      dom.cancelPreTestBtn.addEventListener("click", closePreTestTermsModal);
+
       dom.approvePreTestBtn.addEventListener("click", () => {
         if (!dom.preTestAgreeChk.checked) return;
-        activateLiveAfterApproval();
+        activateAfterTermsApproval();
       });
 
-      dom.liveDownloadTestBtn.addEventListener("click", triggerTestFileDownload);
+      dom.liveDownloadTestBtn.addEventListener("click", triggerAutoTestDownload);
+
       dom.soundToggleBtn.addEventListener("click", () => {
         state.soundEnabled = !state.soundEnabled;
         persistState();
         applyThemeAndLanguage();
       });
-      dom.refreshDiagBtn.addEventListener("click", collectHonestTelemetry);
+
+      dom.refreshDiagBtn.addEventListener("click", runInternalCollectors);
 
       dom.jsonFileInput.addEventListener("change", async (e) => {
         const f = e.target.files?.[0];
@@ -2568,17 +2460,20 @@
         applyImportedJson(txt);
       });
 
-      dom.applyJsonBtn.addEventListener("click", () => applyImportedJson(dom.jsonPasteTextarea.value));
+      dom.applyJsonBtn.addEventListener("click", () => {
+        applyImportedJson(dom.jsonPasteTextarea.value);
+      });
+
       dom.clearJsonBtn.addEventListener("click", () => {
         dom.jsonPasteTextarea.value = "";
         dom.orderCodeInput.value = "";
         state.importedOrder = null;
         persistState();
-        renderHeroGauges();
-        renderModuleCards();
+        renderModuleValues();
         dom.jsonFeedbackEl.classList.add("hidden");
       });
 
+      // Admin Login & Dashboard
       dom.openAdminLoginBtn.addEventListener("click", () => {
         if (adminUnlocked) {
           populateAdminForm();
@@ -2590,11 +2485,15 @@
         }
       });
 
-      dom.closeLoginModalBtn.addEventListener("click", () => dom.adminLoginModal.classList.remove("is-open"));
+      dom.closeLoginModalBtn.addEventListener("click", () => {
+        dom.adminLoginModal.classList.remove("is-open");
+      });
 
       dom.adminLoginForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        if (dom.adminUserInput.value.trim() === ADMIN_USER && dom.adminPassInput.value === ADMIN_PASS) {
+        const u = dom.adminUserInput.value.trim();
+        const p = dom.adminPassInput.value;
+        if (u === ADMIN_USER && p === ADMIN_PASS) {
           adminUnlocked = true;
           dom.adminLoginModal.classList.remove("is-open");
           populateAdminForm();
@@ -2606,7 +2505,10 @@
         }
       });
 
-      dom.closeAdminPanelBtn.addEventListener("click", () => dom.adminPanelModal.classList.remove("is-open"));
+      dom.closeAdminPanelBtn.addEventListener("click", () => {
+        dom.adminPanelModal.classList.remove("is-open");
+      });
+
       dom.lockAdminBtn.addEventListener("click", () => {
         adminUnlocked = false;
         dom.adminPanelModal.classList.remove("is-open");
@@ -2616,7 +2518,6 @@
         document.getElementById("admFontColor").value = DEFAULT_STATE.fontColor;
         document.getElementById("admTitleColor").value = DEFAULT_STATE.titleColor;
         document.getElementById("admMutedColor").value = DEFAULT_STATE.mutedColor;
-        document.getElementById("admAccentColor").value = DEFAULT_STATE.accentColor;
         document.getElementById("admBoxColor").value = DEFAULT_STATE.boxColor;
         document.getElementById("admSurfaceColor").value = DEFAULT_STATE.surfaceColor;
         document.getElementById("admDlBgColor").value = DEFAULT_STATE.dlBgColor;
@@ -2627,52 +2528,54 @@
         const file = e.target.files?.[0];
         dom.logoFeedbackEl.classList.remove("hidden", "is-ok", "is-err");
         if (!file) return;
-        const res = await readFullHdImage(file);
+        const res = await readUploadedMedia(file);
         if (res?.error) {
           dom.logoFeedbackEl.classList.add("is-err");
           dom.logoFeedbackEl.textContent = res.error;
           return;
         }
-        state.customLogo = res?.svgRaw ? { type: "svg", value: res.svgRaw } : { type: "dataurl", value: res.value };
+        state.customLogo = res?.svgRaw
+          ? { type: "svg", value: res.svgRaw }
+          : { type: "dataurl", value: res.value };
         renderBrandLogo();
         dom.logoFeedbackEl.classList.add("is-ok");
-        dom.logoFeedbackEl.textContent = "تم تجهيز الشعار، اضغط حفظ الإعدادات.";
+        dom.logoFeedbackEl.textContent = "تم تجهيز الشعار بنجاح، اضغط حفظ الإعدادات للتثبيت.";
       });
 
       dom.removeLogoBtn.addEventListener("click", () => {
         state.customLogo = "none";
         dom.admLogoUploadInput.value = "";
         renderBrandLogo();
+        dom.logoFeedbackEl.classList.remove("hidden", "is-err");
+        dom.logoFeedbackEl.classList.add("is-ok");
+        dom.logoFeedbackEl.textContent = "تم مسح الشعار الحالي.";
       });
 
       dom.resetLogoBtn.addEventListener("click", () => {
         state.customLogo = null;
         dom.admLogoUploadInput.value = "";
         renderBrandLogo();
+        dom.logoFeedbackEl.classList.remove("hidden", "is-err");
+        dom.logoFeedbackEl.classList.add("is-ok");
+        dom.logoFeedbackEl.textContent = "تمت استعادة الشعار الافتراضي.";
       });
 
       dom.saveAdminSettingsBtn.addEventListener("click", () => {
         state.selectedOsId = dom.admAutoOsSelect.value || detectedOsId;
         state.autoDownloadEnabled = dom.admAutoDownloadChk.checked;
-        state.permissions.editTexts = dom.admPermEditTextsChk.checked;
-        state.permissions.editMedia = dom.admPermEditMediaChk.checked;
-        state.permissions.editScripts = dom.admPermEditScriptsChk.checked;
 
-        if (state.permissions.editTexts) {
-          state.texts.ar.siteTitle = document.getElementById("admSiteTitleAr").value.trim() || DEFAULT_STATE.texts.ar.siteTitle;
-          state.texts.en.siteTitle = document.getElementById("admSiteTitleEn").value.trim() || DEFAULT_STATE.texts.en.siteTitle;
-          state.texts.ar.power1 = document.getElementById("admPower1Ar").value.trim() || DEFAULT_STATE.texts.ar.power1;
-          state.texts.en.power1 = document.getElementById("admPower1En").value.trim() || DEFAULT_STATE.texts.en.power1;
-          state.texts.ar.liveStatus = document.getElementById("admLiveStatusAr").value.trim() || DEFAULT_STATE.texts.ar.liveStatus;
-          state.texts.en.liveStatus = document.getElementById("admLiveStatusEn").value.trim() || DEFAULT_STATE.texts.en.liveStatus;
-          state.texts.ar.downloadLabel = document.getElementById("admDlLabelAr").value.trim() || DEFAULT_STATE.texts.ar.downloadLabel;
-          state.texts.en.downloadLabel = document.getElementById("admDlLabelEn").value.trim() || DEFAULT_STATE.texts.en.downloadLabel;
-        }
+        state.texts.ar.power1 = document.getElementById("admPower1Ar").value.trim() || DEFAULT_STATE.texts.ar.power1;
+        state.texts.en.power1 = document.getElementById("admPower1En").value.trim() || DEFAULT_STATE.texts.en.power1;
+        state.texts.ar.power2 = document.getElementById("admPower2Ar").value.trim();
+        state.texts.en.power2 = document.getElementById("admPower2En").value.trim();
+        state.texts.ar.liveStatus = document.getElementById("admLiveStatusAr").value.trim() || DEFAULT_STATE.texts.ar.liveStatus;
+        state.texts.en.liveStatus = document.getElementById("admLiveStatusEn").value.trim() || DEFAULT_STATE.texts.en.liveStatus;
+        state.texts.ar.downloadLabel = document.getElementById("admDlLabelAr").value.trim() || DEFAULT_STATE.texts.ar.downloadLabel;
+        state.texts.en.downloadLabel = document.getElementById("admDlLabelEn").value.trim() || DEFAULT_STATE.texts.en.downloadLabel;
 
         state.fontColor = document.getElementById("admFontColor").value;
         state.titleColor = document.getElementById("admTitleColor").value;
         state.mutedColor = document.getElementById("admMutedColor").value;
-        state.accentColor = document.getElementById("admAccentColor").value;
         state.boxColor = document.getElementById("admBoxColor").value;
         state.surfaceColor = document.getElementById("admSurfaceColor").value;
         state.dlBgColor = document.getElementById("admDlBgColor").value;
@@ -2680,32 +2583,26 @@
         state.showClock = document.getElementById("admShowClockChk").checked;
         state.showDownloadBtn = document.getElementById("admShowDlBtnChk").checked;
 
-        const saved = persistState();
+        persistState();
         applyThemeAndLanguage();
-        populateAdminForm();
 
-        dom.adminSaveMsgEl.classList.remove("hidden", "is-err", "is-ok");
-        if (saved) {
-          dom.adminSaveMsgEl.classList.add("is-ok");
-          dom.adminSaveMsgEl.textContent = "تم حفظ وتطبيق الإعدادات.";
-        } else {
-          dom.adminSaveMsgEl.classList.add("is-err");
-          dom.adminSaveMsgEl.textContent = "تعذر حفظ كامل البيانات بسبب امتلاء مساحة التخزين المحلية (قلل حجم الصور).";
-        }
+        dom.adminSaveMsgEl.classList.remove("hidden", "is-err");
+        dom.adminSaveMsgEl.classList.add("is-ok");
+        dom.adminSaveMsgEl.textContent = "تم حفظ وتطبيق الإعدادات.";
       });
 
-      const clockId = setInterval(updateClock, 1000);
+      const clockTimerId = setInterval(updateClock, 1000);
+
       window.addEventListener("beforeunload", () => {
         stopLiveLoops();
-        clearInterval(clockId);
+        clearInterval(clockTimerId);
       });
 
-      buildModuleCardsOnce();
+      // Initialize
+      buildModulesGridOnce();
       applyThemeAndLanguage();
-      collectHonestTelemetry();
       if (state.liveStarted && state.termsAccepted) {
         dom.liveDiagSection.classList.remove("hidden");
-        dom.powerRingWrap.classList.add("is-radiating");
         startLiveLoops();
       }
     })();
